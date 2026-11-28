@@ -327,6 +327,38 @@
         <item quantity="other">%1$d days</item>
     </plurals>
 
+    <!-- Main page content -->
+    <string name="main_page_content_swipe_remove">Swipe items to remove them</string>
+    <string name="tab_choose">Choose Tab</string>
+    <string name="select_a_kiosk">Select a kiosk</string>
+    <string name="saved_tabs_invalid_json">Could not read saved tabs, so using default ones</string>
+    <string name="blank_page_summary">Blank page</string>
+    <string name="kiosk_page_summary">Kiosk page</string>
+    <string name="channel_page_summary">Channel page</string>
+    <string name="default_kiosk_page_summary">Default Kiosk</string>
+    <string name="playlist_page_summary">Playlist page</string>
+    <string name="feed_group_page_summary">Channel group page</string>
+    <string name="tab_subscriptions">Subscriptions</string>
+    <string name="fragment_feed_title">What's New</string>
+    <string name="tab_bookmarks">Bookmarked Playlists</string>
+    <string name="title_activity_history">History</string>
+    <string name="local">Local</string>
+    <string name="feed_groups_header_title">Channel groups</string>
+    <string name="trending">Trending</string>
+    <string name="top_50">Top 50</string>
+    <string name="new_and_hot">New and hot</string>
+    <string name="recently_added">Recently added</string>
+    <string name="most_liked">Most liked</string>
+    <string name="conferences">Conferences</string>
+    <string name="recent">Recent</string>
+    <string name="duration_live">Live</string>
+    <string name="featured">Featured</string>
+    <string name="radio">Radio</string>
+    <string name="trending_gaming">Gaming trends</string>
+    <string name="trending_music">Trending music</string>
+    <string name="trending_movies">Trending movies and shows</string>
+    <string name="trending_podcasts">Trending podcasts</string>
+
     <!-- Notification Settings -->
     <string name="settings_category_player_notification_title">Player notification</string>
     <string name="settings_category_player_notification_summary">Configure current playing stream notification</string>
@@ -393,5 +425,7 @@
     <string name="export_complete_toast">Exported</string>
     <string name="no_valid_zip_file">No valid ZIP file</string>
     <string name="could_not_import_all_files">Warning: Could not import all files.</string>
+
+
 
 </resources>
