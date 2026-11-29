@@ -105,10 +105,22 @@ class LocalPlaylistManager(private val database: AppDatabase) {
      * contained in each playlist.
      *
      * @param streamUrl the stream url for which to check for duplicates
+     * @param sortByName whether to sort by name, or keep the database display order
      * @return a list of [PlaylistDuplicatesEntry]
      */
-    fun getPlaylistDuplicates(streamUrl: String): Flowable<MutableList<PlaylistDuplicatesEntry>> {
+    fun getPlaylistDuplicates(
+        streamUrl: String,
+        sortByName: Boolean
+    ): Flowable<MutableList<PlaylistDuplicatesEntry>> {
         return playlistStreamTable.getPlaylistDuplicatesMetadata(streamUrl)
+            .map { duplicates ->
+                if (sortByName) {
+                    duplicates.sortWith(
+                        compareBy(nullsLast(String.CASE_INSENSITIVE_ORDER)) { it.orderingName }
+                    )
+                }
+                duplicates
+            }
             .subscribeOn(Schedulers.io())
     }
 
