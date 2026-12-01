@@ -391,6 +391,7 @@ private fun AddInstanceDialog(
         },
         title = { Text(text = stringResource(Res.string.peertube_instance_add_title)) },
         text = {
+            // TODO: Replace with OutlinedTextField once the runtime crash is fixed in the library
             BasicTextField(
                 state = textFieldState,
                 modifier = Modifier
