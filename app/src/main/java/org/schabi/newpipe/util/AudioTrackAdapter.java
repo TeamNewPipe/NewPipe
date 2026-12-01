@@ -12,7 +12,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import org.schabi.newpipe.R;
-import org.schabi.newpipe.extractor.stream.AudioStream;
+import org.schabi.newpipe.extractor.stream.interfaces.Stream;
 import org.schabi.newpipe.util.StreamItemAdapter.StreamInfoWrapper;
 
 import java.io.Serializable;
@@ -20,7 +20,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 /**
- * A list adapter for groups of {@link AudioStream}s (audio tracks).
+ * A list adapter for groups of audio streams (audio tracks).
  */
 public class AudioTrackAdapter extends BaseAdapter {
     private final AudioTracksWrapper tracksWrapper;
@@ -35,7 +35,7 @@ public class AudioTrackAdapter extends BaseAdapter {
     }
 
     @Override
-    public List<AudioStream> getItem(final int position) {
+    public List<Stream> getItem(final int position) {
         return tracksWrapper.getTracksList().get(position).getStreamsList();
     }
 
@@ -60,14 +60,15 @@ public class AudioTrackAdapter extends BaseAdapter {
         final TextView qualityView = view.findViewById(R.id.stream_quality);
         final TextView sizeView = view.findViewById(R.id.stream_size);
 
-        final List<AudioStream> streams = getItem(position);
-        final AudioStream stream = streams.get(0);
+        final List<Stream> streams = getItem(position);
+        final Stream stream = streams.get(0);
 
         woSoundIconView.setVisibility(View.GONE);
         sizeView.setVisibility(View.VISIBLE);
 
-        if (stream.getAudioTrackId() != null) {
-            formatNameView.setText(stream.getAudioTrackId());
+        final String audioTrackId = StreamHelper.getAudioTrackId(stream);
+        if (audioTrackId != null) {
+            formatNameView.setText(audioTrackId);
         }
         qualityView.setText(Localization.audioTrackName(context, stream));
 
@@ -75,15 +76,15 @@ public class AudioTrackAdapter extends BaseAdapter {
     }
 
     public static class AudioTracksWrapper implements Serializable {
-        private final List<StreamInfoWrapper<AudioStream>> tracksList;
+        private final List<StreamInfoWrapper<Stream>> tracksList;
 
-        public AudioTracksWrapper(@NonNull final List<List<AudioStream>> groupedAudioStreams,
+        public AudioTracksWrapper(@NonNull final List<List<Stream>> groupedAudioStreams,
                                   @Nullable final Context context) {
             this.tracksList = groupedAudioStreams.stream().map(streams ->
                     new StreamInfoWrapper<>(streams, context)).collect(Collectors.toList());
         }
 
-        public List<StreamInfoWrapper<AudioStream>> getTracksList() {
+        public List<StreamInfoWrapper<Stream>> getTracksList() {
             return tracksList;
         }
 

@@ -29,8 +29,8 @@ import com.google.android.exoplayer2.PlaybackParameters;
 
 import org.schabi.newpipe.R;
 import org.schabi.newpipe.databinding.ActivityPlayerQueueControlBinding;
-import org.schabi.newpipe.extractor.stream.AudioStream;
 import org.schabi.newpipe.extractor.stream.StreamInfo;
+import org.schabi.newpipe.extractor.stream.interfaces.Stream;
 import org.schabi.newpipe.fragments.OnScrollBelowItemsListener;
 import org.schabi.newpipe.local.dialog.PlaylistDialog;
 import org.schabi.newpipe.player.event.PlayerEventListener;
@@ -46,9 +46,11 @@ import org.schabi.newpipe.util.Localization;
 import org.schabi.newpipe.util.NavigationHelper;
 import org.schabi.newpipe.util.PermissionHelper;
 import org.schabi.newpipe.util.ServiceHelper;
+import org.schabi.newpipe.util.StreamHelper;
 import org.schabi.newpipe.util.ThemeHelper;
 
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 
 public final class PlayQueueActivity extends AppCompatActivity
@@ -685,13 +687,13 @@ public final class PlayQueueActivity extends AppCompatActivity
         }
 
         final MenuItem audioTrackSelector = menu.findItem(R.id.action_audio_track);
-        final List<AudioStream> availableStreams =
+        final List<Stream> availableStreams =
                 Optional.ofNullable(player)
                         .map(Player::getCurrentMetadata)
                         .flatMap(MediaItemTag::getMaybeAudioTrack)
                         .map(MediaItemTag.AudioTrack::getAudioStreams)
                         .orElse(null);
-        final Optional<AudioStream> selectedAudioStream = Optional.ofNullable(player)
+        final Optional<Stream> selectedAudioStream = Optional.ofNullable(player)
                 .flatMap(Player::getSelectedAudioStream);
 
         if (availableStreams == null || availableStreams.size() < 2
@@ -702,18 +704,19 @@ public final class PlayQueueActivity extends AppCompatActivity
             audioTrackMenu.clear();
 
             for (int i = 0; i < availableStreams.size(); i++) {
-                final AudioStream audioStream = availableStreams.get(i);
+                final Stream audioStream = availableStreams.get(i);
                 audioTrackMenu.add(MENU_ID_AUDIO_TRACK, i, Menu.NONE,
                         Localization.audioTrackName(this, audioStream));
             }
 
-            final AudioStream s = selectedAudioStream.get();
+            final Stream s = selectedAudioStream.get();
             final String trackName = Localization.audioTrackName(this, s);
             audioTrackSelector.setTitle(
                     getString(R.string.play_queue_audio_track, trackName));
 
-            final String shortName = s.getAudioLocale() != null
-                    ? s.getAudioLocale().getLanguage() : trackName;
+            final Locale audioLocale = StreamHelper.getAudioLocale(s);
+            final String shortName = audioLocale != null
+                    ? audioLocale.getLanguage() : trackName;
             audioTrackSelector.setTitleCondensed(
                     shortName.substring(0, Math.min(shortName.length(), 2)));
             audioTrackSelector.setVisible(true);
@@ -730,13 +733,14 @@ public final class PlayQueueActivity extends AppCompatActivity
             return;
         }
         player.getCurrentMetadata().getMaybeAudioTrack().ifPresent(audioTrack -> {
-            final List<AudioStream> availableStreams = audioTrack.getAudioStreams();
+            final List<Stream> availableStreams = audioTrack.getAudioStreams();
             final int selectedStreamIndex = audioTrack.getSelectedAudioStreamIndex();
             if (selectedStreamIndex == itemId || availableStreams.size() <= itemId) {
                 return;
             }
 
-            final String newAudioTrack = availableStreams.get(itemId).getAudioTrackId();
+            final String newAudioTrack =
+                    StreamHelper.getAudioTrackId(availableStreams.get(itemId));
             player.setAudioTrack(newAudioTrack);
         });
     }

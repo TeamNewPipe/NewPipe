@@ -9,7 +9,7 @@ import static org.schabi.newpipe.player.helper.PlayerHelper.globalScreenOrientat
 import static org.schabi.newpipe.player.helper.PlayerHelper.isClearingQueueConfirmationRequired;
 import static org.schabi.newpipe.util.DependentPreferenceHelper.getResumePlaybackEnabled;
 import static org.schabi.newpipe.util.ExtractorHelper.showMetaInfoInTextView;
-import static org.schabi.newpipe.util.ListHelper.getUrlAndNonTorrentStreams;
+import static org.schabi.newpipe.util.ListHelper.getUriStreams;
 import static org.schabi.newpipe.util.NavigationHelper.openPlayQueue;
 
 import android.animation.ValueAnimator;
@@ -77,11 +77,9 @@ import org.schabi.newpipe.extractor.NewPipe;
 import org.schabi.newpipe.extractor.comments.CommentsInfoItem;
 import org.schabi.newpipe.extractor.exceptions.ContentNotSupportedException;
 import org.schabi.newpipe.extractor.exceptions.ExtractionException;
-import org.schabi.newpipe.extractor.stream.AudioStream;
-import org.schabi.newpipe.extractor.stream.Stream;
 import org.schabi.newpipe.extractor.stream.StreamInfo;
 import org.schabi.newpipe.extractor.stream.StreamType;
-import org.schabi.newpipe.extractor.stream.VideoStream;
+import org.schabi.newpipe.extractor.stream.interfaces.Stream;
 import org.schabi.newpipe.fragments.BackPressable;
 import org.schabi.newpipe.fragments.BaseStateFragment;
 import org.schabi.newpipe.fragments.EmptyFragment;
@@ -114,6 +112,7 @@ import org.schabi.newpipe.util.Localization;
 import org.schabi.newpipe.util.NavigationHelper;
 import org.schabi.newpipe.util.PermissionHelper;
 import org.schabi.newpipe.util.PlayButtonHelper;
+import org.schabi.newpipe.util.StreamHelper;
 import org.schabi.newpipe.util.StreamTypeUtil;
 import org.schabi.newpipe.util.ThemeHelper;
 import org.schabi.newpipe.util.external_communication.KoreUtils;
@@ -1638,14 +1637,25 @@ public final class VideoDetailFragment
             }
         }
 
+        if (StreamHelper.isEmpty(info)) {
+            // The extractor does not throw anymore when a service proposes no stream at all,
+            // so the empty list has to be reported here (see the migration guide, B8).
+            showSnackBarError(new ErrorInfo(
+                    new ExtractionException(getString(R.string.no_streams)),
+                    UserAction.REQUESTED_STREAM,
+                    "No stream extracted: " + info.getUrl(), info));
+        }
+
         binding.detailControlsDownload.setVisibility(
                 StreamTypeUtil.isLiveStream(info.getStreamType()) ? View.GONE : View.VISIBLE);
         binding.detailControlsBackground.setVisibility(
-                info.getAudioStreams().isEmpty() && info.getVideoStreams().isEmpty()
+                StreamHelper.getAudioStreams(info).isEmpty()
+                        && StreamHelper.getVideoStreams(info).isEmpty()
                         ? View.GONE : View.VISIBLE);
 
         final boolean noVideoStreams =
-                info.getVideoStreams().isEmpty() && info.getVideoOnlyStreams().isEmpty();
+                StreamHelper.getVideoStreams(info).isEmpty()
+                        && StreamHelper.getVideoOnlyStreams(info).isEmpty();
         binding.detailControlsPopup.setVisibility(noVideoStreams ? View.GONE : View.VISIBLE);
         binding.detailThumbnailPlayButton.setImageResource(
                 noVideoStreams ? R.drawable.ic_headset_shadow : R.drawable.ic_play_arrow_shadow);
@@ -2190,11 +2200,11 @@ public final class VideoDetailFragment
         builder.setNeutralButton(R.string.open_in_browser, (dialog, i) ->
                 ShareUtils.openUrlInBrowser(requireActivity(), url));
 
-        final List<VideoStream> videoStreamsForExternalPlayers =
+        final List<Stream> videoStreamsForExternalPlayers =
                 ListHelper.getSortedStreamVideosList(
                         activity,
-                        getUrlAndNonTorrentStreams(currentInfo.getVideoStreams()),
-                        getUrlAndNonTorrentStreams(currentInfo.getVideoOnlyStreams()),
+                        getUriStreams(StreamHelper.getVideoStreams(currentInfo)),
+                        getUriStreams(StreamHelper.getVideoOnlyStreams(currentInfo)),
                         false,
                         false
                 );
@@ -2207,7 +2217,7 @@ public final class VideoDetailFragment
             final int selectedVideoStreamIndexForExternalPlayers =
                     ListHelper.getDefaultResolutionIndex(activity, videoStreamsForExternalPlayers);
             final CharSequence[] resolutions = videoStreamsForExternalPlayers.stream()
-                    .map(VideoStream::getResolution).toArray(CharSequence[]::new);
+                    .map(StreamHelper::getResolution).toArray(CharSequence[]::new);
 
             builder.setSingleChoiceItems(resolutions, selectedVideoStreamIndexForExternalPlayers,
                     null);
@@ -2232,9 +2242,9 @@ public final class VideoDetailFragment
             return;
         }
 
-        final List<AudioStream> audioStreams = getUrlAndNonTorrentStreams(
-                currentInfo.getAudioStreams());
-        final List<AudioStream> audioTracks =
+        final List<Stream> audioStreams = getUriStreams(
+                StreamHelper.getAudioStreams(currentInfo));
+        final List<Stream> audioTracks =
                 ListHelper.getFilteredAudioStreams(activity, audioStreams);
 
         if (audioTracks.isEmpty()) {

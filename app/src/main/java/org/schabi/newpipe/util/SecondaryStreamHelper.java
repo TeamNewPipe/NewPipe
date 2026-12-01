@@ -5,10 +5,7 @@ import android.content.Context;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import org.schabi.newpipe.extractor.MediaFormat;
-import org.schabi.newpipe.extractor.stream.AudioStream;
-import org.schabi.newpipe.extractor.stream.Stream;
-import org.schabi.newpipe.extractor.stream.VideoStream;
+import org.schabi.newpipe.extractor.stream.interfaces.Stream;
 import org.schabi.newpipe.util.StreamItemAdapter.StreamInfoWrapper;
 
 import java.util.List;
@@ -38,16 +35,19 @@ public class SecondaryStreamHelper<T extends Stream> {
      * @return the selected audio stream or null if a candidate was not found
      */
     @Nullable
-    public static AudioStream getAudioStreamFor(@NonNull final Context context,
-                                                @NonNull final List<AudioStream> audioStreams,
-                                                @NonNull final VideoStream videoStream) {
-        final MediaFormat mediaFormat = videoStream.getFormat();
+    public static Stream getAudioStreamFor(@NonNull final Context context,
+                                           @NonNull final List<Stream> audioStreams,
+                                           @NonNull final Stream videoStream) {
+        final MediaFormat mediaFormat = MediaFormat.fromStream(videoStream);
 
         if (mediaFormat == MediaFormat.WEBM) {
             return audioStreams
                     .stream()
-                    .filter(audioStream -> audioStream.getFormat() == MediaFormat.WEBMA
-                            || audioStream.getFormat() == MediaFormat.WEBMA_OPUS)
+                    .filter(audioStream -> {
+                        final MediaFormat audioFormat = MediaFormat.fromStream(audioStream);
+                        return audioFormat == MediaFormat.WEBMA
+                                || audioFormat == MediaFormat.WEBMA_OPUS;
+                    })
                     .max(ListHelper.getAudioFormatComparator(MediaFormat.WEBMA,
                             ListHelper.isLimitingDataUsage(context)))
                     .orElse(null);
@@ -55,7 +55,8 @@ public class SecondaryStreamHelper<T extends Stream> {
         } else if (mediaFormat == MediaFormat.MPEG_4) {
             return audioStreams
                     .stream()
-                    .filter(audioStream -> audioStream.getFormat() == MediaFormat.M4A)
+                    .filter(audioStream ->
+                            MediaFormat.fromStream(audioStream) == MediaFormat.M4A)
                     .max(ListHelper.getAudioFormatComparator(MediaFormat.M4A,
                             ListHelper.isLimitingDataUsage(context)))
                     .orElse(null);

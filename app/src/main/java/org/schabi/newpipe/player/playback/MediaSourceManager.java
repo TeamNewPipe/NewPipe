@@ -21,6 +21,7 @@ import org.schabi.newpipe.player.playqueue.PlayQueueEvent.MoveEvent;
 import org.schabi.newpipe.player.playqueue.PlayQueueEvent;
 import org.schabi.newpipe.player.playqueue.PlayQueueEvent.RemoveEvent;
 import org.schabi.newpipe.player.playqueue.PlayQueueEvent.ReorderEvent;
+import org.schabi.newpipe.util.StreamHelper;
 
 import java.util.Collection;
 import java.util.Collections;
@@ -436,9 +437,11 @@ public class MediaSourceManager {
                         .orElseGet(() -> {
                             final String message = "Unable to resolve source from stream info. "
                                     + "URL: " + stream.getUrl()
-                                    + ", audio count: " + streamInfo.getAudioStreams().size()
-                                    + ", video count: " + streamInfo.getVideoOnlyStreams().size()
-                                    + ", " + streamInfo.getVideoStreams().size();
+                                    + ", audio count: "
+                                    + StreamHelper.getAudioStreams(streamInfo).size()
+                                    + ", video count: "
+                                    + StreamHelper.getVideoOnlyStreams(streamInfo).size()
+                                    + ", " + StreamHelper.getVideoStreams(streamInfo).size();
                             return FailedMediaSource.of(stream,
                                     new MediaSourceResolutionException(message));
                         })

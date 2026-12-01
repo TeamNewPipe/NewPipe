@@ -1,7 +1,5 @@
 package org.schabi.newpipe.player.resolver;
 
-import static org.schabi.newpipe.extractor.stream.AudioStream.UNKNOWN_BITRATE;
-import static org.schabi.newpipe.extractor.stream.VideoStream.RESOLUTION_UNKNOWN;
 import static org.schabi.newpipe.player.helper.PlayerDataSource.LIVE_STREAM_EDGE_GAP_MILLIS;
 
 import android.net.Uri;
@@ -17,32 +15,27 @@ import com.google.android.exoplayer2.source.dash.DashMediaSource;
 import com.google.android.exoplayer2.source.dash.manifest.DashManifest;
 import com.google.android.exoplayer2.source.dash.manifest.DashManifestParser;
 import com.google.android.exoplayer2.source.hls.HlsMediaSource;
-import com.google.android.exoplayer2.source.smoothstreaming.SsMediaSource;
-import com.google.android.exoplayer2.source.smoothstreaming.manifest.SsManifest;
-import com.google.android.exoplayer2.source.smoothstreaming.manifest.SsManifestParser;
 
-import org.schabi.newpipe.extractor.MediaFormat;
 import org.schabi.newpipe.extractor.ServiceList;
-import org.schabi.newpipe.extractor.services.youtube.ItagItem;
 import org.schabi.newpipe.extractor.services.youtube.dashmanifestcreators.CreationException;
-import org.schabi.newpipe.extractor.services.youtube.dashmanifestcreators.YoutubeOtfDashManifestCreator;
 import org.schabi.newpipe.extractor.services.youtube.dashmanifestcreators.YoutubePostLiveStreamDvrDashManifestCreator;
 import org.schabi.newpipe.extractor.services.youtube.dashmanifestcreators.YoutubeProgressiveDashManifestCreator;
-import org.schabi.newpipe.extractor.stream.AudioStream;
-import org.schabi.newpipe.extractor.stream.DeliveryMethod;
-import org.schabi.newpipe.extractor.stream.Stream;
+import org.schabi.newpipe.extractor.services.youtube.stream.YoutubeBaseDemuxedStream;
 import org.schabi.newpipe.extractor.stream.StreamInfo;
 import org.schabi.newpipe.extractor.stream.StreamType;
-import org.schabi.newpipe.extractor.stream.VideoStream;
-import org.schabi.newpipe.player.datasource.NonUriHlsDataSourceFactory;
+import org.schabi.newpipe.extractor.stream.StreamingProtocol;
+import org.schabi.newpipe.extractor.stream.interfaces.Stream;
 import org.schabi.newpipe.player.helper.PlayerDataSource;
 import org.schabi.newpipe.player.mediaitem.MediaItemTag;
 import org.schabi.newpipe.player.mediaitem.StreamInfoTag;
+import org.schabi.newpipe.util.MediaFormat;
+import org.schabi.newpipe.util.StreamHelper;
 import org.schabi.newpipe.util.StreamTypeUtil;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.util.Locale;
 import java.util.Objects;
 
 /**
@@ -67,10 +60,10 @@ public interface PlaybackResolver extends Resolver<StreamInfo, MediaSource> {
 
         // stream id (even if unknown)
         cacheKey.append(" ");
-        cacheKey.append(stream.getId());
+        cacheKey.append(Objects.toString(StreamHelper.getId(stream), ""));
 
         // mediaFormat (if not null)
-        final MediaFormat mediaFormat = stream.getFormat();
+        final MediaFormat mediaFormat = MediaFormat.fromStream(stream);
         if (mediaFormat != null) {
             cacheKey.append(" ");
             cacheKey.append(mediaFormat.getName());
@@ -87,14 +80,15 @@ public interface PlaybackResolver extends Resolver<StreamInfo, MediaSource> {
         // cache useless.
         if (resolutionOrBitrateUnknown && mediaFormat == null) {
             cacheKey.append(" ");
-            cacheKey.append(Objects.hash(stream.getContent(), stream.getManifestUrl()));
+            cacheKey.append(Objects.hash(StreamHelper.getUri(stream),
+                    stream.getStreamingProtocol()));
         }
 
         return cacheKey;
     }
 
     /**
-     * Builds the cache key of a {@link VideoStream video stream}.
+     * Builds the cache key of a video (or muxed) stream.
      *
      * <p>
      * A cache key is unique to the features of the provided video stream, and when possible
@@ -107,23 +101,24 @@ public interface PlaybackResolver extends Resolver<StreamInfo, MediaSource> {
      *
      * @param info        the {@link StreamInfo stream info}, to distinguish between streams with
      *                    the same features but coming from different stream infos
-     * @param videoStream the {@link VideoStream video stream} for which the cache key should be
-     *                    created
-     * @return a key to be used to store the cache of the provided {@link VideoStream video stream}
+     * @param videoStream the video stream for which the cache key should be created
+     * @return a key to be used to store the cache of the provided video stream
      */
-    static String cacheKeyOf(final StreamInfo info, final VideoStream videoStream) {
-        final boolean resolutionUnknown = videoStream.getResolution().equals(RESOLUTION_UNKNOWN);
+    static String cacheKeyOfVideo(final StreamInfo info, final Stream videoStream) {
+        final String resolution = StreamHelper.getResolution(videoStream);
+        final boolean resolutionUnknown =
+                StreamHelper.RESOLUTION_UNKNOWN.equals(resolution);
         final StringBuilder cacheKey = commonCacheKeyOf(info, videoStream, resolutionUnknown);
 
         // resolution (if known)
         if (!resolutionUnknown) {
             cacheKey.append(" ");
-            cacheKey.append(videoStream.getResolution());
+            cacheKey.append(resolution);
         }
 
         // isVideoOnly
         cacheKey.append(" ");
-        cacheKey.append(videoStream.isVideoOnly());
+        cacheKey.append(StreamHelper.isVideoOnly(videoStream));
 
         return cacheKey.toString();
     }
@@ -132,8 +127,8 @@ public interface PlaybackResolver extends Resolver<StreamInfo, MediaSource> {
      * Builds the cache key of an audio stream.
      *
      * <p>
-     * A cache key is unique to the features of the provided {@link AudioStream audio stream}, and
-     * when possible independent of <i>transient</i> parameters (such as the URL of the stream).
+     * A cache key is unique to the features of the provided audio stream, and when possible
+     * independent of <i>transient</i> parameters (such as the URL of the stream).
      * This ensures that there are no conflicts, but also that the cache is used as much as
      * possible: the same cache should be used for two streams which have the same features but
      * e.g. a different URL, since the URL might have been reloaded in the meantime, but the stream
@@ -142,51 +137,56 @@ public interface PlaybackResolver extends Resolver<StreamInfo, MediaSource> {
      *
      * @param info        the {@link StreamInfo stream info}, to distinguish between streams with
      *                    the same features but coming from different stream infos
-     * @param audioStream the {@link AudioStream audio stream} for which the cache key should be
-     *                    created
-     * @return a key to be used to store the cache of the provided {@link AudioStream audio stream}
+     * @param audioStream the audio stream for which the cache key should be created
+     * @return a key to be used to store the cache of the provided audio stream
      */
-    static String cacheKeyOf(final StreamInfo info, final AudioStream audioStream) {
-        final boolean averageBitrateUnknown = audioStream.getAverageBitrate() == UNKNOWN_BITRATE;
-        final StringBuilder cacheKey = commonCacheKeyOf(info, audioStream, averageBitrateUnknown);
+    static String cacheKeyOfAudio(final StreamInfo info, final Stream audioStream) {
+        final Integer averageBitrate = StreamHelper.getAverageBitrate(audioStream);
+        final boolean averageBitrateUnknown = averageBitrate == null;
+        final StringBuilder cacheKey =
+                commonCacheKeyOf(info, audioStream, averageBitrateUnknown);
 
         // averageBitrate (if known)
         if (!averageBitrateUnknown) {
             cacheKey.append(" ");
-            cacheKey.append(audioStream.getAverageBitrate());
+            cacheKey.append(averageBitrate);
         }
 
-        if (audioStream.getAudioTrackId() != null) {
+        final String audioTrackId = StreamHelper.getAudioTrackId(audioStream);
+        if (audioTrackId != null) {
             cacheKey.append(" ");
-            cacheKey.append(audioStream.getAudioTrackId());
+            cacheKey.append(audioTrackId);
         }
 
-        if (audioStream.getAudioLocale() != null) {
+        final Locale audioLocale = StreamHelper.getAudioLocale(audioStream);
+        if (audioLocale != null) {
             cacheKey.append(" ");
-            cacheKey.append(audioStream.getAudioLocale().getISO3Language());
+            cacheKey.append(audioLocale.getISO3Language());
         }
 
         return cacheKey.toString();
     }
 
     /**
-     * Use common base type {@link Stream} to handle {@link AudioStream} or {@link VideoStream}
-     * transparently. For more info see {@link #cacheKeyOf(StreamInfo, AudioStream)} or
-     * {@link #cacheKeyOf(StreamInfo, VideoStream)}.
+     * Use common base type {@link Stream} to handle audio and video streams transparently. For
+     * more info see {@link #cacheKeyOfAudio(StreamInfo, Stream)} or
+     * {@link #cacheKeyOfVideo(StreamInfo, Stream)}.
      *
      * @param info   the {@link StreamInfo stream info}, to distinguish between streams with
      *               the same features but coming from different stream infos
-     * @param stream the {@link Stream} ({@link AudioStream} or {@link VideoStream})
-     *               for which the cache key should be created
+     * @param stream the stream for which the cache key should be created
      * @return a key to be used to store the cache of the provided {@link Stream}
      */
     static String cacheKeyOf(final StreamInfo info, final Stream stream) {
-        if (stream instanceof AudioStream) {
-            return cacheKeyOf(info, (AudioStream) stream);
-        } else if (stream instanceof VideoStream) {
-            return cacheKeyOf(info, (VideoStream) stream);
+        if (StreamHelper.isVideo(stream)) {
+            return cacheKeyOfVideo(info, stream);
+        } else if (StreamHelper.isAudio(stream)) {
+            return cacheKeyOfAudio(info, stream);
+        } else if (StreamHelper.isMuxed(stream)) {
+            // Muxed streams which carry no video track only have audio to cache
+            return cacheKeyOfAudio(info, stream);
         }
-        throw new RuntimeException("no audio or video stream. That should never happen");
+        return commonCacheKeyOf(info, stream, true).toString();
     }
     //endregion
 
@@ -203,12 +203,16 @@ public interface PlaybackResolver extends Resolver<StreamInfo, MediaSource> {
             final StreamInfoTag tag = StreamInfoTag.of(info);
             // Prefer DASH over HLS because of an exoPlayer bug that causes the background player to
             // also fetch the video stream even if it is supposed to just fetch the audio stream.
-            if (!info.getDashMpdUrl().isEmpty()) {
+            final String dashManifestUrl =
+                    manifestUrlOf(info, StreamingProtocol.DASH);
+            if (dashManifestUrl != null) {
                 return buildLiveMediaSource(
-                        dataSource, info.getDashMpdUrl(), C.CONTENT_TYPE_DASH, tag);
+                        dataSource, dashManifestUrl, C.CONTENT_TYPE_DASH, tag);
             }
-            if (!info.getHlsUrl().isEmpty()) {
-                return buildLiveMediaSource(dataSource, info.getHlsUrl(), C.CONTENT_TYPE_HLS, tag);
+            final String hlsManifestUrl =
+                    manifestUrlOf(info, StreamingProtocol.HLS);
+            if (hlsManifestUrl != null) {
+                return buildLiveMediaSource(dataSource, hlsManifestUrl, C.CONTENT_TYPE_HLS, tag);
             }
         } catch (final Exception e) {
             Log.w(TAG, "Error when generating live media source, falling back to standard sources",
@@ -218,15 +222,29 @@ public interface PlaybackResolver extends Resolver<StreamInfo, MediaSource> {
         return null;
     }
 
+    /**
+     * Get the URL of the manifest stream of the given protocol, if the stream info has one.
+     *
+     * @param info     the stream info to look into
+     * @param protocol the wanted streaming protocol
+     * @return the URL of the manifest stream or {@code null} if there is none
+     */
+    @Nullable
+    static String manifestUrlOf(final StreamInfo info, final StreamingProtocol protocol) {
+        final Stream manifest = StreamHelper.getManifestStream(info, protocol);
+        if (manifest == null) {
+            return null;
+        }
+        final String url = StreamHelper.getUri(manifest);
+        return url == null || url.isEmpty() ? null : url;
+    }
+
     static MediaSource buildLiveMediaSource(final PlayerDataSource dataSource,
                                             final String sourceUrl,
                                             @C.ContentType final int type,
                                             final MediaItemTag metadata) throws ResolverException {
         final MediaSource.Factory factory;
         switch (type) {
-            case C.CONTENT_TYPE_SS:
-                factory = dataSource.getLiveSsMediaSourceFactory();
-                break;
             case C.CONTENT_TYPE_DASH:
                 if (metadata.getServiceId() == ServiceList.YouTube.getServiceId()) {
                     factory = dataSource.getLiveYoutubeDashMediaSourceFactory();
@@ -266,19 +284,18 @@ public interface PlaybackResolver extends Resolver<StreamInfo, MediaSource> {
             return createYoutubeMediaSource(stream, streamInfo, dataSource, cacheKey, metadata);
         }
 
-        final DeliveryMethod deliveryMethod = stream.getDeliveryMethod();
-        switch (deliveryMethod) {
-            case PROGRESSIVE_HTTP:
+        final StreamingProtocol protocol = stream.getStreamingProtocol();
+        switch (protocol) {
+            case PROGRESSIVE:
                 return buildProgressiveMediaSource(dataSource, stream, cacheKey, metadata);
             case DASH:
                 return buildDashMediaSource(dataSource, stream, cacheKey, metadata);
             case HLS:
                 return buildHlsMediaSource(dataSource, stream, cacheKey, metadata);
-            case SS:
-                return buildSSMediaSource(dataSource, stream, cacheKey, metadata);
-            // Torrent streams are not supported by ExoPlayer
+            // Custom protocols (e.g. YouTube's SABR) are not implemented by the app
+            case CUSTOM:
             default:
-                throw new ResolverException("Unsupported delivery type: " + deliveryMethod);
+                throw new ResolverException("Unsupported streaming protocol: " + protocol);
         }
     }
 
@@ -287,14 +304,11 @@ public interface PlaybackResolver extends Resolver<StreamInfo, MediaSource> {
             final Stream stream,
             final String cacheKey,
             final MediaItemTag metadata) throws ResolverException {
-        if (!stream.isUrl()) {
-            throw new ResolverException("Non URI progressive contents are not supported");
-        }
-        throwResolverExceptionIfUrlNullOrEmpty(stream.getContent());
+        final String url = requireUri(stream);
         return dataSource.getProgressiveMediaSourceFactory().createMediaSource(
                 new MediaItem.Builder()
                         .setTag(metadata)
-                        .setUri(Uri.parse(stream.getContent()))
+                        .setUri(Uri.parse(url))
                         .setCustomCacheKey(cacheKey)
                         .build());
     }
@@ -304,35 +318,13 @@ public interface PlaybackResolver extends Resolver<StreamInfo, MediaSource> {
                                                         final String cacheKey,
                                                         final MediaItemTag metadata)
             throws ResolverException {
-
-        if (stream.isUrl()) {
-            throwResolverExceptionIfUrlNullOrEmpty(stream.getContent());
-            return dataSource.getDashMediaSourceFactory().createMediaSource(
-                    new MediaItem.Builder()
-                            .setTag(metadata)
-                            .setUri(Uri.parse(stream.getContent()))
-                            .setCustomCacheKey(cacheKey)
-                            .build());
-        }
-
-        try {
-            return dataSource.getDashMediaSourceFactory().createMediaSource(
-                    createDashManifest(stream.getContent(), stream),
-                    new MediaItem.Builder()
-                            .setTag(metadata)
-                            .setUri(manifestUrlToUri(stream.getManifestUrl()))
-                            .setCustomCacheKey(cacheKey)
-                            .build());
-        } catch (final IOException e) {
-            throw new ResolverException(
-                    "Could not create a DASH media source/manifest from the manifest text", e);
-        }
-    }
-
-    private static DashManifest createDashManifest(final String manifestContent,
-                                                   final Stream stream) throws IOException {
-        return new DashManifestParser().parse(manifestUrlToUri(stream.getManifestUrl()),
-                new ByteArrayInputStream(manifestContent.getBytes(StandardCharsets.UTF_8)));
+        final String url = requireUri(stream);
+        return dataSource.getDashMediaSourceFactory().createMediaSource(
+                new MediaItem.Builder()
+                        .setTag(metadata)
+                        .setUri(Uri.parse(url))
+                        .setCustomCacheKey(cacheKey)
+                        .build());
     }
 
     private static HlsMediaSource buildHlsMediaSource(final PlayerDataSource dataSource,
@@ -340,60 +332,11 @@ public interface PlaybackResolver extends Resolver<StreamInfo, MediaSource> {
                                                       final String cacheKey,
                                                       final MediaItemTag metadata)
             throws ResolverException {
-        if (stream.isUrl()) {
-            throwResolverExceptionIfUrlNullOrEmpty(stream.getContent());
-            return dataSource.getHlsMediaSourceFactory(null).createMediaSource(
-                    new MediaItem.Builder()
-                            .setTag(metadata)
-                            .setUri(Uri.parse(stream.getContent()))
-                            .setCustomCacheKey(cacheKey)
-                            .build());
-        }
-
-        final NonUriHlsDataSourceFactory.Builder hlsDataSourceFactoryBuilder =
-                new NonUriHlsDataSourceFactory.Builder();
-        hlsDataSourceFactoryBuilder.setPlaylistString(stream.getContent());
-
-        return dataSource.getHlsMediaSourceFactory(hlsDataSourceFactoryBuilder)
-                .createMediaSource(new MediaItem.Builder()
-                        .setTag(metadata)
-                        .setUri(manifestUrlToUri(stream.getManifestUrl()))
-                        .setCustomCacheKey(cacheKey)
-                        .build());
-    }
-
-    private static SsMediaSource buildSSMediaSource(final PlayerDataSource dataSource,
-                                                    final Stream stream,
-                                                    final String cacheKey,
-                                                    final MediaItemTag metadata)
-            throws ResolverException {
-        if (stream.isUrl()) {
-            throwResolverExceptionIfUrlNullOrEmpty(stream.getContent());
-            return dataSource.getSSMediaSourceFactory().createMediaSource(
-                    new MediaItem.Builder()
-                            .setTag(metadata)
-                            .setUri(Uri.parse(stream.getContent()))
-                            .setCustomCacheKey(cacheKey)
-                            .build());
-        }
-
-        final Uri manifestUri = manifestUrlToUri(stream.getManifestUrl());
-
-        final SsManifest smoothStreamingManifest;
-        try {
-            final ByteArrayInputStream smoothStreamingManifestInput = new ByteArrayInputStream(
-                    stream.getContent().getBytes(StandardCharsets.UTF_8));
-            smoothStreamingManifest = new SsManifestParser().parse(manifestUri,
-                    smoothStreamingManifestInput);
-        } catch (final IOException e) {
-            throw new ResolverException("Error when parsing manual SS manifest", e);
-        }
-
-        return dataSource.getSSMediaSourceFactory().createMediaSource(
-                smoothStreamingManifest,
+        final String url = requireUri(stream);
+        return dataSource.getHlsMediaSourceFactory(null).createMediaSource(
                 new MediaItem.Builder()
                         .setTag(metadata)
-                        .setUri(manifestUri)
+                        .setUri(Uri.parse(url))
                         .setCustomCacheKey(cacheKey)
                         .build());
     }
@@ -407,7 +350,8 @@ public interface PlaybackResolver extends Resolver<StreamInfo, MediaSource> {
                                                         final String cacheKey,
                                                         final MediaItemTag metadata)
             throws ResolverException {
-        if (!(stream instanceof AudioStream || stream instanceof VideoStream)) {
+        if (!(StreamHelper.isVideo(stream) || StreamHelper.isAudio(stream)
+                || StreamHelper.isMuxed(stream) || StreamHelper.isSubtitles(stream))) {
             throw new ResolverException("Generation of YouTube DASH manifest for "
                     + stream.getClass().getSimpleName() + " is not supported");
         }
@@ -417,20 +361,21 @@ public interface PlaybackResolver extends Resolver<StreamInfo, MediaSource> {
             return createYoutubeMediaSourceOfVideoStreamType(dataSource, stream, streamInfo,
                     cacheKey, metadata);
         } else if (streamType == StreamType.POST_LIVE_STREAM) {
-            // If the content is not an URL, uses the DASH delivery method and if the stream type
-            // of the stream is a post live stream, it means that the content is an ended
-            // livestream so we need to generate the manifest corresponding to the content
+            // If the stream type of the stream is a post live stream, it means that the stream is
+            // an ended livestream so we need to generate the manifest corresponding to the content
             // (which is the last segment of the stream)
+            if (!(stream instanceof YoutubeBaseDemuxedStream)) {
+                throw new ResolverException("YouTube post live stream is not a demuxed stream: "
+                        + stream.getClass().getSimpleName());
+            }
 
             try {
-                final ItagItem itagItem = Objects.requireNonNull(stream.getItagItem());
                 final String manifestString = YoutubePostLiveStreamDvrDashManifestCreator
-                        .fromPostLiveStreamDvrStreamingUrl(stream.getContent(),
-                                itagItem,
-                                itagItem.getTargetDurationSec(),
+                        .fromPostLiveStreamDvrStreamingUrl(requireUri(stream),
+                                (YoutubeBaseDemuxedStream) stream,
                                 streamInfo.getDuration());
                 return buildYoutubeManualDashMediaSource(dataSource,
-                        createDashManifest(manifestString, stream), stream, cacheKey,
+                        createDashManifest(manifestString, requireUri(stream)), stream, cacheKey,
                         metadata);
             } catch (final CreationException | IOException | NullPointerException e) {
                 throw new ResolverException(
@@ -448,18 +393,23 @@ public interface PlaybackResolver extends Resolver<StreamInfo, MediaSource> {
             final StreamInfo streamInfo,
             final String cacheKey,
             final MediaItemTag metadata) throws ResolverException {
-        final DeliveryMethod deliveryMethod = stream.getDeliveryMethod();
-        switch (deliveryMethod) {
-            case PROGRESSIVE_HTTP:
-                if ((stream instanceof VideoStream && ((VideoStream) stream).isVideoOnly())
-                        || stream instanceof AudioStream) {
+        final StreamingProtocol protocol = stream.getStreamingProtocol();
+        switch (protocol) {
+            case PROGRESSIVE:
+                // Legacy progressive muxed streams (and subtitles, which are handled by
+                // VideoPlaybackResolver): play them as they are
+                return buildYoutubeProgressiveMediaSource(dataSource, stream, cacheKey, metadata);
+            case DASH:
+                // Adaptive streams (audio-only or video-only) are single media files: wrap them
+                // in a generated DASH manifest so ExoPlayer can handle them properly.
+                if (stream instanceof YoutubeBaseDemuxedStream youtubeStream) {
+                    final String url = requireUri(stream);
                     try {
                         final String manifestString = YoutubeProgressiveDashManifestCreator
-                                .fromProgressiveStreamingUrl(stream.getContent(),
-                                        Objects.requireNonNull(stream.getItagItem()),
+                                .fromProgressiveStreamingUrl(url, youtubeStream,
                                         streamInfo.getDuration());
                         return buildYoutubeManualDashMediaSource(dataSource,
-                                createDashManifest(manifestString, stream), stream, cacheKey,
+                                createDashManifest(manifestString, url), stream, cacheKey,
                                 metadata);
                     } catch (final CreationException | IOException | NullPointerException e) {
                         Log.w(TAG, "Error when generating or parsing DASH manifest of "
@@ -468,42 +418,20 @@ public interface PlaybackResolver extends Resolver<StreamInfo, MediaSource> {
                         return buildYoutubeProgressiveMediaSource(dataSource, stream, cacheKey,
                                 metadata);
                     }
-                } else {
-                    // Legacy progressive streams, subtitles are handled by
-                    // VideoPlaybackResolver
-                    return buildYoutubeProgressiveMediaSource(dataSource, stream, cacheKey,
-                            metadata);
                 }
-            case DASH:
-                // If the content is not a URL, uses the DASH delivery method and if the stream
-                // type of the stream is a video stream, it means the content is an OTF stream
-                // so we need to generate the manifest corresponding to the content (which is
-                // the base URL of the OTF stream).
-
-                try {
-                    final String manifestString = YoutubeOtfDashManifestCreator
-                            .fromOtfStreamingUrl(stream.getContent(),
-                                    Objects.requireNonNull(stream.getItagItem()),
-                                    streamInfo.getDuration());
-                    return buildYoutubeManualDashMediaSource(dataSource,
-                            createDashManifest(manifestString, stream), stream, cacheKey,
-                            metadata);
-                } catch (final CreationException | IOException | NullPointerException e) {
-                    Log.e(TAG,
-                            "Error when generating the DASH manifest of YouTube OTF stream", e);
-                    throw new ResolverException(
-                            "Error when generating the DASH manifest of YouTube OTF stream", e);
-                }
+                // Anything else delivered over DASH (e.g. a manifest stream) is played by URL
+                return buildDashMediaSource(dataSource, stream, cacheKey, metadata);
             case HLS:
                 return dataSource.getYoutubeHlsMediaSourceFactory().createMediaSource(
                         new MediaItem.Builder()
                                 .setTag(metadata)
-                                .setUri(Uri.parse(stream.getContent()))
+                                .setUri(Uri.parse(requireUri(stream)))
                                 .setCustomCacheKey(cacheKey)
                                 .build());
+            case CUSTOM:
             default:
-                throw new ResolverException("Unsupported delivery method for YouTube contents: "
-                        + deliveryMethod);
+                throw new ResolverException("Unsupported streaming protocol for YouTube contents: "
+                        + protocol);
         }
     }
 
@@ -516,7 +444,8 @@ public interface PlaybackResolver extends Resolver<StreamInfo, MediaSource> {
         return dataSource.getYoutubeDashMediaSourceFactory().createMediaSource(dashManifest,
                 new MediaItem.Builder()
                         .setTag(metadata)
-                        .setUri(Uri.parse(stream.getContent()))
+                        .setUri(Uri.parse(Objects.requireNonNullElse(
+                                StreamHelper.getUri(stream), "")))
                         .setCustomCacheKey(cacheKey)
                         .build());
     }
@@ -525,11 +454,12 @@ public interface PlaybackResolver extends Resolver<StreamInfo, MediaSource> {
             final PlayerDataSource dataSource,
             final Stream stream,
             final String cacheKey,
-            final MediaItemTag metadata) {
+            final MediaItemTag metadata) throws ResolverException {
+        final String url = requireUri(stream);
         return dataSource.getYoutubeProgressiveMediaSourceFactory()
                 .createMediaSource(new MediaItem.Builder()
                         .setTag(metadata)
-                        .setUri(Uri.parse(stream.getContent()))
+                        .setUri(Uri.parse(url))
                         .setCustomCacheKey(cacheKey)
                         .build());
     }
@@ -537,8 +467,27 @@ public interface PlaybackResolver extends Resolver<StreamInfo, MediaSource> {
 
 
     //region Utils
+    private static DashManifest createDashManifest(final String manifestContent,
+                                                   final String manifestUrl) throws IOException {
+        return new DashManifestParser().parse(manifestUrlToUri(manifestUrl),
+                new ByteArrayInputStream(manifestContent.getBytes(StandardCharsets.UTF_8)));
+    }
+
     private static Uri manifestUrlToUri(final String manifestUrl) {
         return Uri.parse(Objects.requireNonNullElse(manifestUrl, ""));
+    }
+
+    /**
+     * Get the URL the given stream is delivered by.
+     *
+     * @param stream the stream to get the URL of
+     * @return the URL of the stream
+     * @throws ResolverException if the stream is not delivered by a usable URI
+     */
+    private static String requireUri(final Stream stream) throws ResolverException {
+        final String url = StreamHelper.getUri(stream);
+        throwResolverExceptionIfUrlNullOrEmpty(url);
+        return url;
     }
 
     private static void throwResolverExceptionIfUrlNullOrEmpty(@Nullable final String url)

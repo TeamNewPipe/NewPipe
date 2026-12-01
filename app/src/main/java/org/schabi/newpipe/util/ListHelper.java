@@ -14,12 +14,11 @@ import androidx.core.content.ContextCompat;
 import androidx.preference.PreferenceManager;
 
 import org.schabi.newpipe.R;
-import org.schabi.newpipe.extractor.MediaFormat;
-import org.schabi.newpipe.extractor.stream.AudioStream;
+import org.schabi.newpipe.extractor.services.youtube.stream.YoutubeBaseDemuxedStream;
 import org.schabi.newpipe.extractor.stream.AudioTrackType;
-import org.schabi.newpipe.extractor.stream.DeliveryMethod;
-import org.schabi.newpipe.extractor.stream.Stream;
-import org.schabi.newpipe.extractor.stream.VideoStream;
+import org.schabi.newpipe.extractor.stream.StreamingProtocol;
+import org.schabi.newpipe.extractor.stream.deliverysource.uri.UriDeliverySource;
+import org.schabi.newpipe.extractor.stream.interfaces.Stream;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -58,7 +57,7 @@ public final class ListHelper {
     /**
      * List of supported YouTube Itag ids.
      * The original order is kept.
-     * @see org.schabi.newpipe.extractor.services.youtube.ItagItem
+     * @see org.schabi.newpipe.extractor.services.youtube.stream.Itag
      */
     private static final List<Integer> SUPPORTED_ITAG_IDS =
             List.of(
@@ -79,7 +78,7 @@ public final class ListHelper {
      * @see #getDefaultResolutionIndex(String, String, MediaFormat, List)
      */
     public static int getDefaultResolutionIndex(final Context context,
-                                                final List<VideoStream> videoStreams) {
+                                                final List<Stream> videoStreams) {
         final String defaultResolution = computeDefaultResolution(context,
                 R.string.default_resolution_key, R.string.default_resolution_value);
         return getDefaultResolutionWithDefaultFormat(context, defaultResolution, videoStreams);
@@ -93,7 +92,7 @@ public final class ListHelper {
      * @see #getDefaultResolutionIndex(String, String, MediaFormat, List)
      */
     public static int getResolutionIndex(final Context context,
-                                         final List<VideoStream> videoStreams,
+                                         final List<Stream> videoStreams,
                                          final String defaultResolution) {
         return getDefaultResolutionWithDefaultFormat(context, defaultResolution, videoStreams);
     }
@@ -105,7 +104,7 @@ public final class ListHelper {
      * @see #getDefaultResolutionIndex(String, String, MediaFormat, List)
      */
     public static int getPopupDefaultResolutionIndex(final Context context,
-                                                     final List<VideoStream> videoStreams) {
+                                                     final List<Stream> videoStreams) {
         final String defaultResolution = computeDefaultResolution(context,
                 R.string.default_popup_resolution_key, R.string.default_popup_resolution_value);
         return getDefaultResolutionWithDefaultFormat(context, defaultResolution, videoStreams);
@@ -119,38 +118,38 @@ public final class ListHelper {
      * @see #getDefaultResolutionIndex(String, String, MediaFormat, List)
      */
     public static int getPopupResolutionIndex(final Context context,
-                                              final List<VideoStream> videoStreams,
+                                              final List<Stream> videoStreams,
                                               final String defaultResolution) {
         return getDefaultResolutionWithDefaultFormat(context, defaultResolution, videoStreams);
     }
 
     public static int getDefaultAudioFormat(final Context context,
-                                            final List<AudioStream> audioStreams) {
+                                            final List<Stream> audioStreams) {
         return getAudioIndexByHighestRank(audioStreams,
                 getAudioTrackComparator(context).thenComparing(getAudioFormatComparator(context)));
     }
 
     public static int getDefaultAudioTrackGroup(final Context context,
-                                                final List<List<AudioStream>> groupedAudioStreams) {
+                                                final List<List<Stream>> groupedAudioStreams) {
         if (groupedAudioStreams == null || groupedAudioStreams.isEmpty()) {
             return -1;
         }
 
-        final Comparator<AudioStream> cmp = getAudioTrackComparator(context);
-        final List<AudioStream> highestRanked = groupedAudioStreams.stream()
+        final Comparator<Stream> cmp = getAudioTrackComparator(context);
+        final List<Stream> highestRanked = groupedAudioStreams.stream()
                 .max((o1, o2) -> cmp.compare(o1.get(0), o2.get(0)))
                 .orElse(null);
         return groupedAudioStreams.indexOf(highestRanked);
     }
 
     public static int getAudioFormatIndex(final Context context,
-                                          final List<AudioStream> audioStreams,
+                                          final List<Stream> audioStreams,
                                           @Nullable final String trackId) {
         if (trackId != null) {
             for (int i = 0; i < audioStreams.size(); i++) {
-                final AudioStream s = audioStreams.get(i);
-                if (s.getAudioTrackId() != null
-                        && s.getAudioTrackId().equals(trackId)) {
+                final Stream s = audioStreams.get(i);
+                final String audioTrackId = StreamHelper.getAudioTrackId(s);
+                if (audioTrackId != null && audioTrackId.equals(trackId)) {
                     return i;
                 }
             }
@@ -159,34 +158,39 @@ public final class ListHelper {
     }
 
     /**
-     * Return a {@link Stream} list which uses the given delivery method from a {@link Stream}
+     * Return a {@link Stream} list which uses the given streaming protocol from a {@link Stream}
      * list.
      *
      * @param streamList     the original {@link Stream stream} list
-     * @param deliveryMethod the {@link DeliveryMethod delivery method}
+     * @param protocol       the {@link StreamingProtocol streaming protocol}
      * @param <S>            the item type's class that extends {@link Stream}
-     * @return a {@link Stream stream} list which uses the given delivery method
+     * @return a {@link Stream stream} list which uses the given streaming protocol
      */
     @NonNull
-    public static <S extends Stream> List<S> getStreamsOfSpecifiedDelivery(
+    public static <S extends Stream> List<S> getStreamsOfProtocol(
             @Nullable final List<S> streamList,
-            final DeliveryMethod deliveryMethod) {
+            final StreamingProtocol protocol) {
         return getFilteredStreamList(streamList,
-                stream -> stream.getDeliveryMethod() == deliveryMethod);
+                stream -> stream.getStreamingProtocol() == protocol);
     }
 
     /**
-     * Return a {@link Stream} list which only contains URL streams and non-torrent streams.
+     * Return a {@link Stream} list which only contains streams that can be fetched by their URL.
+     *
+     * <p>
+     * Streams of a custom protocol (e.g. YouTube's SABR streams) are excluded: their URL is an
+     * endpoint of a protocol which cannot be simply opened.
+     * </p>
      *
      * @param streamList the original stream list
      * @param <S>        the item type's class that extends {@link Stream}
-     * @return a stream list which only contains URL streams and non-torrent streams
+     * @return a stream list which only contains streams that can be fetched by their URL
      */
     @NonNull
-    public static <S extends Stream> List<S> getUrlAndNonTorrentStreams(
-            @Nullable final List<S> streamList) {
+    public static <S extends Stream> List<S> getUriStreams(@Nullable final List<S> streamList) {
         return getFilteredStreamList(streamList,
-                stream -> stream.isUrl() && stream.getDeliveryMethod() != DeliveryMethod.TORRENT);
+                stream -> stream.getDeliverySource() instanceof UriDeliverySource
+                        && stream.getStreamingProtocol() != StreamingProtocol.CUSTOM);
     }
 
     /**
@@ -194,8 +198,8 @@ public final class ListHelper {
      *
      * <p>
      * Some formats are not supported, see {@link #SUPPORTED_ITAG_IDS} for more details.
-     * Torrent streams are also removed, because they cannot be retrieved, like OPUS streams using
-     * HLS as their delivery method, since they are not supported by ExoPlayer.
+     * Streams using a custom protocol (e.g. YouTube's SABR streams) are also removed, as the app
+     * does not implement them.
      * </p>
      *
      * @param <S>        the item type's class that extends {@link Stream}
@@ -208,12 +212,24 @@ public final class ListHelper {
             @Nullable final List<S> streamList, final int serviceId) {
         final int youtubeServiceId = YouTube.getServiceId();
         return getFilteredStreamList(streamList,
-                stream -> stream.getDeliveryMethod() != DeliveryMethod.TORRENT
-                        && (stream.getDeliveryMethod() != DeliveryMethod.HLS
-                        || stream.getFormat() != MediaFormat.OPUS)
-                        && (serviceId != youtubeServiceId
-                        || stream.getItagItem() == null
-                        || SUPPORTED_ITAG_IDS.contains(stream.getItagItem().id)));
+                stream -> {
+                    if (stream.getStreamingProtocol() == StreamingProtocol.CUSTOM) {
+                        // Custom protocols such as YouTube's SABR are not supported by the app
+                        return false;
+                    }
+                    if (stream.getStreamingProtocol() == StreamingProtocol.HLS
+                            && MediaFormat.fromStream(stream) == MediaFormat.OPUS) {
+                        // OPUS streams using HLS as their delivery method are not supported by
+                        // ExoPlayer
+                        return false;
+                    }
+                    if (serviceId == youtubeServiceId
+                            && stream instanceof YoutubeBaseDemuxedStream youtubeStream) {
+                        final Integer itagId = youtubeStream.getItag().id;
+                        return itagId == null || SUPPORTED_ITAG_IDS.contains(itagId);
+                    }
+                    return true;
+                });
     }
 
     /**
@@ -229,10 +245,10 @@ public final class ListHelper {
      * @return the sorted list
      */
     @NonNull
-    public static List<VideoStream> getSortedStreamVideosList(
+    public static List<Stream> getSortedStreamVideosList(
             @NonNull final Context context,
-            @Nullable final List<VideoStream> videoStreams,
-            @Nullable final List<VideoStream> videoOnlyStreams,
+            @Nullable final List<Stream> videoStreams,
+            @Nullable final List<Stream> videoOnlyStreams,
             final boolean ascendingOrder,
             final boolean preferVideoOnlyStreams) {
         final SharedPreferences preferences =
@@ -290,27 +306,26 @@ public final class ListHelper {
      * @param audioStreams the list of audio streams
      * @return the sorted, filtered list
      */
-    public static List<AudioStream> getFilteredAudioStreams(
+    public static List<Stream> getFilteredAudioStreams(
             @NonNull final Context context,
-            @Nullable final List<AudioStream> audioStreams) {
+            @Nullable final List<Stream> audioStreams) {
         if (audioStreams == null) {
             return Collections.emptyList();
         }
 
-        final HashMap<String, AudioStream> collectedStreams = new HashMap<>();
+        final HashMap<String, Stream> collectedStreams = new HashMap<>();
 
-        final Comparator<AudioStream> cmp = getAudioFormatComparator(context);
+        final Comparator<Stream> cmp = getAudioFormatComparator(context);
 
-        for (final AudioStream stream : audioStreams) {
-            if (stream.getDeliveryMethod() == DeliveryMethod.TORRENT
-                    || (stream.getDeliveryMethod() == DeliveryMethod.HLS
-                    && stream.getFormat() == MediaFormat.OPUS)) {
+        for (final Stream stream : audioStreams) {
+            if (stream.getStreamingProtocol() == StreamingProtocol.HLS
+                    && MediaFormat.fromStream(stream) == MediaFormat.OPUS) {
                 continue;
             }
 
-            final String trackId = Objects.toString(stream.getAudioTrackId(), "");
+            final String trackId = Objects.toString(StreamHelper.getAudioTrackId(stream), "");
 
-            final AudioStream presentStream = collectedStreams.get(trackId);
+            final Stream presentStream = collectedStreams.get(trackId);
             if (presentStream == null || cmp.compare(stream, presentStream) > 0) {
                 collectedStreams.put(trackId, stream);
             }
@@ -333,21 +348,21 @@ public final class ListHelper {
      * @param audioStreams list of audio streams
      * @return list of audio streams lists representing individual tracks
      */
-    public static List<List<AudioStream>> getGroupedAudioStreams(
+    public static List<List<Stream>> getGroupedAudioStreams(
             @NonNull final Context context,
-            @Nullable final List<AudioStream> audioStreams) {
+            @Nullable final List<Stream> audioStreams) {
         if (audioStreams == null) {
             return Collections.emptyList();
         }
 
-        final HashMap<String, List<AudioStream>> collectedStreams = new HashMap<>();
+        final HashMap<String, List<Stream>> collectedStreams = new HashMap<>();
 
-        for (final AudioStream stream : audioStreams) {
-            final String trackId = Objects.toString(stream.getAudioTrackId(), "");
+        for (final Stream stream : audioStreams) {
+            final String trackId = Objects.toString(StreamHelper.getAudioTrackId(stream), "");
             if (collectedStreams.containsKey(trackId)) {
                 collectedStreams.get(trackId).add(stream);
             } else {
-                final List<AudioStream> list = new ArrayList<>();
+                final List<Stream> list = new ArrayList<>();
                 list.add(stream);
                 collectedStreams.put(trackId, list);
             }
@@ -359,8 +374,8 @@ public final class ListHelper {
         }
 
         // Sort tracks alphabetically, sort track streams by quality
-        final Comparator<AudioStream> nameCmp = getAudioTrackNameComparator();
-        final Comparator<AudioStream> formatCmp = getAudioFormatComparator(context);
+        final Comparator<Stream> nameCmp = getAudioTrackNameComparator();
+        final Comparator<Stream> formatCmp = getAudioFormatComparator(context);
 
         return collectedStreams.values().stream()
                 .sorted((o1, o2) -> nameCmp.compare(o1.get(0), o2.get(0)))
@@ -425,7 +440,7 @@ public final class ListHelper {
     static int getDefaultResolutionIndex(final String defaultResolution,
                                          final String bestResolutionKey,
                                          final MediaFormat defaultFormat,
-                                         @Nullable final List<VideoStream> videoStreams) {
+                                         @Nullable final List<Stream> videoStreams) {
         if (videoStreams == null || videoStreams.isEmpty()) {
             return -1;
         }
@@ -460,42 +475,42 @@ public final class ListHelper {
      * @return the sorted list
      */
     @NonNull
-    static List<VideoStream> getSortedStreamVideosList(
+    static List<Stream> getSortedStreamVideosList(
             @Nullable final MediaFormat defaultFormat,
             final boolean showHigherResolutions,
-            @Nullable final List<VideoStream> videoStreams,
-            @Nullable final List<VideoStream> videoOnlyStreams,
+            @Nullable final List<Stream> videoStreams,
+            @Nullable final List<Stream> videoOnlyStreams,
             final boolean ascendingOrder,
             final boolean preferVideoOnlyStreams
     ) {
         // Determine order of streams
         // The last added list is preferred
-        final List<List<VideoStream>> videoStreamsOrdered =
+        final List<List<Stream>> videoStreamsOrdered =
                 preferVideoOnlyStreams
                         ? Arrays.asList(videoStreams, videoOnlyStreams)
                         : Arrays.asList(videoOnlyStreams, videoStreams);
 
-        final List<VideoStream> allInitialStreams = videoStreamsOrdered.stream()
+        final List<Stream> allInitialStreams = videoStreamsOrdered.stream()
                 // Ignore lists that are null
                 .filter(Objects::nonNull)
                 .flatMap(List::stream)
                 // Filter out higher resolutions (or not if high resolutions should always be shown)
                 .filter(stream -> showHigherResolutions
-                        || !HIGH_RESOLUTION_LIST.contains(stream.getResolution()
+                        || !HIGH_RESOLUTION_LIST.contains(StreamHelper.getResolution(stream)
                         // Replace any frame rate with nothing
                         .replaceAll("p\\d+$", "p")))
                 .collect(Collectors.toList());
 
-        final HashMap<String, VideoStream> hashMap = new HashMap<>();
+        final HashMap<String, Stream> hashMap = new HashMap<>();
         // Add all to the hashmap
-        for (final VideoStream videoStream : allInitialStreams) {
-            hashMap.put(videoStream.getResolution(), videoStream);
+        for (final Stream videoStream : allInitialStreams) {
+            hashMap.put(StreamHelper.getResolution(videoStream), videoStream);
         }
 
         // Override the values when the key == resolution, with the defaultFormat
-        for (final VideoStream videoStream : allInitialStreams) {
-            if (videoStream.getFormat() == defaultFormat) {
-                hashMap.put(videoStream.getResolution(), videoStream);
+        for (final Stream videoStream : allInitialStreams) {
+            if (MediaFormat.fromStream(videoStream) == defaultFormat) {
+                hashMap.put(StreamHelper.getResolution(videoStream), videoStream);
             }
         }
 
@@ -523,12 +538,13 @@ public final class ListHelper {
      * @param ascendingOrder true -> smallest to greatest | false -> greatest to smallest
      * @return The sorted list (same reference as parameter videoStreams)
      */
-    private static List<VideoStream> sortStreamList(final List<VideoStream> videoStreams,
-                                                    final boolean ascendingOrder) {
+    private static List<Stream> sortStreamList(final List<Stream> videoStreams,
+                                                final boolean ascendingOrder) {
         // Compares the quality of two video streams.
-        final Comparator<VideoStream> comparator = Comparator.nullsLast(Comparator
-                .comparing(VideoStream::getResolution, ListHelper::compareVideoStreamResolution)
-                .thenComparingInt(s -> VIDEO_FORMAT_QUALITY_RANKING.indexOf(s.getFormat())));
+        final Comparator<Stream> comparator = Comparator.nullsLast(Comparator
+                .comparing(StreamHelper::getResolution, ListHelper::compareVideoStreamResolution)
+                .thenComparingInt(s -> VIDEO_FORMAT_QUALITY_RANKING.indexOf(
+                        MediaFormat.fromStream(s))));
         Collections.sort(videoStreams, ascendingOrder ? comparator : comparator.reversed());
         return videoStreams;
     }
@@ -541,13 +557,13 @@ public final class ListHelper {
      * @param comparator   The comparator used for determining the max/best/highest ranked value
      * @return Index of audio stream that produces the highest ranked result or -1 if not found
      */
-    static int getAudioIndexByHighestRank(@Nullable final List<AudioStream> audioStreams,
-                                          final Comparator<AudioStream> comparator) {
+    static int getAudioIndexByHighestRank(@Nullable final List<Stream> audioStreams,
+                                          final Comparator<Stream> comparator) {
         if (audioStreams == null || audioStreams.isEmpty()) {
             return -1;
         }
 
-        final AudioStream highestRankedAudioStream = audioStreams.stream()
+        final Stream highestRankedAudioStream = audioStreams.stream()
                 .max(comparator).orElse(null);
 
         return audioStreams.indexOf(highestRankedAudioStream);
@@ -574,7 +590,7 @@ public final class ListHelper {
      */
     static int getVideoStreamIndex(@NonNull final String targetResolution,
                                    final MediaFormat targetFormat,
-                                   @NonNull final List<VideoStream> videoStreams) {
+                                   @NonNull final List<Stream> videoStreams) {
         int fullMatchIndex = -1;
         int fullMatchNoRefreshIndex = -1;
         int resMatchOnlyIndex = -1;
@@ -583,10 +599,11 @@ public final class ListHelper {
         final String targetResolutionNoRefresh = targetResolution.replaceAll("p\\d+$", "p");
 
         for (int idx = 0; idx < videoStreams.size(); idx++) {
+            final Stream videoStream = videoStreams.get(idx);
             final MediaFormat format = targetFormat == null
                     ? null
-                    : videoStreams.get(idx).getFormat();
-            final String resolution = videoStreams.get(idx).getResolution();
+                    : MediaFormat.fromStream(videoStream);
+            final String resolution = StreamHelper.getResolution(videoStream);
             final String resolutionNoRefresh = resolution.replaceAll("p\\d+$", "p");
 
             if (format == targetFormat && resolution.equals(targetResolution)) {
@@ -638,7 +655,7 @@ public final class ListHelper {
      */
     private static int getDefaultResolutionWithDefaultFormat(@NonNull final Context context,
                                                              final String defaultResolution,
-                                                             final List<VideoStream> videoStreams) {
+                                                             final List<Stream> videoStreams) {
         final MediaFormat defaultFormat = getDefaultFormat(context,
                 R.string.default_video_format_key, R.string.default_video_format_value);
         return getDefaultResolutionIndex(defaultResolution,
@@ -735,14 +752,14 @@ public final class ListHelper {
     }
 
     /**
-     * Get a {@link Comparator} to compare {@link AudioStream}s by their format and bitrate.
+     * Get a {@link Comparator} to compare audio streams by their format and bitrate.
      *
      * <p>The preferred stream will be ordered last.</p>
      *
      * @param context app context
      * @return Comparator
      */
-    private static Comparator<AudioStream> getAudioFormatComparator(
+    private static Comparator<Stream> getAudioFormatComparator(
             final @NonNull Context context) {
         final MediaFormat defaultFormat = getDefaultFormat(context,
                 R.string.default_audio_format_key, R.string.default_audio_format_value);
@@ -750,7 +767,7 @@ public final class ListHelper {
     }
 
     /**
-     * Get a {@link Comparator} to compare {@link AudioStream}s by their format and bitrate.
+     * Get a {@link Comparator} to compare audio streams by their format and bitrate.
      *
      * <p>The preferred stream will be ordered last.</p>
      *
@@ -758,24 +775,27 @@ public final class ListHelper {
      * @param limitDataUsage choose low bitrate audio stream
      * @return Comparator
      */
-    static Comparator<AudioStream> getAudioFormatComparator(
+    static Comparator<Stream> getAudioFormatComparator(
             @Nullable final MediaFormat defaultFormat, final boolean limitDataUsage) {
         final List<MediaFormat> formatRanking = limitDataUsage
                 ? AUDIO_FORMAT_EFFICIENCY_RANKING : AUDIO_FORMAT_QUALITY_RANKING;
 
-        Comparator<AudioStream> bitrateComparator =
-                Comparator.comparingInt(AudioStream::getAverageBitrate);
+        Comparator<Stream> bitrateComparator = Comparator.comparing(
+                StreamHelper::getAverageBitrate,
+                Comparator.nullsFirst(Comparator.naturalOrder()));
         if (limitDataUsage) {
             bitrateComparator = bitrateComparator.reversed();
         }
 
-        return Comparator.comparing(AudioStream::getFormat, (o1, o2) -> {
-            if (defaultFormat != null) {
-                return Boolean.compare(o1 == defaultFormat, o2 == defaultFormat);
-            }
-            return 0;
-        }).thenComparing(bitrateComparator).thenComparingInt(
-                stream -> formatRanking.indexOf(stream.getFormat()));
+        final Comparator<Stream> finalBitrateComparator = bitrateComparator;
+        return Comparator.comparing(MediaFormat::fromStream,
+                (o1, o2) -> {
+                    if (defaultFormat != null) {
+                        return Boolean.compare(o1 == defaultFormat, o2 == defaultFormat);
+                    }
+                    return 0;
+                }).thenComparing(finalBitrateComparator).thenComparingInt(
+                stream -> formatRanking.indexOf(MediaFormat.fromStream(stream)));
     }
 
     /**
@@ -799,7 +819,7 @@ public final class ListHelper {
      * @param context App context
      * @return Comparator
      */
-    private static Comparator<AudioStream> getAudioTrackComparator(
+    private static Comparator<Stream> getAudioTrackComparator(
             @NonNull final Context context) {
         final SharedPreferences preferences =
                 PreferenceManager.getDefaultSharedPreferences(context);
@@ -838,7 +858,7 @@ public final class ListHelper {
      * @param preferDescriptiveAudio Prefer the descriptive audio track if available
      * @return Comparator
      */
-    static Comparator<AudioStream> getAudioTrackComparator(
+    static Comparator<Stream> getAudioTrackComparator(
             final Locale preferredLanguage,
             final boolean preferOriginalAudio,
             final boolean preferDescriptiveAudio) {
@@ -846,35 +866,35 @@ public final class ListHelper {
         final List<AudioTrackType> trackTypeRanking = preferDescriptiveAudio
                 ? AUDIO_TRACK_TYPE_RANKING_DESCRIPTIVE : AUDIO_TRACK_TYPE_RANKING;
 
-        return Comparator.comparing(AudioStream::getAudioTrackType, (o1, o2) -> {
+        return Comparator.comparing(StreamHelper::getAudioTrackType, (o1, o2) -> {
                     if (preferOriginalAudio) {
                         return Boolean.compare(
                                 o1 == AudioTrackType.ORIGINAL, o2 == AudioTrackType.ORIGINAL);
                     }
                     return 0;
-                }).thenComparing(AudioStream::getAudioLocale,
+                }).thenComparing(StreamHelper::getAudioLocale,
                         Comparator.nullsFirst(Comparator.comparing(
                                 locale -> locale.getISO3Language().equals(langCode))))
-                .thenComparing(AudioStream::getAudioTrackType,
+                .thenComparing(StreamHelper::getAudioTrackType,
                         Comparator.nullsFirst(Comparator.comparingInt(trackTypeRanking::indexOf)))
-                .thenComparing(AudioStream::getAudioLocale,
+                .thenComparing(StreamHelper::getAudioLocale,
                         Comparator.nullsFirst(Comparator.comparing(
                                 locale -> locale.getISO3Language().equals(
                                         Locale.ENGLISH.getISO3Language()))));
     }
 
     /**
-     * Get a {@link Comparator} to compare {@link AudioStream}s by their languages and track types
+     * Get a {@link Comparator} to compare audio streams by their languages and track types
      * for alphabetical sorting.
      *
      * @return Comparator
      */
-    private static Comparator<AudioStream> getAudioTrackNameComparator() {
+    private static Comparator<Stream> getAudioTrackNameComparator() {
         final Locale appLoc = Localization.getAppLocale();
 
-        return Comparator.comparing(AudioStream::getAudioLocale, Comparator.nullsLast(
+        return Comparator.comparing(StreamHelper::getAudioLocale, Comparator.nullsLast(
                         Comparator.comparing(locale -> locale.getDisplayName(appLoc))))
-                .thenComparing(AudioStream::getAudioTrackType, Comparator.nullsLast(
+                .thenComparing(StreamHelper::getAudioTrackType, Comparator.nullsLast(
                         Comparator.naturalOrder()));
     }
 }

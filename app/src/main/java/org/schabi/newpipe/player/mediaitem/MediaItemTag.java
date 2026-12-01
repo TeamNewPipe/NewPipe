@@ -7,10 +7,9 @@ import com.google.android.exoplayer2.MediaItem.RequestMetadata;
 import com.google.android.exoplayer2.MediaMetadata;
 import com.google.android.exoplayer2.Player;
 
-import org.schabi.newpipe.extractor.stream.AudioStream;
 import org.schabi.newpipe.extractor.stream.StreamInfo;
 import org.schabi.newpipe.extractor.stream.StreamType;
-import org.schabi.newpipe.extractor.stream.VideoStream;
+import org.schabi.newpipe.extractor.stream.interfaces.Stream;
 
 import java.util.List;
 import java.util.Optional;
@@ -105,22 +104,22 @@ public interface MediaItemTag {
 
     final class Quality {
         @NonNull
-        private final List<VideoStream> sortedVideoStreams;
+        private final List<Stream> sortedVideoStreams;
         private final int selectedVideoStreamIndex;
 
-        private Quality(@NonNull final List<VideoStream> sortedVideoStreams,
+        private Quality(@NonNull final List<Stream> sortedVideoStreams,
                         final int selectedVideoStreamIndex) {
             this.sortedVideoStreams = sortedVideoStreams;
             this.selectedVideoStreamIndex = selectedVideoStreamIndex;
         }
 
-        static Quality of(@NonNull final List<VideoStream> sortedVideoStreams,
+        static Quality of(@NonNull final List<Stream> sortedVideoStreams,
                           final int selectedVideoStreamIndex) {
             return new Quality(sortedVideoStreams, selectedVideoStreamIndex);
         }
 
         @NonNull
-        public List<VideoStream> getSortedVideoStreams() {
+        public List<Stream> getSortedVideoStreams() {
             return sortedVideoStreams;
         }
 
@@ -129,7 +128,7 @@ public interface MediaItemTag {
         }
 
         @Nullable
-        public VideoStream getSelectedVideoStream() {
+        public Stream getSelectedVideoStream() {
             return selectedVideoStreamIndex < 0
                     || selectedVideoStreamIndex >= sortedVideoStreams.size()
                     ? null : sortedVideoStreams.get(selectedVideoStreamIndex);
@@ -138,22 +137,22 @@ public interface MediaItemTag {
 
     final class AudioTrack {
         @NonNull
-        private final List<AudioStream> audioStreams;
+        private final List<Stream> audioStreams;
         private final int selectedAudioStreamIndex;
 
-        private AudioTrack(@NonNull final List<AudioStream> audioStreams,
+        private AudioTrack(@NonNull final List<Stream> audioStreams,
                            final int selectedAudioStreamIndex) {
             this.audioStreams = audioStreams;
             this.selectedAudioStreamIndex = selectedAudioStreamIndex;
         }
 
-        static AudioTrack of(@NonNull final List<AudioStream> audioStreams,
+        static AudioTrack of(@NonNull final List<Stream> audioStreams,
                              final int selectedAudioStreamIndex) {
             return new AudioTrack(audioStreams, selectedAudioStreamIndex);
         }
 
         @NonNull
-        public List<AudioStream> getAudioStreams() {
+        public List<Stream> getAudioStreams() {
             return audioStreams;
         }
 
@@ -162,7 +161,7 @@ public interface MediaItemTag {
         }
 
         @Nullable
-        public AudioStream getSelectedAudioStream() {
+        public Stream getSelectedAudioStream() {
             return selectedAudioStreamIndex < 0
                     || selectedAudioStreamIndex >= audioStreams.size()
                     ? null : audioStreams.get(selectedAudioStreamIndex);

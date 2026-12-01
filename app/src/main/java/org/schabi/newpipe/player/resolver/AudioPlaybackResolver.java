@@ -11,14 +11,13 @@ import androidx.annotation.Nullable;
 
 import com.google.android.exoplayer2.source.MediaSource;
 
-import org.schabi.newpipe.extractor.stream.AudioStream;
-import org.schabi.newpipe.extractor.stream.Stream;
 import org.schabi.newpipe.extractor.stream.StreamInfo;
-import org.schabi.newpipe.extractor.stream.VideoStream;
+import org.schabi.newpipe.extractor.stream.interfaces.Stream;
 import org.schabi.newpipe.player.helper.PlayerDataSource;
 import org.schabi.newpipe.player.mediaitem.MediaItemTag;
 import org.schabi.newpipe.player.mediaitem.StreamInfoTag;
 import org.schabi.newpipe.util.ListHelper;
+import org.schabi.newpipe.util.StreamHelper;
 
 import java.util.List;
 
@@ -39,7 +38,7 @@ public class AudioPlaybackResolver implements PlaybackResolver {
     }
 
     /**
-     * Get a media source providing audio. If a service has no separate {@link AudioStream}s we
+     * Get a media source providing audio. If a service has no separate audio streams we
      * use a video stream as audio source to support audio background playback.
      *
      * @param info of the stream
@@ -53,8 +52,8 @@ public class AudioPlaybackResolver implements PlaybackResolver {
             return liveSource;
         }
 
-        final List<AudioStream> audioStreams =
-                getFilteredAudioStreams(context, info.getAudioStreams());
+        final List<Stream> audioStreams =
+                getFilteredAudioStreams(context, StreamHelper.getAudioStreams(info));
         final Stream stream;
         final MediaItemTag tag;
 
@@ -64,8 +63,8 @@ public class AudioPlaybackResolver implements PlaybackResolver {
             stream = getStreamForIndex(audioIndex, audioStreams);
             tag = StreamInfoTag.of(info, audioStreams, audioIndex);
         } else {
-            final List<VideoStream> videoStreams =
-                    getPlayableStreams(info.getVideoStreams(), info.getServiceId());
+            final List<Stream> videoStreams =
+                    getPlayableStreams(StreamHelper.getVideoStreams(info), info.getServiceId());
             if (!videoStreams.isEmpty()) {
                 final int index = ListHelper.getDefaultResolutionIndex(context, videoStreams);
                 stream = getStreamForIndex(index, videoStreams);

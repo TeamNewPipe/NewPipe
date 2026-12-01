@@ -63,11 +63,9 @@ import com.google.android.exoplayer2.video.VideoSize;
 import org.schabi.newpipe.App;
 import org.schabi.newpipe.R;
 import org.schabi.newpipe.databinding.PlayerBinding;
-import org.schabi.newpipe.extractor.MediaFormat;
-import org.schabi.newpipe.extractor.stream.AudioStream;
 import org.schabi.newpipe.extractor.stream.StreamInfo;
 import org.schabi.newpipe.extractor.stream.StreamSegment;
-import org.schabi.newpipe.extractor.stream.VideoStream;
+import org.schabi.newpipe.extractor.stream.interfaces.Stream;
 import org.schabi.newpipe.views.ChaptersSeekBar;
 import org.schabi.newpipe.fragments.detail.VideoDetailFragment;
 import org.schabi.newpipe.ktx.AnimationType;
@@ -83,7 +81,9 @@ import org.schabi.newpipe.player.seekbarpreview.SeekbarPreviewThumbnailHelper;
 import org.schabi.newpipe.player.seekbarpreview.SeekbarPreviewThumbnailHolder;
 import org.schabi.newpipe.util.DeviceUtils;
 import org.schabi.newpipe.util.Localization;
+import org.schabi.newpipe.util.MediaFormat;
 import org.schabi.newpipe.util.NavigationHelper;
+import org.schabi.newpipe.util.StreamHelper;
 import org.schabi.newpipe.util.external_communication.KoreUtils;
 import org.schabi.newpipe.util.external_communication.ShareUtils;
 import org.schabi.newpipe.views.player.PlayerFastSeekOverlay;
@@ -1124,8 +1124,8 @@ public abstract class VideoPlayerUi extends PlayerUi implements SeekBar.OnSeekBa
                 case POST_LIVE_STREAM:
                     if (player.getCurrentMetadata() != null
                             && player.getCurrentMetadata().getMaybeQuality().isEmpty()
-                            || (info.getVideoStreams().isEmpty()
-                            && info.getVideoOnlyStreams().isEmpty())) {
+                            || (StreamHelper.getVideoStreams(info).isEmpty()
+                            && StreamHelper.getVideoOnlyStreams(info).isEmpty())) {
                         break;
                     }
 
@@ -1159,7 +1159,7 @@ public abstract class VideoPlayerUi extends PlayerUi implements SeekBar.OnSeekBa
         }
         qualityPopupMenu.getMenu().removeGroup(POPUP_MENU_ID_QUALITY);
 
-        final List<VideoStream> availableStreams = Optional.ofNullable(player.getCurrentMetadata())
+        final List<Stream> availableStreams = Optional.ofNullable(player.getCurrentMetadata())
                 .flatMap(MediaItemTag::getMaybeQuality)
                 .map(MediaItemTag.Quality::getSortedVideoStreams)
                 .orElse(null);
@@ -1168,15 +1168,31 @@ public abstract class VideoPlayerUi extends PlayerUi implements SeekBar.OnSeekBa
         }
 
         for (int i = 0; i < availableStreams.size(); i++) {
-            final VideoStream videoStream = availableStreams.get(i);
-            qualityPopupMenu.getMenu().add(POPUP_MENU_ID_QUALITY, i, Menu.NONE, MediaFormat
-                    .getNameById(videoStream.getFormatId()) + " " + videoStream.getResolution());
+            final Stream videoStream = availableStreams.get(i);
+            qualityPopupMenu.getMenu().add(POPUP_MENU_ID_QUALITY, i, Menu.NONE,
+                    qualityLabelOf(videoStream));
         }
         qualityPopupMenu.setOnMenuItemClickListener(this);
         qualityPopupMenu.setOnDismissListener(this);
 
         player.getSelectedVideoStream()
-                .ifPresent(s -> binding.qualityTextView.setText(s.getResolution()));
+                .ifPresent(s -> binding.qualityTextView.setText(StreamHelper.getResolution(s)));
+    }
+
+    /**
+     * Get the label shown in the quality menu for the given stream, e.g. {@code "MPEG-4 1080p"}.
+     *
+     * @param stream the stream to get the label of
+     * @return the label of the stream, never {@code null}
+     */
+    @NonNull
+    private static String qualityLabelOf(@NonNull final Stream stream) {
+        final MediaFormat mediaFormat = MediaFormat.fromStream(stream);
+        final String resolution = StreamHelper.getResolution(stream);
+        if (mediaFormat == null) {
+            return resolution;
+        }
+        return mediaFormat.getName() + " " + resolution;
     }
 
     private void buildAudioTrackMenu() {
@@ -1185,7 +1201,7 @@ public abstract class VideoPlayerUi extends PlayerUi implements SeekBar.OnSeekBa
         }
         audioTrackPopupMenu.getMenu().removeGroup(POPUP_MENU_ID_AUDIO_TRACK);
 
-        final List<AudioStream> availableStreams = Optional.ofNullable(player.getCurrentMetadata())
+        final List<Stream> availableStreams = Optional.ofNullable(player.getCurrentMetadata())
                 .flatMap(MediaItemTag::getMaybeAudioTrack)
                 .map(MediaItemTag.AudioTrack::getAudioStreams)
                 .orElse(null);
@@ -1194,7 +1210,7 @@ public abstract class VideoPlayerUi extends PlayerUi implements SeekBar.OnSeekBa
         }
 
         for (int i = 0; i < availableStreams.size(); i++) {
-            final AudioStream audioStream = availableStreams.get(i);
+            final Stream audioStream = availableStreams.get(i);
             audioTrackPopupMenu.getMenu().add(POPUP_MENU_ID_AUDIO_TRACK, i, Menu.NONE,
                     Localization.audioTrackName(context, audioStream));
         }
@@ -1311,7 +1327,7 @@ public abstract class VideoPlayerUi extends PlayerUi implements SeekBar.OnSeekBa
         isSomePopupMenuVisible = true;
 
         player.getSelectedVideoStream()
-                .map(s -> MediaFormat.getNameById(s.getFormatId()) + " " + s.getResolution())
+                .map(VideoPlayerUi::qualityLabelOf)
                 .ifPresent(binding.qualityTextView::setText);
     }
 
@@ -1356,13 +1372,14 @@ public abstract class VideoPlayerUi extends PlayerUi implements SeekBar.OnSeekBa
         }
 
         final MediaItemTag.Quality quality = currentMetadata.getMaybeQuality().get();
-        final List<VideoStream> availableStreams = quality.getSortedVideoStreams();
+        final List<Stream> availableStreams = quality.getSortedVideoStreams();
         final int selectedStreamIndex = quality.getSelectedVideoStreamIndex();
         if (selectedStreamIndex == menuItemIndex || availableStreams.size() <= menuItemIndex) {
             return;
         }
 
-        final String newResolution = availableStreams.get(menuItemIndex).getResolution();
+        final String newResolution = StreamHelper.getResolution(
+                availableStreams.get(menuItemIndex));
         player.setPlaybackQuality(newResolution);
 
         binding.qualityTextView.setText(menuItem.getTitle());
@@ -1377,13 +1394,14 @@ public abstract class VideoPlayerUi extends PlayerUi implements SeekBar.OnSeekBa
 
         final MediaItemTag.AudioTrack audioTrack =
                 currentMetadata.getMaybeAudioTrack().get();
-        final List<AudioStream> availableStreams = audioTrack.getAudioStreams();
+        final List<Stream> availableStreams = audioTrack.getAudioStreams();
         final int selectedStreamIndex = audioTrack.getSelectedAudioStreamIndex();
         if (selectedStreamIndex == menuItemIndex || availableStreams.size() <= menuItemIndex) {
             return;
         }
 
-        final String newAudioTrack = availableStreams.get(menuItemIndex).getAudioTrackId();
+        final String newAudioTrack =
+                StreamHelper.getAudioTrackId(availableStreams.get(menuItemIndex));
         player.setAudioTrack(newAudioTrack);
 
         binding.audioTrackTextView.setText(menuItem.getTitle());
@@ -1399,7 +1417,7 @@ public abstract class VideoPlayerUi extends PlayerUi implements SeekBar.OnSeekBa
         }
         isSomePopupMenuVisible = false; //TODO check if this works
         player.getSelectedVideoStream()
-                .ifPresent(s -> binding.qualityTextView.setText(s.getResolution()));
+                .ifPresent(s -> binding.qualityTextView.setText(StreamHelper.getResolution(s)));
 
         if (player.isPlaying()) {
             hideControls(DEFAULT_CONTROLS_DURATION, 0);

@@ -28,8 +28,8 @@ import org.schabi.newpipe.R;
 import org.schabi.newpipe.extractor.ListExtractor;
 import org.schabi.newpipe.extractor.localization.ContentCountry;
 import org.schabi.newpipe.extractor.localization.DateWrapper;
-import org.schabi.newpipe.extractor.stream.AudioStream;
 import org.schabi.newpipe.extractor.stream.AudioTrackType;
+import org.schabi.newpipe.extractor.stream.interfaces.Stream;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -334,22 +334,24 @@ public final class Localization {
      * </ul>
      *
      * @param context the context used to get the app language
-     * @param track   an {@link AudioStream} of the track
+     * @param track   an audio {@link org.schabi.newpipe.extractor.stream.interfaces.Stream}
      * @return the localized name of the audio track
      */
-    public static String audioTrackName(@NonNull final Context context, final AudioStream track) {
+    public static String audioTrackName(@NonNull final Context context,
+                                        @NonNull final Stream track) {
+        final Locale locale = StreamHelper.getAudioLocale(track);
         final String name;
-        if (track.getAudioLocale() != null) {
-            name = track.getAudioLocale().getDisplayName();
-        } else if (track.getAudioTrackName() != null) {
-            name = track.getAudioTrackName();
+        if (locale != null) {
+            name = locale.getDisplayName();
         } else {
-            name = context.getString(R.string.unknown_audio_track);
+            final String trackName = StreamHelper.getAudioTrackName(track);
+            name = trackName != null ? trackName : context.getString(R.string.unknown_audio_track);
         }
 
-        if (track.getAudioTrackType() != null) {
-            final String trackType = audioTrackType(context, track.getAudioTrackType());
-            return context.getString(R.string.audio_track_name, name, trackType);
+        final AudioTrackType trackType = StreamHelper.getAudioTrackType(track);
+        if (trackType != null) {
+            final String localizedTrackType = audioTrackType(context, trackType);
+            return context.getString(R.string.audio_track_name, name, localizedTrackType);
         }
         return name;
     }

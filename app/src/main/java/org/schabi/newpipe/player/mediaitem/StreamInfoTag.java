@@ -2,10 +2,9 @@ package org.schabi.newpipe.player.mediaitem;
 
 import com.google.android.exoplayer2.MediaItem;
 
-import org.schabi.newpipe.extractor.stream.AudioStream;
 import org.schabi.newpipe.extractor.stream.StreamInfo;
 import org.schabi.newpipe.extractor.stream.StreamType;
-import org.schabi.newpipe.extractor.stream.VideoStream;
+import org.schabi.newpipe.extractor.stream.interfaces.Stream;
 import org.schabi.newpipe.util.image.ImageStrategy;
 
 import java.util.Collections;
@@ -42,9 +41,9 @@ public final class StreamInfoTag implements MediaItemTag {
     }
 
     public static StreamInfoTag of(@NonNull final StreamInfo streamInfo,
-                                   @NonNull final List<VideoStream> sortedVideoStreams,
+                                   @NonNull final List<Stream> sortedVideoStreams,
                                    final int selectedVideoStreamIndex,
-                                   @NonNull final List<AudioStream> audioStreams,
+                                   @NonNull final List<Stream> audioStreams,
                                    final int selectedAudioStreamIndex) {
         final Quality quality = Quality.of(sortedVideoStreams, selectedVideoStreamIndex);
         final AudioTrack audioTrack =
@@ -53,7 +52,7 @@ public final class StreamInfoTag implements MediaItemTag {
     }
 
     public static StreamInfoTag of(@NonNull final StreamInfo streamInfo,
-                                   @NonNull final List<AudioStream> audioStreams,
+                                   @NonNull final List<Stream> audioStreams,
                                    final int selectedAudioStreamIndex) {
         final AudioTrack audioTrack =
                 AudioTrack.of(audioStreams, selectedAudioStreamIndex);

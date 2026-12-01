@@ -2,7 +2,6 @@ package org.schabi.newpipe.util;
 
 import static android.text.TextUtils.isEmpty;
 import android.text.TextUtils;
-import static org.schabi.newpipe.util.ListHelper.getUrlAndNonTorrentStreams;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -39,12 +38,13 @@ import org.schabi.newpipe.extractor.NewPipe;
 import org.schabi.newpipe.extractor.StreamingService;
 import org.schabi.newpipe.extractor.comments.CommentsInfoItem;
 import org.schabi.newpipe.extractor.exceptions.ExtractionException;
-import org.schabi.newpipe.extractor.stream.AudioStream;
-import org.schabi.newpipe.extractor.stream.DeliveryMethod;
-import org.schabi.newpipe.extractor.stream.Stream;
 import org.schabi.newpipe.extractor.stream.StreamInfo;
 import org.schabi.newpipe.extractor.stream.StreamInfoItem;
-import org.schabi.newpipe.extractor.stream.VideoStream;
+import org.schabi.newpipe.extractor.stream.StreamingProtocol;
+import org.schabi.newpipe.extractor.stream.deliverysource.uri.UriDeliverySource;
+import org.schabi.newpipe.extractor.stream.interfaces.Stream;
+import org.schabi.newpipe.extractor.stream.interfaces.base.BaseAudioStream;
+import org.schabi.newpipe.extractor.stream.interfaces.base.BaseVideoStream;
 import org.schabi.newpipe.fragments.MainFragment;
 import org.schabi.newpipe.fragments.detail.VideoDetailFragment;
 import org.schabi.newpipe.fragments.list.channel.ChannelFragment;
@@ -223,14 +223,14 @@ public final class NavigationHelper {
 
     public static void playOnExternalAudioPlayer(@NonNull final Context context,
                                                  @NonNull final StreamInfo info) {
-        final List<AudioStream> audioStreams = info.getAudioStreams();
-        if (audioStreams == null || audioStreams.isEmpty()) {
+        final List<Stream> audioStreams = StreamHelper.getAudioStreams(info);
+        if (audioStreams.isEmpty()) {
             Toast.makeText(context, R.string.audio_streams_empty, Toast.LENGTH_SHORT).show();
             return;
         }
 
-        final List<AudioStream> audioStreamsForExternalPlayers =
-                getUrlAndNonTorrentStreams(audioStreams);
+        final List<Stream> audioStreamsForExternalPlayers =
+                ListHelper.getUriStreams(audioStreams);
         if (audioStreamsForExternalPlayers.isEmpty()) {
             Toast.makeText(context, R.string.no_audio_streams_available_for_external_players,
                     Toast.LENGTH_SHORT).show();
@@ -238,22 +238,22 @@ public final class NavigationHelper {
         }
 
         final int index = ListHelper.getDefaultAudioFormat(context, audioStreamsForExternalPlayers);
-        final AudioStream audioStream = audioStreamsForExternalPlayers.get(index);
+        final Stream audioStream = audioStreamsForExternalPlayers.get(index);
 
         playOnExternalPlayer(context, info.getName(), info.getUploaderName(), audioStream);
     }
 
     public static void playOnExternalVideoPlayer(final Context context,
                                                  @NonNull final StreamInfo info) {
-        final List<VideoStream> videoStreams = info.getVideoStreams();
-        if (videoStreams == null || videoStreams.isEmpty()) {
+        final List<Stream> videoStreams = StreamHelper.getVideoStreams(info);
+        if (videoStreams.isEmpty()) {
             Toast.makeText(context, R.string.video_streams_empty, Toast.LENGTH_SHORT).show();
             return;
         }
 
-        final List<VideoStream> videoStreamsForExternalPlayers =
+        final List<Stream> videoStreamsForExternalPlayers =
                 ListHelper.getSortedStreamVideosList(context,
-                        getUrlAndNonTorrentStreams(videoStreams), null, false, false);
+                        ListHelper.getUriStreams(videoStreams), null, false, false);
         if (videoStreamsForExternalPlayers.isEmpty()) {
             Toast.makeText(context, R.string.no_video_streams_available_for_external_players,
                     Toast.LENGTH_SHORT).show();
@@ -263,7 +263,7 @@ public final class NavigationHelper {
         final int index = ListHelper.getDefaultResolutionIndex(context,
                 videoStreamsForExternalPlayers);
 
-        final VideoStream videoStream = videoStreamsForExternalPlayers.get(index);
+        final Stream videoStream = videoStreamsForExternalPlayers.get(index);
         playOnExternalPlayer(context, info.getName(), info.getUploaderName(), videoStream);
     }
 
@@ -271,29 +271,29 @@ public final class NavigationHelper {
                                             @Nullable final String name,
                                             @Nullable final String artist,
                                             @NonNull final Stream stream) {
-        final DeliveryMethod deliveryMethod = stream.getDeliveryMethod();
-        final String mimeType;
-
-        if (!stream.isUrl() || deliveryMethod == DeliveryMethod.TORRENT) {
+        final String url = StreamHelper.getUri(stream);
+        if (url == null || url.isEmpty()
+                || !(stream.getDeliverySource() instanceof UriDeliverySource)) {
             Toast.makeText(context, R.string.selected_stream_external_player_not_supported,
                     Toast.LENGTH_SHORT).show();
             return;
         }
 
-        switch (deliveryMethod) {
-            case PROGRESSIVE_HTTP:
-                if (stream.getFormat() == null) {
-                    if (stream instanceof AudioStream) {
-                        mimeType = "audio/*";
-                    } else if (stream instanceof VideoStream) {
-                        mimeType = "video/*";
-                    } else {
-                        // This should never be reached, because subtitles are not opened in
-                        // external players
-                        return;
-                    }
+        final StreamingProtocol protocol = stream.getStreamingProtocol();
+        final String mimeType;
+        switch (protocol) {
+            case PROGRESSIVE:
+                final MediaFormat mediaFormat = MediaFormat.fromStream(stream);
+                if (mediaFormat != null) {
+                    mimeType = mediaFormat.getMimeType();
+                } else if (stream instanceof BaseAudioStream) {
+                    mimeType = "audio/*";
+                } else if (stream instanceof BaseVideoStream) {
+                    mimeType = "video/*";
                 } else {
-                    mimeType = stream.getFormat().getMimeType();
+                    // This should never be reached, because subtitles are not opened in
+                    // external players
+                    return;
                 }
                 break;
             case HLS:
@@ -302,17 +302,15 @@ public final class NavigationHelper {
             case DASH:
                 mimeType = "application/dash+xml";
                 break;
-            case SS:
-                mimeType = "application/vnd.ms-sstr+xml";
-                break;
+            case CUSTOM:
             default:
-                // Torrent streams are not exposed to external players
+                // Custom protocols (e.g. YouTube's SABR) are not exposed to external players
                 mimeType = "";
         }
 
         final Intent intent = new Intent();
         intent.setAction(Intent.ACTION_VIEW);
-        intent.setDataAndType(Uri.parse(stream.getContent()), mimeType);
+        intent.setDataAndType(Uri.parse(url), mimeType);
         intent.putExtra(Intent.EXTRA_TITLE, name);
         intent.putExtra("title", name);
         intent.putExtra("artist", artist);

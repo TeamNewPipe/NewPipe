@@ -1,7 +1,6 @@
 package org.schabi.newpipe.download;
 
-import static org.schabi.newpipe.extractor.stream.DeliveryMethod.PROGRESSIVE_HTTP;
-import static org.schabi.newpipe.util.ListHelper.getStreamsOfSpecifiedDelivery;
+import static org.schabi.newpipe.util.ListHelper.getUriStreams;
 
 import android.app.Activity;
 import android.content.ComponentName;
@@ -48,14 +47,10 @@ import org.schabi.newpipe.databinding.DownloadDialogBinding;
 import org.schabi.newpipe.error.ErrorInfo;
 import org.schabi.newpipe.error.ErrorUtil;
 import org.schabi.newpipe.error.UserAction;
-import org.schabi.newpipe.extractor.MediaFormat;
 import org.schabi.newpipe.extractor.NewPipe;
 import org.schabi.newpipe.extractor.localization.Localization;
-import org.schabi.newpipe.extractor.stream.AudioStream;
-import org.schabi.newpipe.extractor.stream.Stream;
 import org.schabi.newpipe.extractor.stream.StreamInfo;
-import org.schabi.newpipe.extractor.stream.SubtitlesStream;
-import org.schabi.newpipe.extractor.stream.VideoStream;
+import org.schabi.newpipe.extractor.stream.interfaces.Stream;
 import org.schabi.newpipe.settings.NewPipeSettings;
 import org.schabi.newpipe.streams.io.NoFileManagerSafeGuard;
 import org.schabi.newpipe.streams.io.StoredDirectoryHelper;
@@ -65,9 +60,11 @@ import org.schabi.newpipe.util.AudioTrackAdapter.AudioTracksWrapper;
 import org.schabi.newpipe.util.FilePickerActivityHelper;
 import org.schabi.newpipe.util.FilenameUtils;
 import org.schabi.newpipe.util.ListHelper;
+import org.schabi.newpipe.util.MediaFormat;
 import org.schabi.newpipe.util.PermissionHelper;
 import org.schabi.newpipe.util.SecondaryStreamHelper;
 import org.schabi.newpipe.util.SimpleOnSeekBarChangeListener;
+import org.schabi.newpipe.util.StreamHelper;
 import org.schabi.newpipe.util.StreamItemAdapter;
 import org.schabi.newpipe.util.StreamItemAdapter.StreamInfoWrapper;
 import org.schabi.newpipe.util.ThemeHelper;
@@ -96,9 +93,9 @@ public class DownloadDialog extends DialogFragment
     @State
     StreamInfo currentInfo;
     @State
-    StreamInfoWrapper<VideoStream> wrappedVideoStreams;
+    StreamInfoWrapper<Stream> wrappedVideoStreams;
     @State
-    StreamInfoWrapper<SubtitlesStream> wrappedSubtitleStreams;
+    StreamInfoWrapper<Stream> wrappedSubtitleStreams;
     @State
     AudioTracksWrapper wrappedAudioTracks;
     @State
@@ -118,9 +115,9 @@ public class DownloadDialog extends DialogFragment
     private boolean askForSavePath;
 
     private AudioTrackAdapter audioTrackAdapter;
-    private StreamItemAdapter<AudioStream, Stream> audioStreamsAdapter;
-    private StreamItemAdapter<VideoStream, AudioStream> videoStreamsAdapter;
-    private StreamItemAdapter<SubtitlesStream, Stream> subtitleStreamsAdapter;
+    private StreamItemAdapter<Stream, Stream> audioStreamsAdapter;
+    private StreamItemAdapter<Stream, Stream> videoStreamsAdapter;
+    private StreamItemAdapter<Stream, Stream> subtitleStreamsAdapter;
 
     private final CompositeDisposable disposables = new CompositeDisposable();
 
@@ -163,19 +160,18 @@ public class DownloadDialog extends DialogFragment
     public DownloadDialog(@NonNull final Context context, @NonNull final StreamInfo info) {
         this.currentInfo = info;
 
-        final List<AudioStream> audioStreams =
-                getStreamsOfSpecifiedDelivery(info.getAudioStreams(), PROGRESSIVE_HTTP);
-        final List<List<AudioStream>> groupedAudioStreams =
+        final List<Stream> audioStreams = getUriStreams(StreamHelper.getAudioStreams(info));
+        final List<List<Stream>> groupedAudioStreams =
                 ListHelper.getGroupedAudioStreams(context, audioStreams);
         this.wrappedAudioTracks = new AudioTracksWrapper(groupedAudioStreams, context);
         this.selectedAudioTrackIndex =
                 ListHelper.getDefaultAudioTrackGroup(context, groupedAudioStreams);
 
         // TODO: Adapt this code when the downloader support other types of stream deliveries
-        final List<VideoStream> videoStreams = ListHelper.getSortedStreamVideosList(
+        final List<Stream> videoStreams = ListHelper.getSortedStreamVideosList(
                 context,
-                getStreamsOfSpecifiedDelivery(info.getVideoStreams(), PROGRESSIVE_HTTP),
-                getStreamsOfSpecifiedDelivery(info.getVideoOnlyStreams(), PROGRESSIVE_HTTP),
+                getUriStreams(StreamHelper.getVideoStreams(info)),
+                getUriStreams(StreamHelper.getVideoOnlyStreams(info)),
                 false,
                 // If there are multiple languages available, prefer streams without audio
                 // to allow language selection
@@ -184,7 +180,7 @@ public class DownloadDialog extends DialogFragment
 
         this.wrappedVideoStreams = new StreamInfoWrapper<>(videoStreams, context);
         this.wrappedSubtitleStreams = new StreamInfoWrapper<>(
-                getStreamsOfSpecifiedDelivery(info.getSubtitles(), PROGRESSIVE_HTTP), context);
+                getUriStreams(StreamHelper.getSubtitlesStreams(info)), context);
 
         this.selectedVideoIndex = ListHelper.getDefaultResolutionIndex(context, videoStreams);
     }
@@ -248,22 +244,22 @@ public class DownloadDialog extends DialogFragment
      * Update the displayed video streams based on the selected audio track.
      */
     private void updateSecondaryStreams() {
-        final StreamInfoWrapper<AudioStream> audioStreams = getWrappedAudioStreams();
-        final var secondaryStreams = new SparseArrayCompat<SecondaryStreamHelper<AudioStream>>(4);
-        final List<VideoStream> videoStreams = wrappedVideoStreams.getStreamsList();
+        final StreamInfoWrapper<Stream> audioStreams = getWrappedAudioStreams();
+        final var secondaryStreams = new SparseArrayCompat<SecondaryStreamHelper<Stream>>(4);
+        final List<Stream> videoStreams = wrappedVideoStreams.getStreamsList();
         wrappedVideoStreams.resetInfo();
 
         for (int i = 0; i < videoStreams.size(); i++) {
-            if (!videoStreams.get(i).isVideoOnly()) {
+            if (!StreamHelper.isVideoOnly(videoStreams.get(i))) {
                 continue;
             }
-            final AudioStream audioStream = SecondaryStreamHelper.getAudioStreamFor(
+            final Stream audioStream = SecondaryStreamHelper.getAudioStreamFor(
                     context, audioStreams.getStreamsList(), videoStreams.get(i));
 
             if (audioStream != null) {
                 secondaryStreams.append(i, new SecondaryStreamHelper<>(audioStreams, audioStream));
             } else if (DEBUG) {
-                final MediaFormat mediaFormat = videoStreams.get(i).getFormat();
+                final MediaFormat mediaFormat = MediaFormat.fromStream(videoStreams.get(i));
                 if (mediaFormat != null) {
                     Log.w(TAG, "No audio stream candidates for video format "
                             + mediaFormat.name());
@@ -448,7 +444,8 @@ public class DownloadDialog extends DialogFragment
     }
 
     private void onVideoStreamSelected() {
-        final boolean isVideoOnly = videoStreamsAdapter.getItem(selectedVideoIndex).isVideoOnly();
+        final boolean isVideoOnly =
+                StreamHelper.isVideoOnly(videoStreamsAdapter.getItem(selectedVideoIndex));
 
         dialogBinding.audioTrackSpinner.setVisibility(
                 isVideoOnly && wrappedAudioTracks.size() > 1 ? View.VISIBLE : View.GONE);
@@ -624,8 +621,8 @@ public class DownloadDialog extends DialogFragment
                     dialogBinding.fileName.setText(fileName);
                 }
             } else if (radioButtonId == R.id.subtitle_button) {
-                final String setSubtitleLanguageCode = subtitleStreamsAdapter
-                        .getItem(selectedSubtitleIndex).getLanguageTag();
+                final String setSubtitleLanguageCode = StreamHelper.getLanguageTag(
+                        subtitleStreamsAdapter.getItem(selectedSubtitleIndex));
                 // this will reset the cursor position, which is bad UX, but it can't be avoided
                 dialogBinding.fileName.setText(getString(
                         R.string.caption_file_name, fileName, setSubtitleLanguageCode));
@@ -695,19 +692,22 @@ public class DownloadDialog extends DialogFragment
         dialogBinding.subtitleButton.setEnabled(enabled);
     }
 
-    private StreamInfoWrapper<AudioStream> getWrappedAudioStreams() {
+    private StreamInfoWrapper<Stream> getWrappedAudioStreams() {
         if (selectedAudioTrackIndex < 0 || selectedAudioTrackIndex > wrappedAudioTracks.size()) {
             return StreamInfoWrapper.empty();
         }
         return wrappedAudioTracks.getTracksList().get(selectedAudioTrackIndex);
     }
 
-    private int getSubtitleIndexBy(@NonNull final List<SubtitlesStream> streams) {
+    private int getSubtitleIndexBy(@NonNull final List<Stream> streams) {
         final Localization preferredLocalization = NewPipe.getPreferredLocalization();
 
         int candidate = 0;
         for (int i = 0; i < streams.size(); i++) {
-            final Locale streamLocale = streams.get(i).getLocale();
+            final Locale streamLocale = StreamHelper.getSubtitlesLocale(streams.get(i));
+            if (streamLocale == null) {
+                continue;
+            }
 
             final boolean languageEquals = streamLocale.getLanguage() != null
                     && preferredLocalization.getLanguageCode() != null
@@ -764,7 +764,7 @@ public class DownloadDialog extends DialogFragment
         if (checkedRadioButtonId == R.id.audio_button) {
             selectedMediaType = getString(R.string.last_download_type_audio_key);
             mainStorage = mainStorageAudio;
-            format = audioStreamsAdapter.getItem(selectedAudioIndex).getFormat();
+            format = MediaFormat.fromStream(audioStreamsAdapter.getItem(selectedAudioIndex));
             size = getWrappedAudioStreams().getSizeInBytes(selectedAudioIndex);
             if (format == MediaFormat.WEBMA_OPUS) {
                 mimeTmp = "audio/ogg";
@@ -776,7 +776,7 @@ public class DownloadDialog extends DialogFragment
         } else if (checkedRadioButtonId == R.id.video_button) {
             selectedMediaType = getString(R.string.last_download_type_video_key);
             mainStorage = mainStorageVideo;
-            format = videoStreamsAdapter.getItem(selectedVideoIndex).getFormat();
+            format = MediaFormat.fromStream(videoStreamsAdapter.getItem(selectedVideoIndex));
             size = wrappedVideoStreams.getSizeInBytes(selectedVideoIndex);
             if (format != null) {
                 mimeTmp = format.mimeType;
@@ -785,7 +785,8 @@ public class DownloadDialog extends DialogFragment
         } else if (checkedRadioButtonId == R.id.subtitle_button) {
             selectedMediaType = getString(R.string.last_download_type_subtitle_key);
             mainStorage = mainStorageVideo; // subtitle & video files go together
-            format = subtitleStreamsAdapter.getItem(selectedSubtitleIndex).getFormat();
+            format = MediaFormat.fromStream(
+                    subtitleStreamsAdapter.getItem(selectedSubtitleIndex));
             size = wrappedSubtitleStreams.getSizeInBytes(selectedSubtitleIndex);
             if (format != null) {
                 mimeTmp = format.mimeType;
@@ -1049,30 +1050,30 @@ public class DownloadDialog extends DialogFragment
             kind = 'a';
             selectedStream = audioStreamsAdapter.getItem(selectedAudioIndex);
 
-            if (selectedStream.getFormat() == MediaFormat.M4A) {
+            final MediaFormat audioFormat = MediaFormat.fromStream(selectedStream);
+            if (audioFormat == MediaFormat.M4A) {
                 psName = Postprocessing.ALGORITHM_M4A_NO_DASH;
-            } else if (selectedStream.getFormat() == MediaFormat.WEBMA_OPUS) {
+            } else if (audioFormat == MediaFormat.WEBMA_OPUS) {
                 psName = Postprocessing.ALGORITHM_OGG_FROM_WEBM_DEMUXER;
             }
         } else if (checkedRadioButtonId == R.id.video_button) {
             kind = 'v';
             selectedStream = videoStreamsAdapter.getItem(selectedVideoIndex);
 
-            final SecondaryStreamHelper<AudioStream> secondary = videoStreamsAdapter
+            final SecondaryStreamHelper<Stream> secondary = videoStreamsAdapter
                     .getAllSecondary()
                     .get(wrappedVideoStreams.getStreamsList().indexOf(selectedStream));
 
             if (secondary != null) {
                 secondaryStream = secondary.getStream();
 
-                if (selectedStream.getFormat() == MediaFormat.MPEG_4) {
+                if (MediaFormat.fromStream(selectedStream) == MediaFormat.MPEG_4) {
                     psName = Postprocessing.ALGORITHM_MP4_FROM_DASH_MUXER;
                 } else {
                     psName = Postprocessing.ALGORITHM_WEBM_MUXER;
                 }
 
-                final long videoSize = wrappedVideoStreams.getSizeInBytes(
-                        (VideoStream) selectedStream);
+                final long videoSize = wrappedVideoStreams.getSizeInBytes(selectedStream);
 
                 // set nearLength, only, if both sizes are fetched or known. This probably
                 // does not work on slow networks but is later updated in the downloader
@@ -1085,10 +1086,11 @@ public class DownloadDialog extends DialogFragment
             kind = 's';
             selectedStream = subtitleStreamsAdapter.getItem(selectedSubtitleIndex);
 
-            if (selectedStream.getFormat() == MediaFormat.TTML) {
+            final MediaFormat subtitleFormat = MediaFormat.fromStream(selectedStream);
+            if (subtitleFormat == MediaFormat.TTML) {
                 psName = Postprocessing.ALGORITHM_TTML_CONVERTER;
                 psArgs = new String[]{
-                        selectedStream.getFormat().getSuffix(),
+                        subtitleFormat.getSuffix(),
                         "false" // ignore empty frames
                 };
             }
@@ -1096,19 +1098,25 @@ public class DownloadDialog extends DialogFragment
             return;
         }
 
+        final String selectedUrl = StreamHelper.getUri(selectedStream);
+        if (selectedUrl == null) {
+            throw new IllegalArgumentException("Selected stream has no URL to download");
+        }
+
         if (secondaryStream == null) {
             urls = new String[] {
-                    selectedStream.getContent()
+                    selectedUrl
             };
             recoveryInfo = List.of(new MissionRecoveryInfo(selectedStream));
         } else {
-            if (secondaryStream.getDeliveryMethod() != PROGRESSIVE_HTTP) {
+            final String secondaryUrl = StreamHelper.getUri(secondaryStream);
+            if (secondaryUrl == null) {
                 throw new IllegalArgumentException("Unsupported stream delivery format"
-                        + secondaryStream.getDeliveryMethod());
+                        + secondaryStream.getStreamingProtocol());
             }
 
             urls = new String[] {
-                    selectedStream.getContent(), secondaryStream.getContent()
+                    selectedUrl, secondaryUrl
             };
             recoveryInfo = List.of(
                     new MissionRecoveryInfo(selectedStream),
