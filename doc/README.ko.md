@@ -22,16 +22,16 @@
 <p align="center"><a href="https://newpipe.net">Website</a> &bull; <a href="https://newpipe.net/blog/">Blog</a> &bull; <a href="https://newpipe.net/FAQ/">FAQ</a> &bull; <a href="https://newpipe.net/press/">Press</a></p>
 <hr>
 
-*Read this document in other languages: [Deutsch](/doc/README.de.md), [English](/doc/README.md),
+*이 문서를 다른 언어로 읽기: [Deutsch](/doc/README.de.md), [English](/doc/README.md),
 [Español](/doc/README.es.md), [Français](/doc/README.fr.md), [हिन्दी](/doc/README.hi.md),
 [Italiano](/doc/README.it.md), [한국어](/doc/README.ko.md), [Português Brasil](/doc/README.pt_BR.md),
-[Português Portugal](/doc/README.pt_PT.md), [Polski](/doc/README.pl.md), [ਪੰਜਾਬੀ ](/doc/README.pa.md),
-[日本語](/doc/README.ja.md), [Română](/doc/README.ro.md), [Soomaali](/doc/README.so.md),
-[Türkçe](/doc/README.tr.md), [正體中文](/doc/README.zh_TW.md), [অসমীয়া](/doc/README.asm.md),
-[うちなーぐち](/doc/README.sr.md), [Српски](/doc/README.ar.md) , [العربية]{19}*
+[Português Portugal](/doc/README.pt_PT.md), [Polski](/doc/README.pl.md), [ਪੰਜਾਬੀ
+](/doc/README.pa.md), [日本語](/doc/README.ja.md), [Română](/doc/README.ro.md),
+[Soomaali](/doc/README.so.md), [Türkçe](/doc/README.tr.md), [正體中文](/doc/README.zh_TW.md),
+[অসমীয়া](/doc/README.asm.md), [Српски](/doc/README.sr.md), [العربية](/doc/README.ar.md)*
 
-> [!warning]\
-> <b>이 버전은 베타 버전이므로, 버그가 발생할 수도 있습니다. 만약 버그가 발생하였다면, 우리의 GitHub 저장소에서 Issue를 열람하여 주십시오.</b>
+> [!warning] <b>이 앱은 베타 버전이므로, 버그가 발생할 수 있습니다. 만약 버그를 발견했다면 저희의 GitHub 저장소에서 이슈 템플릿을 채워 이슈를 생성해
+> 주세요.</b>
 > 
 > <b>NewPipe 또는 NewPipe 포크를 구글 플레이스토어에 올리는 것은 그들의 이용약관을 위반합니다.</b>
 > 
@@ -49,7 +49,7 @@
 [<img src="/fastlane/metadata/android/en-US/images/phoneScreenshots/06.png" width=160>](/fastlane/metadata/android/en-US/images/phoneScreenshots/06.png)
 [<img src="/fastlane/metadata/android/en-US/images/phoneScreenshots/07.png" width=160>](/fastlane/metadata/android/en-US/images/phoneScreenshots/07.png)
 [<img src="/fastlane/metadata/android/en-US/images/phoneScreenshots/08.png" width=160>](/fastlane/metadata/android/en-US/images/phoneScreenshots/08.png)
-<br/><br/>\
+<br/><br/>
 [<img src="/fastlane/metadata/android/en-US/images/tenInchScreenshots/09.png" width=405>](/fastlane/metadata/android/en-US/images/tenInchScreenshots/09.png)
 [<img src="/fastlane/metadata/android/en-US/images/tenInchScreenshots/10.png" width=405>](/fastlane/metadata/android/en-US/images/tenInchScreenshots/10.png)
 
@@ -67,8 +67,8 @@ NewPipe는 현재 이 서비스들을 지원합니다:
 * media.ccc.de ([웹사이트](https://media.ccc.de/))
   ([위키](https://en.wikipedia.org/wiki/Chaos_Computer_Club))
 
-NewPipe는 여러 영상·오디오 서비스를 지원합니다. YouTube부터 시작해서, 다른 사람들이 몇 년간 여러 서비스들을 추가해주어 NewPipe의 기능을 풍부하게 해
-주었습니다.
+NewPipe는 여러 동영상·오디오 서비스를 지원합니다. YouTube부터 시작해서, 다른 사람들이 몇 년간 여러 서비스들을 추가해주어 NewPipe의 기능을 풍부하게 해
+주었습니다!
 
 현재 상황과, YouTube의 인기로 인해 현재 서비스 중에서 YouTube가 가장 잘 지원됩니다. 다른 서비스를 사용하시거나, 잘 알고 계시다면 지원을 개선할 수 있도록
 도와주세요! SoundCloud와 PeerTube의 관리자를 찾고 있습니다.
@@ -131,10 +131,10 @@ NewPipe는 웹사이트의 구문을 분석하거나 내부 API를 사용합니�
 
 한편, 만약 어떠한 이유(예. NewPipe의 핵심 기능이 손상되었고 F-Droid에 아직 업데이트가 없는 경우) 때문에 소스를 바꾸길 원한다면, 우리는 다음과 같은 절차를 따르는
 것을 권장합니다:
-1. 당신의 기록, 구독, 그리고 재생목록을 유지할 수 있도록 Settings > Content > Export Database 를 통해 데이터를 백업하십시오.
-2. NewPipe를 삭제하십시오.
-3. 새로운 소스에서 APK를 다운로드하고 이것을 설치하십시오.
-4. Step 1의 Settings > Content > Import Database 을 통해 데이터를 불러오십시오.
+1. 당신의 기록, 구독, 그리고 재생목록을 유지할 수 있도록 설정 > 백업 및 복원 > 데이터베이스 내보내기를 통해 데이터를 백업하십시오
+2. NewPipe 제거
+3. 새로운 소스에서 APK를 다운로드하고 설치하십시오
+4. 1단계에서 내보낸 데이터를 설정 > 백업 및 복원 > 데이터베이스 가져오기를 통해 불러오십시오
 
 > [!Note] 데이터베이스를 공식 앱으로 가져올 때, 공식 앱⁠_에서_ 내보낸 것인지 확인하십시오. 공식 앱이 아닌 APK에서 내보낸 데이터베이스를 가져오는 경우 문제가 발생할
 > 수 있습니다. 이같은 행위는 지원되지 않으며, 정말로 자신이 무엇을 하고 있는지 알 때에만 진행해야 합니다.
@@ -148,7 +148,8 @@ CB:84:06:9B:D6:81:16:BA:FA:E5:EE:4E:E5:B0:8A:56:7A:A6:D8:98:40:4E:7C:B1:2F:9E:75
 ```
 
 ## 기여
-당신이 아이디어, 번역, 디자인 변경, 코드 정리, 또는 정말 큰 코드 수정에 대한 의견이 있다면, 도움은 항상 환영합니다. 더 많이 수행될수록 더 많이 발전할 수 있습니다!
+아이디어, 번역, 디자인 변경, 코드 정리, 또는 더 큰 코드 수정에 대한 의견이 있으시면, 도움을 항상 환영합니다. 크고 작음과 상관없이, 기여 하나하나가 앱을 더 낫게
+만듭니다! 참여하고 싶으시면, [기여 참고 사항](/.github/CONTRIBUTING.md)을 확인해 주십시오.
 
 <a href="https://hosted.weblate.org/engage/newpipe/">
 <img src="https://hosted.weblate.org/widgets/newpipe/-/287x66-grey.png" alt="Translation status" />

@@ -333,7 +333,7 @@
     <string name="download_to_sdcard_error_message">无法下载到外部 SD 卡。重置下载文件夹位置？</string>
     <string name="saved_tabs_invalid_json">读取已保存标签时发生错误，因此使用默认标签</string>
     <string name="restore_defaults">恢复默认</string>
-    <string name="restore_defaults_confirmation">是否恢复默认值？</string>
+    <string name="restore_defaults_confirmation">要恢复默认吗？</string>
     <string name="updates_setting_title">更新</string>
     <string name="list">列表</string>
     <string name="auto">自动</string>
@@ -399,11 +399,11 @@
     <string name="peertube_instance_url_title">PeerTube 实例</string>
     <string name="peertube_instance_url_summary">选择你喜爱的 PeerTube 实例</string>
     <string name="peertube_instance_url_help">查找你需要的服务器 %s</string>
-    <string name="peertube_instance_add_title">添加服务器</string>
-    <string name="peertube_instance_add_help">输入服务器网址（URL）</string>
-    <string name="peertube_instance_add_fail">无法验证服务器</string>
-    <string name="peertube_instance_add_https_only">仅支持 HTTPS URL</string>
-    <string name="peertube_instance_add_exists">该服务器已存在</string>
+    <string name="peertube_instance_add_title">添加实例</string>
+    <string name="peertube_instance_add_help">输入实例 URL</string>
+    <string name="peertube_instance_add_fail">无法验证实例</string>
+    <string name="peertube_instance_add_https_only">只支持 HTTPS 实例</string>
+    <string name="peertube_instance_add_exists">实例已存在</string>
     <string name="local">本地</string>
     <string name="recently_added">最近添加</string>
     <string name="most_liked">最受欢迎</string>
@@ -414,7 +414,7 @@
     <string name="seek_duration_title">快进/快退跳转时长</string>
     <string name="clear_download_history">清空下载记录</string>
     <string name="delete_downloaded_files">删除下载文件</string>
-    <string name="permission_display_over_apps">授予在其他应用上层显示的权限</string>
+    <string name="permission_display_over_apps">授予显示在其他应用上方的权限</string>
     <string name="app_language_title">应用语言</string>
     <string name="systems_language">系统默认</string>
     <string name="subtitle_activity_recaptcha">完成后请点击“完成”</string>
@@ -778,7 +778,7 @@
     <string name="short_thousand">%s千</string>
     <string name="short_million">%s百万</string>
     <string name="short_billion">%s十亿</string>
-    <string name="permission_display_over_apps_message">要使用弹窗播放器，请在接下来的安卓设置中选择 %1$s 并开启 %2$s。</string>
+    <string name="permission_display_over_apps_message">要使用弹窗播放器，请在以下 Android 设置菜单中选择 %1$s 并启用 %2$s。</string>
     <string name="permission_display_over_apps_permission_name">“允许显示在其他应用上方”</string>
     <string name="delete_file">删除文件</string>
     <string name="delete_entry">删除条目</string>

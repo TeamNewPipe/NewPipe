@@ -376,12 +376,12 @@
     <string name="unsupported_url_dialog_message">A webcím nem felismerhető. Megnyitja másik alkalmazással?</string>
     <string name="auto_queue_toggle">Automatikus sorba állítás</string>
     <string name="show_description_summary">Kikapcsolásával elrejthető a videó leírása és az egyéb információk</string>
-    <string name="restore_defaults_confirmation">Visszaállítja az alapértelmezéseket?</string>
+    <string name="restore_defaults_confirmation">Vissza kívánja állítani az alapértelmezett értékeket?</string>
     <string name="restricted_video_no_stream">Ez a videó korhatáros. \nAz új, korhatáros videókkal kapcsolatos YouTube irányelvek miatt a NewPipe nem férhet hozzá a videófolyamokhoz, így nem tudja lejátszani.</string>
     <string name="description_tab_description">Leírás</string>
     <string name="comments_tab_description">Hozzászólások</string>
     <string name="copy_for_github">Formázott jelentés másolása</string>
-    <string name="permission_display_over_apps">Adjon engedélyt a más alkalmazások feletti megjelenéshez</string>
+    <string name="permission_display_over_apps">Engedélyezze a más alkalmazások feletti megjelenítést</string>
     <string name="no_playlist_bookmarked_yet">Még nincs könyvjelző lejátszási listához</string>
     <string name="unmute">Némítás megszüntetése</string>
     <string name="mute">Némítás</string>
@@ -438,7 +438,7 @@
     <string name="infinite_videos">∞ videó</string>
     <string name="more_than_100_videos">100+ videó</string>
     <string name="error_report_open_issue_button_text">Jelentés a GitHubon</string>
-    <string name="restore_defaults">Alapértelmezések visszaállítása</string>
+    <string name="restore_defaults">Alapértelmezett értékek visszaállítása</string>
     <string name="clear_cookie_summary">A reCAPTCHA megoldásakor a NewPipe által tárolt sütik törlése</string>
     <string name="recaptcha_cookies_cleared">reCAPTCHA-sütik törölve</string>
     <string name="clear_cookie_title">reCAPTCHA-sütik törlése</string>
@@ -449,7 +449,7 @@
     <string name="videos_string">Videók</string>
     <string name="restricted_video">Ez a videó korhatáros. \n \nEngedélyezze a(z) „%1$s” beállítást, ha meg szeretné tekinteni.</string>
     <string name="show_age_restricted_content_summary">Kiskorúak számára esetleg nem megfelelő, korhatáros (pl. 18 éven felülieknek szóló) tartalmak megjelenítése</string>
-    <string name="peertube_instance_add_https_only">Csak a HTTPS webcímek támogatottak</string>
+    <string name="peertube_instance_add_https_only">Csak HTTPS-webcímek támogatottak</string>
     <string name="show_meta_info_title">Metaadatok megjelenítése</string>
     <string name="clear_queue_confirmation_description">A jelenleg aktív lejátszási sor le lesz cserélve</string>
     <string name="clear_queue_confirmation_title">Lejátszási sor törlése előtt megerősítés kérése</string>
@@ -507,8 +507,8 @@
     <string name="hash_channel_name">Videó ujjlenyomat-készítési értesítése</string>
     <string name="youtube_restricted_mode_enabled_summary">A YouTube biztosít egy „Korlátozott módot”, amely elrejti a lehetséges felnőtteknek szóló tartalmat</string>
     <string name="youtube_restricted_mode_enabled_title">A YouTube „Korlátozott mód” bekapcsolása</string>
-    <string name="peertube_instance_add_exists">A példány már létezik</string>
-    <string name="peertube_instance_add_fail">A példány érvényesítése sikertelen</string>
+    <string name="peertube_instance_add_exists">Példány már létezik</string>
+    <string name="peertube_instance_add_fail">A példány ellenőrzése nem sikerült</string>
     <string name="peertube_instance_add_help">Adja meg a példány webcímét</string>
     <string name="peertube_instance_add_title">Példány hozzáadása</string>
     <string name="peertube_instance_url_help">Találjon Önnek tetsző példányokat itt: %s</string>
@@ -792,8 +792,8 @@
     <string name="short_thousand">%se</string>
     <string name="short_million">%sm</string>
     <string name="short_billion">%sM</string>
-    <string name="permission_display_over_apps_message">A felugró ablakos lejátszó használatához válassza ki a(z) %1$s elemet a következő Android beállítások menüben, és engedélyezze a(z) %2$s elemet.</string>
-    <string name="permission_display_over_apps_permission_name">„Megjelenítés a többi alkalmazás fölött” engedélyezése</string>
+    <string name="permission_display_over_apps_message">A felugró lejátszó használatához válassza ki a következő Android-beállítások menüben a(z) %1$s lehetőséget, majd engedélyezze a(z) %2$s funkciót.</string>
+    <string name="permission_display_over_apps_permission_name">„Megjelenítés más alkalmazások felett”</string>
     <string name="delete_file">Fájl törlése</string>
     <string name="delete_entry">Bejegyzés törlése</string>
     <string name="entry_deleted">Bejegyzés törölve</string>

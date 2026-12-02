@@ -341,4 +341,15 @@
     <string name="close">Bezárás</string>
     <string name="toggle_all">Összes be- és kikapcsolása</string>
     <string name="channel_notifications_description">Válassza ki azokat a csatornákat, amelyekről értesítést szeretne kapni az új közvetítésekről</string>
+    <string name="permission_display_over_apps">Engedélyezze a más alkalmazások feletti megjelenítést</string>
+    <string name="permission_display_over_apps_message">A felugró lejátszó használatához válassza ki a következő Android-beállítások menüben a(z) %1$s lehetőséget, majd engedélyezze a(z) %2$s funkciót.</string>
+    <string name="permission_display_over_apps_permission_name">„Megjelenítés más alkalmazások felett”</string>
+    <string name="peertube_instance_url_help">Keresse meg az Önnek megfelelő példányokat itt: %1$s</string>
+    <string name="peertube_instance_add_title">Példány hozzáadása</string>
+    <string name="peertube_instance_add_help">Adja meg a példány webcímét</string>
+    <string name="peertube_instance_add_fail">A példány ellenőrzése nem sikerült</string>
+    <string name="peertube_instance_add_https_only">Csak HTTPS-webcímek támogatottak</string>
+    <string name="peertube_instance_add_exists">Példány már létezik</string>
+    <string name="restore_defaults">Alapértelmezett értékek visszaállítása</string>
+    <string name="restore_defaults_confirmation">Vissza kívánja állítani az alapértelmezett értékeket?</string>
 </resources>

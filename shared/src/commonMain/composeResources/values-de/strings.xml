@@ -173,7 +173,7 @@
     <string name="download_path_summary">Heruntergeladene Videodateien werden hier gespeichert</string>
     <string name="download_path_audio_summary">Heruntergeladene Audiodateien werden hier gespeichert</string>
     <string name="settings_file_charset_title">Zulässige Zeichen in Dateinamen</string>
-    <string name="charset_letters_and_digits">Buchstaben und Zahlen</string>
+    <string name="charset_letters_and_digits">Buchstaben und Ziffern</string>
     <string name="charset_most_special_characters">Die häufigsten Sonderzeichen</string>
     <string name="settings_file_replacement_character_title">Ersetzungszeichen</string>
     <string name="settings_file_replacement_character_summary">Ungültige Zeichen werden durch dieses Zeichen ersetzt</string>
@@ -341,4 +341,15 @@
     <string name="close">Schließen</string>
     <string name="toggle_all">Alle umschalten</string>
     <string name="channel_notifications_description">Die Kanäle auswählen, für die du Benachrichtigungen über neue Streams erhalten möchtest</string>
+    <string name="permission_display_over_apps">Berechtigung zur Anzeige über andere Apps erteilen</string>
+    <string name="permission_display_over_apps_message">Um den Pop-up-Player zu verwenden, bitte in den folgenden Android-Einstellungen %1$s auswählen und %2$s aktivieren.</string>
+    <string name="permission_display_over_apps_permission_name">„Über anderen Apps einblenden“</string>
+    <string name="peertube_instance_url_help">Finde auf %1$s die Instanzen, die dir gefallen</string>
+    <string name="peertube_instance_add_title">Instanz hinzufügen</string>
+    <string name="peertube_instance_add_help">URL der Instanz eingeben</string>
+    <string name="peertube_instance_add_fail">Validierung der Instanz fehlgeschlagen</string>
+    <string name="peertube_instance_add_https_only">Es werden nur HTTPS-URLs unterstützt</string>
+    <string name="peertube_instance_add_exists">Instanz existiert bereits</string>
+    <string name="restore_defaults">Standardwerte wiederherstellen</string>
+    <string name="restore_defaults_confirmation">Möchtest du die Standardwerte wiederherstellen?</string>
 </resources>

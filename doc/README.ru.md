@@ -25,21 +25,20 @@
 *Read this document in other languages: [Deutsch](/doc/README.de.md), [English](/doc/README.md),
 [Español](/doc/README.es.md), [Français](/doc/README.fr.md), [हिन्दी](/doc/README.hi.md),
 [Italiano](/doc/README.it.md), [한국어](/doc/README.ko.md), [Português Brasil](/doc/README.pt_BR.md),
-[Português Portugal](/doc/README.pt_PT.md), [Polski](/doc/README.pl.md), [ਪੰਜਾਬੀ ](/doc/README.pa.md),
-[日本語](/doc/README.ja.md), [Română](/doc/README.ro.md), [Soomaali](/doc/README.so.md),
-[Türkçe](/doc/README.tr.md), [正體中文](/doc/README.zh_TW.md), [অসমীয়া](/doc/README.asm.md),
-[うちなーぐち](/doc/README.sr.md), [Српски](/doc/README.ar.md) , [العربية]{19}*
+[Português Portugal](/doc/README.pt_PT.md), [Polski](/doc/README.pl.md), [ਪੰਜਾਬੀ
+](/doc/README.pa.md), [日本語](/doc/README.ja.md), [Română](/doc/README.ro.md),
+[Soomaali](/doc/README.so.md), [Türkçe](/doc/README.tr.md), [正體中文](/doc/README.zh_TW.md),
+[অসমীয়া](/doc/README.asm.md), [Српски](/doc/README.sr.md), [العربية](/doc/README.ar.md)*
 
-> [!warning]\
-> <b>ЭТО ПРИЛОЖЕНИЕ НАХОДИТСЯ В СТАДИИ БЕТА, ПОЭТОМУ ВЫ МОЖЕТЕ ОБНАРУЖИТЬ ОШИБКИ. ЕСЛИ ЭТО СЛУЧИТСЯ,
-> ОТКРОЙТЕ ВОПРОС В НАШЕМ РЕПОЗИТОРИИ GITHUB, ЗАПОЛНЯ ЕГО ПО ШАБЛОНУ.</b>
+> [!warning] <b>THIS APP IS IN BETA, SO YOU MAY ENCOUNTER BUGS. IF YOU DO, OPEN AN ISSUE IN OUR
+> GITHUB REPOSITORY BY FILLING OUT THE ISSUE TEMPLATE.</b>
 > 
 > <b>РАЗМЕЩЕНИЕ NEWPIPE ИЛИ ЕГО ОТВЕТВЛЕНИЙ В МАГАЗИНЕ GOOGLE PLAY НАРУШАЕТ ИХ УСЛОВИЯ И
 > ПОЛОЖЕНИЯ.</b>
 > 
-> <b>"NewPipe" IS A REGISTERED WORD MARK SUBJECT TO [ITS TRADEMARK
-> POLICY](https://newpipe-ev.de/policy/trademark/). INFRINGING APPLICATIONS WILL NOT BE
-> TOLERATED.</b>
+> <b>«NewPipe» — это зарегистрированный словесный товарный знак, на который распространяется
+> [политика в отношении товарных знаков](https://newpipe-ev.de/policy/trademark/). Приложения,
+> нарушающие эти права, допускаться не будут.</b>
 
 ## Скриншоты
 
@@ -52,7 +51,7 @@
 [<img src="/fastlane/metadata/android/en-US/images/phoneScreenshots/06.png" width=160>](/fastlane/metadata/android/en-US/images/phoneScreenshots/06.png)
 [<img src="/fastlane/metadata/android/en-US/images/phoneScreenshots/07.png" width=160>](/fastlane/metadata/android/en-US/images/phoneScreenshots/07.png)
 [<img src="/fastlane/metadata/android/en-US/images/phoneScreenshots/08.png" width=160>](/fastlane/metadata/android/en-US/images/phoneScreenshots/08.png)
-<br/><br/>\
+<br/><br/>
 [<img src="/fastlane/metadata/android/en-US/images/tenInchScreenshots/09.png" width=405>](/fastlane/metadata/android/en-US/images/tenInchScreenshots/09.png)
 [<img src="/fastlane/metadata/android/en-US/images/tenInchScreenshots/10.png" width=405>](/fastlane/metadata/android/en-US/images/tenInchScreenshots/10.png)
 
@@ -161,16 +160,17 @@ NewPipe работает, извлекая необходимые данные �
 3. Загрузите APK из нового источника и установите его.
 4. Импортируйте данные из шага 1 через «Настройки» > «Содержимое» > «Импортировать базу данных».
 
-> [!Note] When you're importing a database into the official app, always make sure that it is the
-> one you exported _from_ the official app. If you import a database exported from an APK other than
-> the official app, it may break things. Such an action is unsupported, and you should only do so
-> when you're absolutely certain you know what you're doing.
+> [!Примечание] При импорте базы данных в официальное приложение всегда убедитесь, что это именно та
+> база данных, которую вы экспортировали _из_ официального приложения. Импорт базы данных,
+> экспортированной из неофициальной версии приложения (другого APK-файла), может привести к сбоям в
+> работе. Подобные действия не поддерживаются; прибегайте к ним, только если полностью уверены в
+> своих действиях.
 
-### APK Info
+### Информация об APK
 
-This is the SHA fingerprint of NewPipe's signing key to verify downloaded APKs which are signed by
-us. The fingerprint is also available on [NewPipe's website](https://newpipe.net#download). This is
-relevant for method 2.
+Это SHA-отпечаток ключа подписи NewPipe, предназначенный для проверки загруженных APK-файлов,
+подписанных нами. Данный отпечаток также доступен на [веб-сайте
+NewPipe](https://newpipe.net#download). Это относится ко второму способу.
 ```
 CB:84:06:9B:D6:81:16:BA:FA:E5:EE:4E:E5:B0:8A:56:7A:A6:D8:98:40:4E:7C:B1:2F:9E:75:6D:F5:CF:5C:AB
 ```
