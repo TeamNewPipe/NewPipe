@@ -337,4 +337,15 @@
     <string name="close">关闭</string>
     <string name="toggle_all">全部切换</string>
     <string name="channel_notifications_description">选择想接收新串流内容通知的频道</string>
+    <string name="permission_display_over_apps">授予显示在其他应用上方的权限</string>
+    <string name="permission_display_over_apps_message">要使用弹窗播放器，请在以下 Android 设置菜单中选择 %1$s 并启用 %2$s。</string>
+    <string name="permission_display_over_apps_permission_name">“允许显示在其他应用上方”</string>
+    <string name="peertube_instance_url_help">在 %1$s 寻找喜欢的实例</string>
+    <string name="peertube_instance_add_title">添加实例</string>
+    <string name="peertube_instance_add_help">输入实例 URL</string>
+    <string name="peertube_instance_add_fail">无法验证实例</string>
+    <string name="peertube_instance_add_https_only">只支持 HTTPS 实例</string>
+    <string name="peertube_instance_add_exists">实例已存在</string>
+    <string name="restore_defaults">恢复默认</string>
+    <string name="restore_defaults_confirmation">要恢复默认吗？</string>
 </resources>

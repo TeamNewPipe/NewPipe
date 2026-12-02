@@ -321,8 +321,8 @@
     <string name="download_to_sdcard_error_title">Armazenamento externo indisponível</string>
     <string name="download_to_sdcard_error_message">Não é possível fazer download para um cartão SD externo. Redefinir o local da pasta de download?</string>
     <string name="saved_tabs_invalid_json">Não foi possível carregar as guias salvas, portanto, usamos as guias padrão</string>
-    <string name="restore_defaults">Restaurar configurações</string>
-    <string name="restore_defaults_confirmation">Deseja restaurar os padrões?</string>
+    <string name="restore_defaults">Restaurar padrões</string>
+    <string name="restore_defaults_confirmation">Você deseja restaurar os padrões?</string>
     <string name="subscribers_count_not_available">Número de inscritos indisponível</string>
     <string name="main_page_content_summary">Quais abas são exibidas na página principal</string>
     <string name="conferences">Conferências</string>
@@ -412,8 +412,8 @@
     <string name="peertube_instance_url_help">Encontre as instâncias que gosta em %s</string>
     <string name="peertube_instance_add_title">Adicionar instância</string>
     <string name="peertube_instance_add_help">Insira o URL da instância</string>
-    <string name="peertube_instance_add_fail">Erro ao validar a instância</string>
-    <string name="peertube_instance_add_https_only">Somente URL HTTPS são compatíveis</string>
+    <string name="peertube_instance_add_fail">Não foi possível validar a instância</string>
+    <string name="peertube_instance_add_https_only">Apenas URLs HTTPS são suportados</string>
     <string name="peertube_instance_add_exists">A instância já existe</string>
     <string name="local">Local</string>
     <string name="recently_added">Adicionado recentemente</string>
@@ -424,7 +424,7 @@
     <string name="choose_instance_prompt">Escolha uma instância</string>
     <string name="clear_download_history">Limpar histórico de downloads</string>
     <string name="delete_downloaded_files">Excluir arquivos baixados</string>
-    <string name="permission_display_over_apps">Obter permissão para exibir sobre outros aplicativos</string>
+    <string name="permission_display_over_apps">Dar permissão para exibir sobre outros aplicativos</string>
     <string name="app_language_title">Idioma do aplicativo</string>
     <string name="systems_language">Padrão do sistema</string>
     <string name="subtitle_activity_recaptcha">Toque em \"Pronto\" ao resolver</string>
@@ -798,7 +798,7 @@
     <string name="migration_info_6_7_title">Página Top 50 do SoundCloud removida</string>
     <string name="migration_info_6_7_message">O SoundCloud descontinuou as paradas originais do Top 50. A aba correspondente foi removida da sua página principal.</string>
     <string name="permission_display_over_apps_message">Para usar o Popup Player, selecione %1$s no seguinte menu de configurações do Android e ative %2$s.</string>
-    <string name="permission_display_over_apps_permission_name">“Permitir exibição sobre outros aplicativos”</string>
+    <string name="permission_display_over_apps_permission_name">“Permitir exibir sobre outros aplicativos”</string>
     <string name="short_thousand">%sK</string>
     <string name="short_million">%sM</string>
     <string name="short_billion">%sB</string>

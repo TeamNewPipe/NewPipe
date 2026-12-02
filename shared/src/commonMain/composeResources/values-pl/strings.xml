@@ -349,4 +349,15 @@
     <string name="close">Zamknij</string>
     <string name="toggle_all">Przełącz wszystkie</string>
     <string name="channel_notifications_description">Wybierz kanały, dla których chcesz otrzymywać powiadomienia o nowych strumieniach</string>
+    <string name="permission_display_over_apps">Udziel uprawnienia do wyświetlania nad innymi aplikacjami</string>
+    <string name="permission_display_over_apps_message">Aby korzystać z odtwarzacza w trybie okienkowym, wybierz %1$s w następującym menu ustawień Androida i włącz %2$s.</string>
+    <string name="permission_display_over_apps_permission_name">„Zezwól na wyświetlanie nad innymi aplikacjami”</string>
+    <string name="peertube_instance_url_help">Znajdź serwery, które lubisz, na %1$s</string>
+    <string name="peertube_instance_add_title">Dodaj serwer</string>
+    <string name="peertube_instance_add_help">Wprowadź adres URL serwera</string>
+    <string name="peertube_instance_add_fail">Nie udało się sprawdzić poprawności serwera</string>
+    <string name="peertube_instance_add_https_only">Obsługiwane są tylko adresy HTTPS</string>
+    <string name="peertube_instance_add_exists">Serwer już istnieje</string>
+    <string name="restore_defaults">Przywróć domyślne</string>
+    <string name="restore_defaults_confirmation">Czy chcesz przywrócić ustawienia domyślne?</string>
 </resources>

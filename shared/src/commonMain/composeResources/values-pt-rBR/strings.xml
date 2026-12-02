@@ -345,4 +345,15 @@
     <string name="close">Fechar</string>
     <string name="toggle_all">Alternar todos</string>
     <string name="channel_notifications_description">Selecione os canais que deseja receber notificações sobre novos vídeos</string>
+    <string name="permission_display_over_apps">Dar permissão para exibir sobre outros aplicativos</string>
+    <string name="permission_display_over_apps_message">Para usar o Popup Player, selecione %1$s no seguinte menu de configurações do Android e ative %2$s.</string>
+    <string name="permission_display_over_apps_permission_name">“Permitir exibir sobre outros aplicativos”</string>
+    <string name="peertube_instance_url_help">Encontre as instâncias que você gosta em %1$s</string>
+    <string name="peertube_instance_add_title">Adicionar instância</string>
+    <string name="peertube_instance_add_help">Insira o URL da instância</string>
+    <string name="peertube_instance_add_fail">Não foi possível validar a instância</string>
+    <string name="peertube_instance_add_https_only">Apenas URLs HTTPS são suportados</string>
+    <string name="peertube_instance_add_exists">A instância já existe</string>
+    <string name="restore_defaults">Restaurar padrões</string>
+    <string name="restore_defaults_confirmation">Você deseja restaurar os padrões?</string>
 </resources>

@@ -180,7 +180,7 @@
     <string name="no_available_dir">Vă rugăm să setați un folder de descărcare mai târziu, în setări</string>
     <string name="download_to_sdcard_error_title">Spațiul de stocare extern nu este disponibil</string>
     <string name="download_to_sdcard_error_message">Descărcarea pe cardul SD extern nu este posibilă. Resetați locația dosarului de descărcare?</string>
-    <string name="no_app_to_open_intent">Nicio aplicație compatibilă pe dispozitivul dvs.</string>
+    <string name="no_app_to_open_intent">Nicio aplicație de pe dispozitivul tău nu poate deschide asta</string>
     <string name="no_appropriate_file_manager_message">Nu s-a găsit niciun manager de fișiere adecvat pentru această acțiune.\nVă rugăm să instalați un manager de fișiere sau să încercați să dezactivați opțiunea „%1$s” din setările de descărcare</string>
     <string name="no_appropriate_file_manager_message_android_10">Nu s-a găsit niciun manager de fișiere adecvat pentru această acțiune.\nVă rugăm să instalați un manager de fișiere compatibil cu Storage Access Framework</string>
     <string name="enable_watch_history_title">Istoricul vizionării</string>
@@ -345,4 +345,15 @@
     <string name="close">Închide</string>
     <string name="toggle_all">Comută tot</string>
     <string name="channel_notifications_description">Selectați canalele pentru care doriți să primiți notificări cu privire la transmisiunile noi</string>
+    <string name="permission_display_over_apps">Acordă permisiunea de a afișa peste alte aplicații</string>
+    <string name="permission_display_over_apps_permission_name">„Permite afișarea peste alte aplicații”</string>
+    <string name="peertube_instance_url_help">Găsește instanțele care îți plac pe %1$s</string>
+    <string name="peertube_instance_add_title">Adaugă instanță</string>
+    <string name="peertube_instance_add_help">Introdu URL-ul instanței</string>
+    <string name="peertube_instance_add_fail">Nu s-a putut valida instanța</string>
+    <string name="peertube_instance_add_https_only">Doar URL-urile HTTPS sunt acceptate</string>
+    <string name="peertube_instance_add_exists">Instanța există deja</string>
+    <string name="restore_defaults">Restabilește valorile implicite</string>
+    <string name="restore_defaults_confirmation">Vrei să restabilești valorile implicite?</string>
+    <string name="permission_display_over_apps_message">Pentru a utiliza playerul în fereastră pop-up, te rog selectează %1$s în următorul meniu din setările Android și activează %2$s.</string>
 </resources>

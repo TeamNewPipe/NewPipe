@@ -299,8 +299,8 @@
     <string name="privacy_policy_encouragement">Proiectul NewPipe acordă o importanță deosebită confidențialității datelor tale. Prin urmare, aplicația nu colectează nicio informație fără consimțământul tău.\nPolitica de confidențialitate a NewPipe explică în detaliu ce date sunt transmise și stocate atunci când trimiți un raport de eroare.</string>
     <string name="read_privacy_policy">Citește politica de confidențialitate</string>
     <string name="saved_tabs_invalid_json">Nu s-au putut citi filele salvate, deci se folosesc cele implicite</string>
-    <string name="restore_defaults">Restaurați valorile implicite</string>
-    <string name="restore_defaults_confirmation">Doriți să restaurați valorile implicite?</string>
+    <string name="restore_defaults">Restabilește valorile implicite</string>
+    <string name="restore_defaults_confirmation">Vrei să restabilești valorile implicite?</string>
     <string name="subscribers_count_not_available">Numărul de abonați nu este disponibil</string>
     <string name="main_page_content_summary">Ce file sunt afișate pe pagina principală</string>
     <string name="conferences">Conferințe</string>
@@ -319,15 +319,15 @@
     <string name="clear_playback_states_title">Șterge pozițiile de redare</string>
     <string name="bookmark_playlist">Marcați lista de redare</string>
     <string name="limit_mobile_data_usage_title">Limitați rezoluția atunci când utilizați datele mobile</string>
-    <string name="permission_display_over_apps">Acordați permisiunea de a afișa peste alte aplicații</string>
+    <string name="permission_display_over_apps">Acordă permisiunea de a afișa peste alte aplicații</string>
     <string name="delete_playback_states_alert">Ștergeți toate pozițiile de redare?</string>
     <string name="clear_playback_states_summary">Șterge toate pozițiile de redare</string>
     <string name="videos_string">Videoclipuri</string>
     <string name="peertube_instance_add_exists">Instanța există deja</string>
-    <string name="peertube_instance_add_https_only">Sunt acceptate numai URL-urile HTTPS</string>
+    <string name="peertube_instance_add_https_only">Doar URL-urile HTTPS sunt acceptate</string>
     <string name="peertube_instance_add_fail">Nu s-a putut valida instanța</string>
-    <string name="peertube_instance_add_help">Introduceți URL-ul instanței</string>
-    <string name="peertube_instance_add_title">Adăugați o instanță</string>
+    <string name="peertube_instance_add_help">Introdu URL-ul instanței</string>
+    <string name="peertube_instance_add_title">Adaugă instanță</string>
     <string name="peertube_instance_url_help">Găsiți instanțele care vă plac pe %s</string>
     <string name="peertube_instance_url_summary">Selectează instanțele tale favorite PeerTube</string>
     <string name="peertube_instance_url_title">Instanțe PeerTube</string>
@@ -365,7 +365,7 @@
     <string name="notification_scale_to_square_image_summary">Decupează miniatura videoclipului afișată în notificare de la raportul de aspect de 16:9 la 1:1</string>
     <string name="notification_scale_to_square_image_title">Decuparea miniaturii la raportul de aspect 1:1</string>
     <string name="search_showing_result_for">Se arată rezultate pentru: %s</string>
-    <string name="no_app_to_open_intent">Nicio aplicație compatibilă pe dispozitivul dvs.</string>
+    <string name="no_app_to_open_intent">Nicio aplicație de pe dispozitivul tău nu poate deschide asta</string>
     <string name="chapters">Capitole</string>
     <string name="recent">Recente</string>
     <string name="show_thumbnail_summary">Folosește miniatura atât pentru fundalul ecranului de blocare, cât și pentru notificări</string>
@@ -797,7 +797,7 @@
     <string name="channel_tab_likes">Aprecieri</string>
     <string name="migration_info_6_7_title">Pagina SoundCloud Top 50 a fost eliminată</string>
     <string name="migration_info_6_7_message">SoundCloud a eliminat Top 50. Fila corespunzătoare a fost eliminată din pagina principală.</string>
-    <string name="permission_display_over_apps_permission_name">„Permite afișarea deasupra altor aplicații”</string>
+    <string name="permission_display_over_apps_permission_name">„Permite afișarea peste alte aplicații”</string>
     <string name="short_thousand">%smii</string>
     <string name="short_million">%s mil.</string>
     <string name="short_billion">%s mld.</string>
@@ -815,7 +815,7 @@
     <string name="trending_gaming">Jocuri în tendințe</string>
     <string name="migration_info_7_8_message">YouTube a desființat pagina combinată de tendințe începând cu 21 iulie 2025. NewPipe a înlocuit pagina implicită de tendințe cu secțiunea de transmisiuni live în tendințe.\n\nDe asemenea, puteți selecta diferite pagini de tendințe din „Setări &gt; Conținut &gt; Conținutul paginii principale”.</string>
     <string name="migration_info_7_8_title">Youtube a desființat pagina combinată de tendințe</string>
-    <string name="permission_display_over_apps_message">Pentru a utiliza playerul pop-up, vă rugăm să selectați %1$s la următorul meniu de setări Android și să activați %2$s.</string>
+    <string name="permission_display_over_apps_message">Pentru a utiliza playerul în fereastră pop-up, te rog selectează %1$s în următorul meniu din setările Android și activează %2$s.</string>
     <string name="delete_file">Ștergeți fișierul</string>
     <string name="delete_entry">Ștergeți intrarea</string>
     <plurals name="export_subscriptions">
