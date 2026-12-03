@@ -15,6 +15,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.MediumTest
 import androidx.test.internal.runner.junit4.statement.UiThreadStatement
 import androidx.test.platform.app.InstrumentationRegistry
+import com.google.common.collect.Lists.cartesianProduct
 import java.io.File
 import kotlin.math.roundToInt
 import org.junit.Assert.assertEquals
@@ -30,24 +31,32 @@ class StreamSegmentLayoutTest {
     @Test
     fun timestampFitsAcrossPhoneConfigurations() {
         val failures = mutableListOf<String>()
+        val cases = cartesianProduct(
+            listOf(Configuration.ORIENTATION_PORTRAIT, Configuration.ORIENTATION_LANDSCAPE),
+            listOf(1.0f, 1.3f, 2.0f),
+            listOf(320, 360),
+            listOf(false, true),
+            listOf(false, true)
+        ).map { (orientation, fontScale, widthDp, longTitle, hasChannel) ->
+            Case(
+                orientation as Int,
+                fontScale as Float,
+                widthDp as Int,
+                longTitle as Boolean,
+                hasChannel as Boolean
+            )
+        }
+
         UiThreadStatement.runOnUiThread {
-            for (orientation in listOf(Configuration.ORIENTATION_PORTRAIT, Configuration.ORIENTATION_LANDSCAPE)) {
-                for (fontScale in listOf(1.0f, 1.3f, 2.0f)) {
-                    for (widthDp in listOf(320, 360)) {
-                        for (longTitle in listOf(false, true)) {
-                            for (hasChannel in listOf(false, true)) {
-                                val case = Case(orientation, fontScale, widthDp, longTitle, hasChannel)
-                                try {
-                                    checkRow(case)
-                                } catch (error: AssertionError) {
-                                    failures += "$case: ${error.message}"
-                                }
-                            }
-                        }
-                    }
+            cases.forEach { case ->
+                try {
+                    checkRow(case)
+                } catch (error: AssertionError) {
+                    failures += "$case: ${error.message}"
                 }
             }
         }
+
         assertTrue(failures.joinToString("\n"), failures.isEmpty())
     }
 
