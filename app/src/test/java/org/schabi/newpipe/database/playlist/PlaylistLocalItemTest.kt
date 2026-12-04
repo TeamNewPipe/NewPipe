@@ -11,6 +11,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.schabi.newpipe.database.playlist.model.PlaylistRemoteEntity
 import org.schabi.newpipe.local.bookmark.MergedPlaylistManager
+import org.schabi.newpipe.local.bookmark.PlaylistSortMode
 
 class PlaylistLocalItemTest {
 
@@ -99,4 +100,153 @@ class PlaylistLocalItemTest {
         assertTrue(mergedPlaylists[3] is PlaylistMetadataEntry)
         assertEquals("name2", (mergedPlaylists[3] as PlaylistMetadataEntry).orderingName)
     }
+
+    @Test
+    fun sortByNameMixesLocalAndRemoteAndPutsNullsLast() {
+        val localPlaylists = listOf(
+            PlaylistMetadataEntry(1, "banana", "", 0, false, -1, 1),
+            PlaylistMetadataEntry(2, null, "", 1, false, -1, 1)
+        )
+        val remotePlaylists = listOf(
+            PlaylistRemoteEntity(1, 1, "Apple", "url1", "", "", 0, 1),
+            PlaylistRemoteEntity(2, 2, "cherry", "url2", "", "", 1, 1)
+        )
+
+        val sorted = MergedPlaylistManager.sort(
+            MergedPlaylistManager.merge(localPlaylists, remotePlaylists),
+            PlaylistSortMode.NAME
+        )
+
+        assertEquals(listOf("Apple", "banana", "cherry", null), sorted.map { it.orderingName })
+    }
+
+    @Test
+    fun sortLocalFirstGroupsAndSortsEachGroup() {
+        val localPlaylists = listOf(
+            PlaylistMetadataEntry(1, "Zebra", "", 0, false, -1, 1),
+            PlaylistMetadataEntry(2, "banana", "", 1, false, -1, 1)
+        )
+        val remotePlaylists = listOf(
+            PlaylistRemoteEntity(1, 1, "cherry", "url1", "", "", 0, 1),
+            PlaylistRemoteEntity(2, 2, "Apple", "url2", "", "", 1, 1)
+        )
+
+        val sorted = MergedPlaylistManager.sort(
+            MergedPlaylistManager.merge(localPlaylists, remotePlaylists),
+            PlaylistSortMode.LOCAL_FIRST
+        )
+
+        assertEquals(
+            listOf("banana", "Zebra", "Apple", "cherry"),
+            sorted.map { it.orderingName }
+        )
+        assertTrue(sorted[0] is PlaylistMetadataEntry)
+        assertTrue(sorted[1] is PlaylistMetadataEntry)
+        assertTrue(sorted[2] is PlaylistRemoteEntity)
+        assertTrue(sorted[3] is PlaylistRemoteEntity)
+    }
+
+    @Test
+    fun sortCustomKeepsDisplayOrder() {
+        val localPlaylists = listOf(
+            PlaylistMetadataEntry(1, "local", "", 1, false, -1, 1)
+        )
+        val remotePlaylists = listOf(
+            PlaylistRemoteEntity(1, 1, "remote", "url", "", "", 0, 1)
+        )
+
+        val sorted = MergedPlaylistManager.sort(
+            MergedPlaylistManager.merge(localPlaylists, remotePlaylists),
+            PlaylistSortMode.CUSTOM
+        )
+
+        assertEquals(listOf("remote", "local"), sorted.map { it.orderingName })
+    }
+
+    @Test
+    fun sortByNameComparesNumberedNamesAsText() {
+        val localPlaylists = listOf(
+            localPlaylist(1, "Playlist 2", 0),
+            localPlaylist(2, "Playlist 10", 1),
+            localPlaylist(3, "Playlist 1", 2)
+        )
+
+        val sorted = MergedPlaylistManager.sort(
+            MergedPlaylistManager.merge(localPlaylists, emptyList<PlaylistRemoteEntity>()),
+            PlaylistSortMode.NAME
+        )
+
+        assertEquals(
+            listOf("Playlist 1", "Playlist 10", "Playlist 2"),
+            sorted.map { it.orderingName }
+        )
+    }
+
+    @Test
+    fun sortByNamePutsLeadingSpaceBeforeLetters() {
+        val localPlaylists = listOf(
+            localPlaylist(1, "Playlist", 0),
+            localPlaylist(2, " Playlist", 1)
+        )
+
+        val sorted = MergedPlaylistManager.sort(
+            MergedPlaylistManager.merge(localPlaylists, emptyList<PlaylistRemoteEntity>()),
+            PlaylistSortMode.NAME
+        )
+
+        assertEquals(listOf(" Playlist", "Playlist"), sorted.map { it.orderingName })
+    }
+
+    @Test
+    fun sortByNameKeepsMergeOrderWhenNamesDifferOnlyByCase() {
+        val localPlaylists = listOf(localPlaylist(1, "apple", 0))
+        val remotePlaylists = listOf(remotePlaylist(1, "Apple", 1))
+
+        val sorted = MergedPlaylistManager.sort(
+            MergedPlaylistManager.merge(localPlaylists, remotePlaylists),
+            PlaylistSortMode.NAME
+        )
+
+        assertEquals(listOf("apple", "Apple"), sorted.map { it.orderingName })
+        assertTrue(sorted[0] is PlaylistMetadataEntry)
+        assertTrue(sorted[1] is PlaylistRemoteEntity)
+    }
+
+    @Test
+    fun sortByNameFoldsAsciiOnlySoAccentsSortAfterAscii() {
+        val localPlaylists = listOf(
+            localPlaylist(1, "école", 0),
+            localPlaylist(2, "Zebra", 1)
+        )
+
+        val sorted = MergedPlaylistManager.sort(
+            MergedPlaylistManager.merge(localPlaylists, emptyList<PlaylistRemoteEntity>()),
+            PlaylistSortMode.NAME
+        )
+
+        assertEquals(listOf("Zebra", "école"), sorted.map { it.orderingName })
+    }
+
+    @Test
+    fun sortLocalFirstPutsNullNamesLastWithinEachGroup() {
+        val localPlaylists = listOf(
+            localPlaylist(1, "Zebra", 0),
+            localPlaylist(2, null, 1)
+        )
+        val remotePlaylists = listOf(
+            remotePlaylist(1, "Apple", 0),
+            remotePlaylist(2, null, 1)
+        )
+
+        val sorted = MergedPlaylistManager.sort(
+            MergedPlaylistManager.merge(localPlaylists, remotePlaylists),
+            PlaylistSortMode.LOCAL_FIRST
+        )
+
+        assertEquals(listOf("Zebra", null, "Apple", null), sorted.map { it.orderingName })
+    }
+
+    private fun localPlaylist(uid: Long, name: String?, displayIndex: Long) = PlaylistMetadataEntry(uid, name, "", displayIndex, false, -1, 1)
+
+    private fun remotePlaylist(uid: Long, name: String?, displayIndex: Long) = PlaylistRemoteEntity(uid, 1, name, "url$uid", "", "", displayIndex, 1)
 }

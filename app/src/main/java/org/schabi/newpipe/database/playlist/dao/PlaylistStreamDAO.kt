@@ -132,7 +132,7 @@ interface PlaylistStreamDAO : BasicDAO<PlaylistStreamEntity> {
         ON streams.uid = stream_id AND :streamUrl = :streamUrl
 
         GROUP BY playlists.uid
-        ORDER BY display_index, name
+        ORDER BY playlists.display_index, name, playlists.uid
         """
     )
     fun getPlaylistDuplicatesMetadata(streamUrl: String): Flowable<MutableList<PlaylistDuplicatesEntry>>
