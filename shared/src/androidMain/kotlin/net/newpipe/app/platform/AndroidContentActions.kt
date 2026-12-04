@@ -16,6 +16,7 @@ import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.LocaleListCompat
 import co.touchlab.kermit.Logger
 import net.newpipe.app.model.PeertubeInstance
+import net.newpipe.app.model.StreamingServiceInfo
 import net.newpipe.app.preferences.ContentPreferences
 import org.koin.core.annotation.Singleton
 
@@ -73,6 +74,19 @@ class AndroidContentActions(private val context: Context) : ContentActions {
     override fun applyPeertubeInstance(instance: PeertubeInstance) {
         host?.applyPeertubeInstance(instance.url, instance.name)
     }
+    override fun streamingServices(): List<StreamingServiceInfo> = host?.streamingServices().orEmpty()
+
+    override fun defaultKioskId(): String? = host?.defaultKioskId()
+
+    override fun feedGroupIconResources(): Map<Int, Int> = host?.feedGroupIconResources().orEmpty()
+
+    private fun loadHost(context: Context): ContentHost? = runCatching {
+        Class.forName(HOST_CLASS)
+            .getDeclaredConstructor(Context::class.java)
+            .newInstance(context) as ContentHost
+    }.onFailure { error ->
+        Logger.w(messageString = "No host content actions found, skipping host-side changes", throwable = error)
+    }.getOrNull()
 
     private companion object {
         const val HOST_CLASS = "org.schabi.newpipe.settings.ComposeContentHost"

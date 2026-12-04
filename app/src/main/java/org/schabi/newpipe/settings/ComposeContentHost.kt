@@ -9,13 +9,16 @@ import android.content.Context
 import coil3.SingletonImageLoader
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import net.newpipe.app.model.StreamingServiceInfo
 import net.newpipe.app.platform.ContentHost
 import org.schabi.newpipe.DownloaderImpl
 import org.schabi.newpipe.extractor.NewPipe
 import org.schabi.newpipe.extractor.ServiceList
 import org.schabi.newpipe.extractor.services.peertube.PeertubeInstance
+import org.schabi.newpipe.local.subscription.FeedGroupIcon
 import org.schabi.newpipe.player.helper.PlayerHelper
 import org.schabi.newpipe.util.Localization
+import org.schabi.newpipe.util.ServiceHelper
 import org.schabi.newpipe.util.image.ImageStrategy
 import org.schabi.newpipe.util.image.PreferredImageQuality
 
@@ -44,5 +47,21 @@ class ComposeContentHost(private val context: Context) : ContentHost {
 
     override fun applyPeertubeInstance(url: String, name: String) {
         ServiceList.PeerTube.instance = PeertubeInstance(url, name)
+    }
+
+    override fun streamingServices(): List<StreamingServiceInfo> = NewPipe.getServices().map { service ->
+        StreamingServiceInfo(
+            serviceId = service.serviceId,
+            name = service.serviceInfo.name,
+            kioskIds = runCatching { service.kioskList.availableKiosks.toList() }.getOrDefault(emptyList())
+        )
+    }
+
+    override fun defaultKioskId(): String? = runCatching {
+        NewPipe.getService(ServiceHelper.getSelectedServiceId(context)).kioskList.defaultKioskId
+    }.getOrNull()
+
+    override fun feedGroupIconResources(): Map<Int, Int> = FeedGroupIcon.entries.associate { icon ->
+        icon.id to icon.drawableResource
     }
 }

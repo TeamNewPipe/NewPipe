@@ -5,6 +5,8 @@
 
 package net.newpipe.app.platform
 
+import net.newpipe.app.model.StreamingServiceInfo
+
 /**
  * Hooks into the image, network and extractor helpers that still live in the current Android app
  */
@@ -19,4 +21,9 @@ interface ContentHost {
     suspend fun fetchPeertubeInstanceName(url: String): String?
 
     fun applyPeertubeInstance(url: String, name: String)
+    fun streamingServices(): List<StreamingServiceInfo>
+
+    fun defaultKioskId(): String?
+
+    fun feedGroupIconResources(): Map<Int, Int>
 }
