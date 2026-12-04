@@ -85,12 +85,22 @@ fun CommentRepliesHeader(
                         style = MaterialTheme.typography.titleSmall
                     )
 
-                    Localization.relativeTimeOrTextual(
-                        context,
-                        comment.uploadDate,
-                        comment.textualUploadDate
-                    )?.let {
-                        Text(text = it, style = MaterialTheme.typography.bodySmall)
+                    Row {
+                        Localization.relativeTimeOrTextual(
+                            context,
+                            comment.uploadDate,
+                            comment.textualUploadDate
+                        )?.let {
+                            Text(text = it, style = MaterialTheme.typography.bodySmall)
+                        }
+                        if (comment.isEdited) {
+                            Text(
+                                text = stringResource(R.string.edited_comment_indicator),
+                                style = MaterialTheme.typography.bodySmall,
+                                modifier = Modifier.padding(start = 4.dp),
+                                maxLines = 1
+                            )
+                        }
                     }
                 }
             }
@@ -141,11 +151,12 @@ fun CommentRepliesHeader(
 @Composable
 fun CommentRepliesHeaderPreview() {
     val comment = CommentsInfoItem(
-        commentText = Description(LoremIpsum(50).values.first(), Description.PLAIN_TEXT),
+        commentText = Description(LoremIpsum(50).values.first(), Description.Type.PLAIN_TEXT),
         uploaderName = "Test really long lorem ipsum dolor sit",
         likeCount = 1000,
         isPinned = true,
-        isHeartedByUploader = true
+        isHeartedByUploader = true,
+        isEdited = true
     )
 
     AppTheme {

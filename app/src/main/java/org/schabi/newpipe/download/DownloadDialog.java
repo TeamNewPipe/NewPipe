@@ -344,7 +344,7 @@ public class DownloadDialog extends DialogFragment
         toolbar.setNavigationOnClickListener(v -> dismiss());
         toolbar.setNavigationContentDescription(R.string.cancel);
 
-        okButton = toolbar.findViewById(R.id.okay);
+        okButton = toolbar.getMenu().findItem(R.id.okay);
         okButton.setEnabled(false); // disable until the download service connection is done
 
         toolbar.setOnMenuItemClickListener(item -> {
@@ -924,7 +924,7 @@ public class DownloadDialog extends DialogFragment
                 } else if (targetFile == null) {
                     // This part is called if:
                     // * the filename is not used in a pending/finished download
-                    // * the file does not exists, create
+                    // * the file does not exist, create
 
                     if (!mainStorage.mkdirs()) {
                         showFailedDialog(R.string.error_path_creation);

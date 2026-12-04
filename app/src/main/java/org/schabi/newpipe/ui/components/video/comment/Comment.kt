@@ -118,6 +118,16 @@ fun Comment(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
+
+                if (comment.isEdited) {
+                    Text(
+                        text = stringResource(R.string.edited_comment_indicator),
+                        style = MaterialTheme.typography.titleSmall,
+                        modifier = Modifier.padding(start = 4.dp),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
             }
 
             Text(
@@ -209,7 +219,8 @@ fun CommentsInfoItem(
     isHeartedByUploader: Boolean = false,
     isPinned: Boolean = false,
     replies: Page? = null,
-    replyCount: Int = 0
+    replyCount: Int = 0,
+    isEdited: Boolean = false
 ) = CommentsInfoItem(serviceId, url, name).apply {
     this.commentText = commentText
     this.uploaderName = uploaderName
@@ -219,39 +230,43 @@ fun CommentsInfoItem(
     this.isPinned = isPinned
     this.replies = replies
     this.replyCount = replyCount
+    this.isEdited = isEdited
 }
 
 private class CommentPreviewProvider : CollectionPreviewParameterProvider<CommentsInfoItem>(
     listOf(
         CommentsInfoItem(
-            commentText = Description("Hello world!\n\nThis line should be hidden by default.", Description.PLAIN_TEXT),
+            commentText = Description("Hello world!\n\nThis line should be hidden by default.", Description.Type.PLAIN_TEXT),
             uploaderName = "Test",
             likeCount = 100,
             isPinned = false,
             isHeartedByUploader = true,
             replies = null,
-            replyCount = 0
+            replyCount = 0,
+            isEdited = false
         ),
         CommentsInfoItem(
-            commentText = Description("Hello world, long long long text lorem ipsum dolor sit amet!<br><br>This line should be hidden by default.", Description.HTML),
+            commentText = Description("Hello world, long long long text lorem ipsum dolor sit amet!<br><br>This line should be hidden by default.", Description.Type.HTML),
             uploaderName = "Test",
             likeCount = 92847,
             isPinned = true,
             isHeartedByUploader = false,
             replies = Page(""),
-            replyCount = 10
+            replyCount = 10,
+            isEdited = true
         ),
         CommentsInfoItem(
-            commentText = Description("Hello world, long long long text lorem ipsum dolor sit amet!<br><br>This line should be hidden by default.", Description.HTML),
+            commentText = Description("Hello world, long long long text lorem ipsum dolor sit amet!<br><br>This line should be hidden by default.", Description.Type.HTML),
             uploaderName = "Test really long long long long lorem ipsum dolor sit amet consectetur",
             likeCount = 92847,
             isPinned = true,
             isHeartedByUploader = true,
             replies = null,
-            replyCount = 0
+            replyCount = 0,
+            isEdited = true
         ),
         CommentsInfoItem(
-            commentText = Description("Short comment", Description.HTML),
+            commentText = Description("Short comment", Description.Type.HTML),
             uploaderName = "Test really long long long long lorem ipsum dolor sit amet consectetur",
             likeCount = 92847,
             isPinned = false,

@@ -56,7 +56,7 @@ fun rememberParsedDescription(
     return remember(description, hasTimestampHandler) {
         val linkStyle = TextLinkStyles(SpanStyle(textDecoration = TextDecoration.Underline))
 
-        if (description.type == Description.HTML) {
+        if (description.type == Description.Type.HTML) {
             val baseString = AnnotatedString.fromHtml(description.content, linkStyle)
             if (!hasTimestampHandler) return@remember baseString
 

@@ -43,7 +43,7 @@
     <string name="settings_category_appearance_title">Aussehen</string>
     <string name="general_error">Fehler</string>
     <string name="could_not_load_thumbnails">Konnte nicht alle Vorschaubilder laden</string>
-    <string name="parsing_error">Konnte Webseite nicht analysieren</string>
+    <string name="parsing_error">Konnte Website nicht analysieren</string>
     <string name="content_not_available">Inhalt nicht verfügbar</string>
     <string name="content">Inhalt</string>
     <string name="show_age_restricted_content_title">Altersbeschränkte Inhalte anzeigen</string>
@@ -110,7 +110,7 @@
     <string name="tab_about">Über &amp; FAQ</string>
     <string name="app_description">Freies und schlankes Streaming für Android.</string>
     <string name="app_license_title">NewPipes Lizenz</string>
-    <string name="contribution_encouragement">Ob Ideen, Übersetzungen, Design-Änderungen, Code-Aufräumung oder richtig große Code-Änderungen — Hilfe ist immer willkommen. Je mehr geholfen wird, desto besser wird NewPipe!</string>
+    <string name="contribution_encouragement">Ob Ideen, Übersetzungen, Design-Änderungen, Code-Aufräumen oder richtig große Code-Änderungen — Hilfe ist immer willkommen. Je mehr geholfen wird, desto besser wird NewPipe!</string>
     <string name="title_licenses">Drittanbieter-Lizenzen</string>
     <string name="view_on_github">Auf GitHub ansehen</string>
     <string name="contribution_title">Beitragen</string>
@@ -126,8 +126,8 @@
     <string name="fragment_feed_title">Neuigkeiten</string>
     <string name="enable_search_history_title">Suchverlauf</string>
     <string name="enable_search_history_summary">Suchanfragen lokal speichern</string>
-    <string name="enable_watch_history_title">Verlauf ansehen</string>
-    <string name="enable_watch_history_summary">Wiedergabeverlauf speichern</string>
+    <string name="enable_watch_history_title">Wiedergabeverlauf</string>
+    <string name="enable_watch_history_summary">Angeschaute Videos erfassen</string>
     <string name="title_activity_history">Verlauf</string>
     <string name="action_history">Verlauf</string>
     <string name="subscription_change_failed">Abonnement konnte nicht geändert werden</string>
@@ -185,7 +185,7 @@
     <string name="donation_title">Spenden</string>
     <string name="give_back">Zurückgeben</string>
     <string name="website_title">Website</string>
-    <string name="website_encouragement">Besuche die NewPipe Website für weitere Informationen und Neuigkeiten.</string>
+    <string name="website_encouragement">Besuche die NewPipe-Website für weitere Informationen und Neuigkeiten.</string>
     <string name="donation_encouragement">NewPipe wird von Freiwilligen entwickelt, die ihre Freizeit dafür verwenden, dir die beste Nutzererfahrung zu bieten. Gib etwas zurück, indem du den Entwicklern hilfst, NewPipe noch weiter zu verbessern, während sie sich an einer Tasse Kaffee erfreuen.</string>
     <string name="no_player_found_toast">Kein Stream-Player gefunden (du kannst VLC installieren, um den Stream abzuspielen).</string>
     <string name="default_content_country_title">Bevorzugtes Land des Inhalts</string>
@@ -217,8 +217,8 @@
     <string name="detail_drag_description">Zum Neuordnen ziehen</string>
     <string name="create">Erstellen</string>
     <string name="rename">Umbenennen</string>
-    <string name="title_last_played">Zuletzt wiedergegeben</string>
-    <string name="title_most_played">Am häufigsten wiedergegeben</string>
+    <string name="title_last_played">Zuletzt abgespielt</string>
+    <string name="title_most_played">Am häufigsten abgespielt</string>
     <string name="always_ask_open_action">Immer fragen</string>
     <string name="create_playlist">Neue Wiedergabeliste</string>
     <string name="rename_playlist">Umbenennen</string>
@@ -242,16 +242,16 @@
     <string name="caption_auto_generated">Automatisch erzeugt</string>
     <string name="import_from">Import von</string>
     <string name="export_to">Export nach</string>
-    <string name="import_ongoing">Importiere …</string>
-    <string name="export_ongoing">Exportiere …</string>
+    <string name="import_ongoing">Wird importiert …</string>
+    <string name="export_ongoing">Wird exportiert …</string>
     <string name="import_file_title">Datei importieren</string>
     <string name="previous_export">Vorheriger Export</string>
     <string name="import_network_expensive_warning">Beachte, dass diese Aktion das Netzwerk stark belasten kann.
 \n
 \nMöchtest du fortfahren\?</string>
     <string name="thumbnail_cache_wipe_complete_notice">Bilder-Cache gelöscht</string>
-    <string name="metadata_cache_wipe_title">Zwischengespeicherte (Metadaten) löschen</string>
-    <string name="metadata_cache_wipe_summary">Alle zwischengespeicherten Website-Daten entfernen</string>
+    <string name="metadata_cache_wipe_title">Zwischengespeicherte Metadaten löschen</string>
+    <string name="metadata_cache_wipe_summary">Alle zwischengespeicherten Webseiten-Daten löschen</string>
     <string name="metadata_cache_wipe_complete_notice">Metadatencache gelöscht</string>
     <string name="settings_category_debug_title">Fehlersuche</string>
     <string name="invalid_source">Datei-/Inhaltsquelle existiert nicht</string>
@@ -296,19 +296,18 @@
     <string name="caption_setting_title">Untertitel</string>
     <string name="caption_setting_description">Textgröße und Hintergrund der Untertitel im Player anpassen. Erfordert Neustart der App</string>
     <string name="clear_views_history_title">Wiedergabeverlauf löschen</string>
-    <string name="clear_views_history_summary">Den Verlauf der wiedergegebenen Streams und die Wiedergabepositionen löschen</string>
-    <string name="delete_view_history_alert">Den ganzen Wiedergabeverlauf löschen\?</string>
+    <string name="clear_views_history_summary">Löscht den Verlauf der abgespielten Streams und die Wiedergabepositionen</string>
+    <string name="delete_view_history_alert">Gesamten Wiedergabeverlauf löschen?</string>
     <string name="watch_history_deleted">Wiedergabeverlauf gelöscht</string>
     <string name="clear_search_history_title">Suchverlauf löschen</string>
-    <string name="clear_search_history_summary">Den Verlauf der Suchbegriffe löschen</string>
-    <string name="delete_search_history_alert">Den gesamten Suchverlauf löschen\?</string>
+    <string name="clear_search_history_summary">Löscht den Verlauf der Suchbegriffe</string>
+    <string name="delete_search_history_alert">Gesamten Suchverlauf löschen?</string>
     <string name="search_history_deleted">Suchverlauf gelöscht</string>
     <string name="one_item_deleted">1 Element gelöscht.</string>
     <string name="app_license">NewPipe ist freie Copyleft-Software: Du kannst sie nach Belieben benutzen, untersuchen, mit anderen teilen und verbessern. Insbesondere kannst du sie unter den von der Free Software Foundation veröffentlichten Bedingungen der GNU General Public License, in der Version 3 der Lizenz oder (nach deiner Wahl) jeder späteren Version, weitergeben und/oder verändern.</string>
     <string name="import_settings">Möchtest du auch Einstellungen importieren\?</string>
     <string name="privacy_policy_title">NewPipes Datenschutzbestimmung</string>
-    <string name="privacy_policy_encouragement">Dem NewPipe-Projekt ist Datenschutz sehr wichtig. Deshalb sammelt diese App keine Daten ohne deine Zustimmung.
-\nNewPipes Datenschutzbestimmungen erklären im Detail, welche Daten beim Absenden eines Absturzberichtes verschickt und gespeichert werden.</string>
+    <string name="privacy_policy_encouragement">Dem NewPipe-Projekt ist Datenschutz sehr wichtig. Deshalb sammelt diese App keine Daten ohne deine Zustimmung.\nNewPipes Datenschutzbestimmungen erklären im Detail, welche Daten beim Absenden eines Absturzberichtes verschickt und gespeichert werden.</string>
     <string name="read_privacy_policy">Datenschutzbestimmungen lesen</string>
     <string name="accept">Akzeptieren</string>
     <string name="decline">Ablehnen</string>
@@ -354,7 +353,7 @@
     <string name="low_quality_smaller">Niedrige Qualität (kleiner)</string>
     <string name="dont_show">Nicht anzeigen</string>
     <string name="app_update_available_notification_title">Eine NewPipe-Aktualisierung ist verfügbar!</string>
-    <string name="missions_header_finished">Fertig</string>
+    <string name="missions_header_finished">Abgeschlossen</string>
     <string name="missions_header_pending">Ausstehend</string>
     <string name="paused">pausiert</string>
     <string name="queued">eingereiht</string>
@@ -415,8 +414,8 @@
     <string name="downloads_storage_use_saf_title">Systemordnerauswahl verwenden (SAF)</string>
     <string name="downloads_storage_use_saf_summary">Das „Storage Access Framework“ ermöglicht das Herunterladen auf eine externe SD-Karte</string>
     <string name="clear_playback_states_title">Wiedergabepositionen löschen</string>
-    <string name="clear_playback_states_summary">Alle Wiedergabepositionen löschen</string>
-    <string name="delete_playback_states_alert">Alle Wiedergabepositionen löschen\?</string>
+    <string name="clear_playback_states_summary">Löscht alle Wiedergabepositionen</string>
+    <string name="delete_playback_states_alert">Alle Wiedergabepositionen löschen?</string>
     <string name="drawer_header_description">Dienst umschalten, aktuell ausgewählt:</string>
     <string name="default_kiosk_page_summary">Standard-Kiosk</string>
     <string name="no_one_watching">Niemand schaut zu</string>
@@ -517,9 +516,9 @@
 \n
 \nAktiviere in den Einstellungen „%1$s“, falls du diese sehen möchtest.</string>
     <string name="remove_watched_popup_warning">Streams, die vor und nach dem Hinzufügen zur Wiedergabeliste angeschaut wurden, werden entfernt. \nBist du sicher?</string>
-    <string name="remove_watched_popup_partially_watched_streams">Teilweise angesehene Streams entfernen</string>
-    <string name="remove_watched">Gesehene entfernen</string>
-    <string name="remove_watched_popup_title">Gesehene Streams entfernen?</string>
+    <string name="remove_watched_popup_partially_watched_streams">Teilweise angeschaute Streams entfernen</string>
+    <string name="remove_watched">Angeschaute entfernen</string>
+    <string name="remove_watched_popup_title">Angeschaute Streams entfernen?</string>
     <string name="show_original_time_ago_title">Originalzeit vor Elementen anzeigen</string>
     <string name="show_original_time_ago_summary">Originaltexte von Diensten werden in Stream-Elementen sichtbar sein</string>
     <string name="youtube_restricted_mode_enabled_title">YouTubes „Eingeschränkten Modus“ aktivieren</string>
@@ -621,7 +620,7 @@
     <string name="account_terminated">Konto geschlossen</string>
     <string name="feed_load_error_fast_unknown">Der Schnellmodus liefert hierzu keine weiteren Informationen.</string>
     <string name="no_dir_yet">Noch kein Downloadordner festgelegt, wähle jetzt den Standard-Downloadordner</string>
-    <string name="open_website_license">Webseite öffnen</string>
+    <string name="open_website_license">Website öffnen</string>
     <string name="downloads_storage_use_saf_summary_api_29">Ab Android 10 wird nur noch „Storage Access Framework“ unterstützt</string>
     <string name="downloads_storage_ask_summary_no_saf_notice">Du wirst jedes Mal gefragt werden, wohin der Download gespeichert werden soll</string>
     <string name="feed_load_error">Fehler beim Laden des Feeds</string>
@@ -629,7 +628,7 @@
     <string name="on">An</string>
     <string name="tablet_mode_title">Tablet-Modus</string>
     <string name="off">Aus</string>
-    <string name="mark_as_watched">Als gesehen markieren</string>
+    <string name="mark_as_watched">Als angeschaut markieren</string>
     <string name="detail_heart_img_view_description">Vom Ersteller mit Herz versehen</string>
     <string name="remote_search_suggestions">Entfernte Suchvorschläge</string>
     <string name="local_search_suggestions">Lokale Suchvorschläge</string>
@@ -660,10 +659,8 @@
     <string name="error_report_notification_toast">Ein Fehler ist aufgetreten, siehe die Benachrichtigung</string>
     <string name="create_error_notification">Eine Fehlermeldung erstellen</string>
     <string name="show_error_snackbar">Fehler-Kurzmeldung anzeigen</string>
-    <string name="no_appropriate_file_manager_message">Es wurde kein geeigneter Dateimanager für diese Aktion gefunden.
-\nBitte installiere einen Dateimanager oder versuche, \'%s\' in den Downloadeinstellungen zu deaktivieren</string>
-    <string name="no_appropriate_file_manager_message_android_10">Es wurde kein geeigneter Dateimanager für diese Aktion gefunden.
-\nBitte installiere einen Storage Access Framework kompatiblen Dateimanager</string>
+    <string name="no_appropriate_file_manager_message">Für diese Aktion wurde kein geeigneter Dateimanager gefunden.\nBitte installiere einen Dateimanager oder versuche, \'%s\' in den Downloadeinstellungen zu deaktivieren</string>
+    <string name="no_appropriate_file_manager_message_android_10">Für diese Aktion wurde kein geeigneter Dateimanager gefunden.\nBitte installiere einen mit dem Storage Access Framework kompatiblen Dateimanager</string>
     <string name="detail_pinned_comment_view_description">Angehefteter Kommentar</string>
     <string name="leak_canary_not_available">LeakCanary ist nicht verfügbar</string>
     <string name="progressive_load_interval_exoplayer_default">ExoPlayer Standard</string>
@@ -697,7 +694,7 @@
     <string name="streams_not_yet_supported_removed">Streams, die der Downloader noch nicht unterstützt, werden nicht angezeigt</string>
     <string name="selected_stream_external_player_not_supported">Der ausgewählte Stream wird von externen Playern nicht unterstützt</string>
     <string name="progressive_load_interval_title">Größe des Ladeintervalls für die Wiedergabe</string>
-    <string name="faq">Auf der Webseite ansehen</string>
+    <string name="faq">Auf der Website ansehen</string>
     <string name="faq_title">Häufig gestellte Fragen</string>
     <string name="faq_description">Wenn du Probleme bei der Verwendung der App hast, lies bitte die Antworten auf häufig gestellte Fragen!</string>
     <string name="sort">Sortieren</string>
@@ -845,6 +842,31 @@
     <string name="player_http_403">HTTP-Fehler 403 vom Server während der Wiedergabe erhalten, wahrscheinlich verursacht durch Ablauf der Streaming-URL oder eine IP-Sperre</string>
     <string name="player_http_invalid_status">HTTP-Fehler %1$s vom Server während der Wiedergabe erhalten</string>
     <string name="youtube_player_http_403">HTTP-Fehler 403 vom Server während der Wiedergabe erhalten, wahrscheinlich verursacht durch eine IP-Sperre oder Probleme beim Entschlüsseln der Streaming-URL</string>
-    <string name="sign_in_confirm_not_bot_error">%1$s hat die Datenbereitstellung verweigert und verlangt eine Anmeldung, um zu bestätigen, dass es sich bei dem Anfragenden nicht um einen Bot handelt.\n\nDeine IP-Adresse wurde möglicherweise vorübergehend von %1$s gesperrt. Du kannst einige Zeit warten oder zu einer anderen IP-Adresse wechseln (z. B. durch Ein- und Ausschalten eines VPNs oder durch Wechseln von WLAN zu mobilen Daten).</string>
+    <string name="sign_in_confirm_not_bot_error">%1$s hat die Datenbereitstellung verweigert und verlangt eine Anmeldung, um zu bestätigen, dass es sich bei dem Anfragenden nicht um einen Bot handelt.\n\nDeine IP-Adresse wurde möglicherweise vorübergehend von %1$s gesperrt. Du kannst einige Zeit warten oder zu einer anderen IP-Adresse wechseln (z. B. durch Ein- und Ausschalten eines VPNs oder durch Wechseln von WLAN zu mobilen Daten).\n\nWeitere Informationen findest du unter <a href="%2$s">diesem FAQ-Eintrag</a>.</string>
     <string name="unsupported_content_in_country">Dieser Inhalt ist für das aktuell ausgewählte Land des Inhalts nicht verfügbar.\n\nÄndere die Auswahl unter „Einstellungen &gt; Inhalt &gt; Bevorzugtes Land des Inhalts“.</string>
+    <string name="kao_dialog_more_info">Details</string>
+    <string name="kao_solution">Lösung</string>
+    <plurals name="export_subscriptions">
+        <item quantity="one">%d Abonnement wird exportiert …</item>
+        <item quantity="other">%d Abonnements werden exportiert …</item>
+    </plurals>
+    <plurals name="load_subscriptions">
+        <item quantity="one">%d Abonnement wird geladen …</item>
+        <item quantity="other">%d Abonnements werden geladen …</item>
+    </plurals>
+    <plurals name="import_subscriptions">
+        <item quantity="one">%d Abonnement wird importiert …</item>
+        <item quantity="other">%d Abonnements werden importiert …</item>
+    </plurals>
+    <string name="import_subscriptions_title">Abonnements importieren</string>
+    <string name="export_subscriptions_title">Abonnements exportieren</string>
+    <string name="import_subscriptions_summary">Importieren von Abonnements aus einem früheren .json-Export</string>
+    <string name="export_subscriptions_summary">Exportiere deine Abonnements in eine .json-Datei</string>
+    <string name="import_from_previous_export">Aus vorherigem Export importieren</string>
+    <string name="api23_requirement_dialog_blogpost">Blogbeitrag</string>
+    <string name="api23_requirement_dialog_title">NewPipe stellt die Unterstützung für Android 5 ein</string>
+    <string name="api23_requirement_dialog_message">Leider ist NewPipe auf einige Bibliotheken angewiesen, welche die Unterstützung für Android 5.0 und 5.1 eingestellt haben. Die nächste Version von NewPipe wird daher leider nur auf Geräten mit Android 6 oder höher funktionieren. Mehr dazu im Blogbeitrag.</string>
+    <string name="channel_tab_podcasts">Podcasts</string>
+    <string name="channel_tab_courses">Kurse</string>
+    <string name="kao_dialog_warning">Google hat damit begonnen, eine neue Anforderung zur Entwicklerverifizierung für Android durchzusetzen, die die Installation von NewPipe in Brasilien, Indonesien, Singapur und Thailand erschwert; eine weltweite Einführung ist für 2027 geplant.\n\nSofern die Anforderungen nicht geändert werden, könnte es in naher Zukunft schwieriger oder gar unmöglich werden, NewPipe auf zertifizierten Android-Geräten zu installieren.</string>
 </resources>

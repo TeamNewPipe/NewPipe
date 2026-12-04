@@ -198,7 +198,7 @@
     <string name="title_licenses">Kolmanda osapoole litsentsid</string>
     <string name="tab_about">Rakenduse teave ja KKK</string>
     <string name="tab_licenses">Litsentsid</string>
-    <string name="contribution_title">Panusta</string>
+    <string name="contribution_title">Tee kaastööd</string>
     <string name="view_on_github">Vaata GitHubis</string>
     <string name="donation_title">Anneta</string>
     <string name="website_title">Veebisait</string>
@@ -210,8 +210,6 @@
     <string name="title_activity_history">Ajalugu</string>
     <string name="action_history">Ajalugu</string>
     <string name="delete_item_search_history">Kas kustutame selle kirje otsinguajaloost\?</string>
-    <string name="title_last_played">Viimati esitatud</string>
-    <string name="title_most_played">Enim esitatud</string>
     <string name="main_page_content">Avalehe sisu</string>
     <string name="blank_page_summary">Tühi leht</string>
     <string name="kiosk_page_summary">Kioskivaade</string>
@@ -831,5 +829,28 @@
     <string name="player_http_invalid_status">Esitamise ajal lisas server andmevoogu HTTP oleku %1$s</string>
     <string name="youtube_player_http_403">Esitamise ajal lisas server andmevoogu HTTP oleku 403 ning tavaliselt tähendab see, et sinu seadme IP-aadress on keelatud või voogedastuse võrguaadressi hägustamisvastastes meetmetes on viga</string>
     <string name="unsupported_content_in_country">See sisu pole saadaval hetkel kehtvas riigis.\n\nRiiki saad muuta: Seadistused &gt; Sisu &gt; Sisu vaikimisi riik.</string>
-    <string name="sign_in_confirm_not_bot_error">%1$s keeldus andmete edastamisest ning eeldab sisselogimist tuvastamaks, et tegemist pole robotiga.\n\nLisaks võib olla juhtunud, et %1$s on lisanud sinu seadme ip-aadressi ajutisse keelunimekirja. Sa võid oodata natuke aega või vahetada võrguühendus viisi (näiteks lülitades VPN sisse/välja või kasutades WiFi asemel mobiilset internetiühendust).</string>
+    <string name="sign_in_confirm_not_bot_error">%1$s keeldus andmete edastamisest ning eeldab sisselogimist tuvastamaks, et tegemist pole robotiga.\n\nLisaks võib olla juhtunud, et %1$s on lisanud sinu seadme ip-aadressi ajutisse keelunimekirja. Sa võid oodata natuke aega või vahetada võrguühendus viisi (näiteks lülitades VPN sisse/välja või kasutades WiFi asemel mobiilset internetiühendust).\n\nLisateavet leiad <a href="%2$s">siit korduva kippumate küsimuste</a> alajaotusest.</string>
+    <string name="kao_dialog_warning">2025. aasta augustis teatas Google, et alates septembrist 2026 uute rakenduste paigaldamine kõikides uutes Androidi seadmetes eeldab arendajate verifitseerimist, sealhulgas juhtudel, kui selline rakendus on paigaldatud väljastpoolt Google Play rakendustepoodi. Kuna NewPipe\'i arendajad pole sellise nõudmisega nõus, siis sellise aja saabumisel NewPipe enam ei toimi sertifitseeritud Androidi seadmetes.</string>
+    <string name="kao_dialog_more_info">Üksikasjad</string>
+    <string name="kao_solution">Lahendus</string>
+    <plurals name="export_subscriptions">
+        <item quantity="one">Eksportimisel on %d tellimus…</item>
+        <item quantity="other">Eksportimisel on %d tellimust…</item>
+    </plurals>
+    <plurals name="load_subscriptions">
+        <item quantity="one">Laadimisel on %d tellimus…</item>
+        <item quantity="other">Laadimisel on %d tellimust…</item>
+    </plurals>
+    <plurals name="import_subscriptions">
+        <item quantity="one">Importimisel on %d tellimus…</item>
+        <item quantity="other">Importimisel on %d tellimust…</item>
+    </plurals>
+    <string name="import_subscriptions_title">Impordi tellimusi</string>
+    <string name="export_subscriptions_title">Ekspordi tellimusi</string>
+    <string name="import_subscriptions_summary">Impordi tellimusi varasemeksporditud json-failist</string>
+    <string name="export_subscriptions_summary">Ekspirdi oma tellimused json-faili</string>
+    <string name="import_from_previous_export">Impordi tellimusi varasemeksporditud failist</string>
+    <string name="api23_requirement_dialog_title">NewPipe loobub Android 5 toest</string>
+    <string name="api23_requirement_dialog_message">Kahjuks sõltub NewPipe mõnest teegist, mis on lõpetanud Androidi versioonide 5.0 ja 5.1 toetamise. Seetõttu töötab järgmine NewPipe’i versioon kahjuks ainult nutiseadmetes, millel on Android 6 või uuem versioon. Lisateavet leiad ajaveebi postitusest.</string>
+    <string name="api23_requirement_dialog_blogpost">Postitus meie ajaveebis</string>
 </resources>

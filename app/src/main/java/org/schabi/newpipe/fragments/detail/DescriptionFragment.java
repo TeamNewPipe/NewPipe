@@ -34,11 +34,11 @@ public class DescriptionFragment extends BaseDescriptionFragment {
         // keep empty constructor for State when resuming fragment from memory
     }
 
-
-    @Nullable
+    @NonNull
     @Override
     protected Description getDescription() {
-        return streamInfo.getDescription();
+        return streamInfo.getDescription() != null ? streamInfo.getDescription()
+                : Description.EMPTY_DESCRIPTION;
     }
 
     @Nullable

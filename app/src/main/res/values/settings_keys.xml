@@ -10,6 +10,9 @@
     <string name="saved_tabs_key">saved_tabs_key</string>
 
     <!-- Key values -->
+    <string name="kao_last_checked_key">kao_last_checked</string>
+    <string name="api23_requirement_dialog_shown_key">api23_requirement_dialog_shown</string>
+
     <string name="download_path_video_key">download_path</string>
     <string name="download_path_audio_key">download_path_audio</string>
 
@@ -295,6 +298,8 @@
     <string name="show_channel_tabs_playlists">show_channel_tabs_playlists</string>
     <string name="show_channel_tabs_albums">show_channel_tabs_albums</string>
     <string name="show_channel_tabs_likes">show_channel_tabs_likes</string>
+    <string name="show_channel_tabs_podcasts">show_channel_tabs_podcasts</string>
+    <string name="show_channel_tabs_courses">show_channel_tabs_courses</string>
     <string name="show_channel_tabs_about">show_channel_tabs_about</string>
     <string-array name="show_channel_tabs_value_list">
         <item>@string/show_channel_tabs_videos</item>
@@ -305,6 +310,8 @@
         <item>@string/show_channel_tabs_playlists</item>
         <item>@string/show_channel_tabs_albums</item>
         <item>@string/show_channel_tabs_likes</item>
+        <item>@string/show_channel_tabs_podcasts</item>
+        <item>@string/show_channel_tabs_courses</item>
         <item>@string/show_channel_tabs_about</item>
     </string-array>
     <string-array name="show_channel_tabs_description_list">
@@ -316,6 +323,8 @@
         <item>@string/channel_tab_playlists</item>
         <item>@string/channel_tab_albums</item>
         <item>@string/channel_tab_likes</item>
+        <item>@string/channel_tab_podcasts</item>
+        <item>@string/channel_tab_courses</item>
         <item>@string/channel_tab_about</item>
     </string-array>
     <string name="show_search_suggestions_key">show_search_suggestions</string>
@@ -394,12 +403,16 @@
     <string name="fetch_channel_tabs_shorts">fetch_channel_tabs_shorts</string>
     <string name="fetch_channel_tabs_livestreams">fetch_channel_tabs_livestreams</string>
     <string name="fetch_channel_tabs_likes">fetch_channel_tabs_likes</string>
+    <string name="fetch_channel_tabs_podcasts">fetch_channel_tabs_podcasts</string>
+    <string name="fetch_channel_tabs_courses">fetch_channel_tabs_courses</string>
     <string-array name="feed_fetch_channel_tabs_value_list">
         <item>@string/fetch_channel_tabs_videos</item>
         <item>@string/fetch_channel_tabs_tracks</item>
         <item>@string/fetch_channel_tabs_shorts</item>
         <item>@string/fetch_channel_tabs_livestreams</item>
         <item>@string/fetch_channel_tabs_likes</item>
+        <item>@string/fetch_channel_tabs_podcasts</item>
+        <item>@string/fetch_channel_tabs_courses</item>
     </string-array>
     <string-array name="feed_fetch_channel_tabs_description_list">
         <item>@string/channel_tab_videos</item>
@@ -407,6 +420,8 @@
         <item>@string/channel_tab_shorts</item>
         <item>@string/channel_tab_livestreams</item>
         <item>@string/channel_tab_likes</item>
+        <item>@string/channel_tab_podcasts</item>
+        <item>@string/channel_tab_courses</item>
     </string-array>
 
     <string name="import_export_data_path">import_export_data_path</string>
@@ -1214,7 +1229,6 @@
         <item>fi</item>
         <item>fil</item>
         <item>fr</item>
-        <item>frc</item>
         <item>gl</item>
         <item>gu</item>
         <item>he</item>
@@ -1315,7 +1329,6 @@
         <item>Suomen kieli</item>
         <item>Wikang Filipino</item>
         <item>Français</item>
-        <item>Français (Louisiana)</item>
         <item>Galego</item>
         <item>ગુજરાતી</item>
         <item>עברית</item>
@@ -1513,4 +1526,5 @@
         <item>@string/image_quality_medium_key</item>
         <item>@string/image_quality_high_key</item>
     </string-array>
+
 </resources>

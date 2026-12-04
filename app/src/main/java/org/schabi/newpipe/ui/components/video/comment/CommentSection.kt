@@ -103,7 +103,6 @@ private fun CommentSection(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .heightIn(min = 128.dp)
-
                             )
                         }
                     } else if (count == 0) {
@@ -116,7 +115,6 @@ private fun CommentSection(
                             )
                         }
                     } else {
-                        // do not show anything if the comment count is unknown
                         if (count >= 0) {
                             item {
                                 Text(
@@ -128,6 +126,7 @@ private fun CommentSection(
                                 )
                             }
                         }
+
                         when (val refresh = comments.loadState.refresh) {
                             is LoadState.Loading -> {
                                 item {
@@ -157,12 +156,54 @@ private fun CommentSection(
                             }
 
                             else -> {
-                                items(comments.itemCount) {
-                                    Comment(
-                                        comment = comments[it]!!,
-                                        onCommentAuthorOpened = {},
-                                        onTimestampClick = onTimestampClick
-                                    )
+                                if (comments.itemCount == 0) {
+                                    item {
+                                        EmptyStateComposable(
+                                            spec = EmptyStateSpec.NoComments,
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .heightIn(min = 128.dp)
+                                        )
+                                    }
+                                } else {
+                                    items(comments.itemCount) {
+                                        Comment(
+                                            comment = comments[it]!!,
+                                            onCommentAuthorOpened = {},
+                                            onTimestampClick = onTimestampClick
+                                        )
+                                    }
+
+                                    // handle append (next page) errors
+                                    when (comments.loadState.append) {
+                                        is LoadState.Error -> {
+                                            item {
+                                                ErrorPanel(
+                                                    errorInfo = ErrorInfo(
+                                                        throwable = (comments.loadState.append as LoadState.Error).error,
+                                                        userAction = UserAction.REQUESTED_COMMENTS,
+                                                        request = "comments"
+                                                    ),
+                                                    onRetry = { comments.retry() },
+                                                    modifier = Modifier.fillMaxWidth()
+                                                )
+                                            }
+                                        }
+
+                                        // show loading indicator while appending
+                                        is LoadState.Loading -> {
+                                            item {
+                                                LoadingIndicator(
+                                                    modifier = Modifier.padding(
+                                                        top = 8.dp,
+                                                        bottom = 8.dp
+                                                    )
+                                                )
+                                            }
+                                        }
+
+                                        else -> {}
+                                    }
                                 }
                             }
                         }
@@ -213,7 +254,7 @@ private fun CommentSectionSuccessPreview() {
         CommentsInfoItem(
             commentText = Description(
                 "Comment 1\n\nThis line should be hidden by default.",
-                Description.PLAIN_TEXT
+                Description.Type.PLAIN_TEXT
             ),
             uploaderName = "Test",
             replies = Page(""),
@@ -221,7 +262,7 @@ private fun CommentSectionSuccessPreview() {
         )
     ) + (2..10).map {
         CommentsInfoItem(
-            commentText = Description("Comment $it", Description.PLAIN_TEXT),
+            commentText = Description("Comment $it", Description.Type.PLAIN_TEXT),
             uploaderName = "Test"
         )
     }

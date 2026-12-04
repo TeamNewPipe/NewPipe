@@ -92,25 +92,25 @@ public final class TextLinkifier {
                                        @NonNull final CompositeDisposable disposables,
                                        @Nullable final Consumer<TextView> onCompletion,
                                        @Nullable final Runnable onAfterTimestampClick) {
-        switch (description.getType()) {
-            case Description.HTML:
+        switch (description.type()) {
+            case Description.Type.HTML:
                 changeLinkIntents(textView,
-                        HtmlCompat.fromHtml(description.getContent(),
+                        HtmlCompat.fromHtml(description.content(),
                                 HtmlCompat.FROM_HTML_MODE_LEGACY),
                         relatedInfoService, relatedStreamUrl, disposables, onCompletion,
                         onAfterTimestampClick);
                 break;
-            case Description.MARKDOWN:
+            case Description.Type.MARKDOWN:
                 changeLinkIntents(textView,
                         Markwon.builder(textView.getContext())
                                 .usePlugin(LinkifyPlugin.create()).build()
-                                .toMarkdown(description.getContent()),
+                                .toMarkdown(description.content()),
                         relatedInfoService, relatedStreamUrl, disposables, onCompletion,
                         onAfterTimestampClick);
                 break;
-            case Description.PLAIN_TEXT: default:
+            case Description.Type.PLAIN_TEXT: default:
                 textView.setAutoLinkMask(Linkify.WEB_URLS);
-                textView.setText(description.getContent(), TextView.BufferType.SPANNABLE);
+                textView.setText(description.content(), TextView.BufferType.SPANNABLE);
                 changeLinkIntents(textView, textView.getText(), relatedInfoService,
                         relatedStreamUrl, disposables, onCompletion, onAfterTimestampClick);
                 break;

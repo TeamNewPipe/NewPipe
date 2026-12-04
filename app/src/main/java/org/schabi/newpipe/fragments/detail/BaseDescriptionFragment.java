@@ -114,7 +114,7 @@ public abstract class BaseDescriptionFragment extends BaseFragment {
 
     private void setupDescription() {
         final Description description = getDescription();
-        if (description == null || isEmpty(description.getContent())
+        if (description == null || isEmpty(description.content())
                 || description == Description.EMPTY_DESCRIPTION) {
             binding.detailDescriptionView.setVisibility(View.GONE);
             binding.detailSelectDescriptionButton.setVisibility(View.GONE);
@@ -225,9 +225,9 @@ public abstract class BaseDescriptionFragment extends BaseFragment {
                     || image.getWidth() != Image.WIDTH_UNKNOWN
                     // if even the resolution level is unknown, ?x? will be shown
                     || image.getEstimatedResolutionLevel() == Image.ResolutionLevel.UNKNOWN) {
-                urls.append(imageSizeToText(image.getHeight()));
-                urls.append('x');
                 urls.append(imageSizeToText(image.getWidth()));
+                urls.append('x');
+                urls.append(imageSizeToText(image.getHeight()));
             } else {
                 switch (image.getEstimatedResolutionLevel()) {
                     case LOW -> urls.append(getString(R.string.image_quality_low));
