@@ -51,7 +51,7 @@ public final class TextLinkifier {
      * @param relatedInfoService if given, handle hashtags to search for the term in the correct
      *                           service
      * @param relatedStreamUrl   if given, used alongside {@code relatedInfoService} to handle
-     *                           timestamps to open the stream in the popup player at the specific
+     *                           timestamps to play the stream in the main player at the specific
      *                           time
      * @param disposables        disposables created by the method are added here and their
      *                           lifecycle should be handled by the calling class
@@ -76,13 +76,13 @@ public final class TextLinkifier {
      * @param textView              the TextView to set the linked description on
      * @param description           the description to be linked
      * @param relatedInfoService    if given, handle hashtags and timestamps for this service
-     * @param relatedStreamUrl      if given, used to open the stream in the popup player at the
+     * @param relatedStreamUrl      if given, used to play the stream in the main player at the
      *                              time indicated by a timestamp
      * @param disposables           disposables created by the method are added here and their
      *                              lifecycle should be handled by the calling class
      * @param onCompletion          will be run when setting text to the textView completes; use
      *                              {@link #SET_LINK_MOVEMENT_METHOD} to make links clickable
-     * @param onAfterTimestampClick invoked after a timestamp click is handled; use this to e.g.
+     * @param onTimestampClick      invoked after a timestamp click is handled; use this to e.g.
      *                              scroll the UI so the player is visible. May be {@code null}.
      */
     public static void fromDescription(@NonNull final TextView textView,
@@ -91,14 +91,14 @@ public final class TextLinkifier {
                                        @Nullable final String relatedStreamUrl,
                                        @NonNull final CompositeDisposable disposables,
                                        @Nullable final Consumer<TextView> onCompletion,
-                                       @Nullable final Runnable onAfterTimestampClick) {
+                                       @Nullable final Runnable onTimestampClick) {
         switch (description.type()) {
             case Description.Type.HTML:
                 changeLinkIntents(textView,
                         HtmlCompat.fromHtml(description.content(),
                                 HtmlCompat.FROM_HTML_MODE_LEGACY),
                         relatedInfoService, relatedStreamUrl, disposables, onCompletion,
-                        onAfterTimestampClick);
+                        onTimestampClick);
                 break;
             case Description.Type.MARKDOWN:
                 changeLinkIntents(textView,
@@ -106,13 +106,13 @@ public final class TextLinkifier {
                                 .usePlugin(LinkifyPlugin.create()).build()
                                 .toMarkdown(description.content()),
                         relatedInfoService, relatedStreamUrl, disposables, onCompletion,
-                        onAfterTimestampClick);
+                        onTimestampClick);
                 break;
             case Description.Type.PLAIN_TEXT: default:
                 textView.setAutoLinkMask(Linkify.WEB_URLS);
                 textView.setText(description.content(), TextView.BufferType.SPANNABLE);
                 changeLinkIntents(textView, textView.getText(), relatedInfoService,
-                        relatedStreamUrl, disposables, onCompletion, onAfterTimestampClick);
+                        relatedStreamUrl, disposables, onCompletion, onTimestampClick);
                 break;
         }
     }
@@ -122,7 +122,7 @@ public final class TextLinkifier {
      *
      * <p>
      * This method will call {@link #changeLinkIntents(TextView, CharSequence, StreamingService,
-     * String, CompositeDisposable, Consumer)} after having linked the URLs with
+     * String, CompositeDisposable, Consumer, Runnable)} after having linked the URLs with
      * {@link HtmlCompat#fromHtml(String, int)}.
      * </p>
      *
@@ -133,7 +133,7 @@ public final class TextLinkifier {
      * @param relatedInfoService if given, handle hashtags to search for the term in the correct
      *                           service
      * @param relatedStreamUrl   if given, used alongside {@code relatedInfoService} to handle
-     *                           timestamps to open the stream in the popup player at the specific
+     *                           timestamps to play the stream in the main player at the specific
      *                           time
      * @param disposables        disposables created by the method are added here and their
      *                           lifecycle should be handled by the calling class
@@ -157,7 +157,7 @@ public final class TextLinkifier {
      *
      * <p>
      * This method will call {@link #changeLinkIntents(TextView, CharSequence, StreamingService,
-     * String, CompositeDisposable, Consumer)} after having linked the URLs with
+     * String, CompositeDisposable, Consumer, Runnable)} after having linked the URLs with
      * {@link TextView#setAutoLinkMask(int)} and
      * {@link TextView#setText(CharSequence, TextView.BufferType)}.
      * </p>
@@ -167,7 +167,7 @@ public final class TextLinkifier {
      * @param relatedInfoService if given, handle hashtags to search for the term in the correct
      *                           service
      * @param relatedStreamUrl   if given, used alongside {@code relatedInfoService} to handle
-     *                           timestamps to open the stream in the popup player at the specific
+     *                           timestamps to play the stream in the main player at the specific
      *                           time
      * @param disposables        disposables created by the method are added here and their
      *                           lifecycle should be handled by the calling class
@@ -191,8 +191,8 @@ public final class TextLinkifier {
      *
      * <p>
      * This method will call {@link #changeLinkIntents(TextView, CharSequence, StreamingService,
-     * String, CompositeDisposable, Consumer)} after creating a {@link Markwon} object and using
-     * {@link Markwon#setMarkdown(TextView, String)}.
+     * String, CompositeDisposable, Consumer, Runnable)} after creating a {@link Markwon} object
+     * and using {@link Markwon#setMarkdown(TextView, String)}.
      * </p>
      *
      * @param textView           the {@link TextView} to set the plain text block linked
@@ -200,7 +200,7 @@ public final class TextLinkifier {
      * @param relatedInfoService if given, handle hashtags to search for the term in the correct
      *                           service
      * @param relatedStreamUrl   if given, used alongside {@code relatedInfoService} to handle
-     *                           timestamps to open the stream in the popup player at the specific
+     *                           timestamps to play the stream in the main player at the specific
      *                           time
      * @param disposables        disposables created by the method are added here and their
      *                           lifecycle should be handled by the calling class
@@ -231,11 +231,12 @@ public final class TextLinkifier {
      *
      * <p>
      * This method will also add click listeners on timestamps in this description, which will play
-     * the content in the popup player at the time indicated in the timestamp, by using
+     * the content in the main player at the time indicated in the timestamp, by using
      * {@link TextLinkifier#addClickListenersOnTimestamps(Context, SpannableStringBuilder,
-     * StreamingService, String, CompositeDisposable)} method and click listeners on hashtags, by
-     * using {@link TextLinkifier#addClickListenersOnHashtags(Context, SpannableStringBuilder,
-     * StreamingService)}, which will open a search on the current service with the hashtag.
+     * StreamingService, String, CompositeDisposable, Runnable)} method and click listeners on
+     * hashtags, by using {@link TextLinkifier#addClickListenersOnHashtags(Context,
+     * SpannableStringBuilder, StreamingService)}, which will open a search on the current service
+     * with the hashtag.
      * </p>
      *
      * <p>
@@ -249,13 +250,13 @@ public final class TextLinkifier {
      * @param relatedInfoService if given, handle hashtags to search for the term in the correct
      *                           service
      * @param relatedStreamUrl   if given, used alongside {@code relatedInfoService} to handle
-     *                           timestamps to open the stream in the popup player at the specific
+     *                           timestamps to play the stream in the main player at the specific
      *                           time
      * @param disposables        disposables created by the method are added here and their
      *                           lifecycle should be handled by the calling class
      * @param onCompletion       will be run when setting text to the textView completes; use {@link
      *                           #SET_LINK_MOVEMENT_METHOD} to make links clickable and focusable
-     * @param onAfterTimestampClick will be run after a timestamp link click action is resolved
+     * @param onTimestampClick will be run after a timestamp link click action is resolved
      */
     private static void changeLinkIntents(@NonNull final TextView textView,
                                           @NonNull final CharSequence chars,
@@ -263,7 +264,7 @@ public final class TextLinkifier {
                                           @Nullable final String relatedStreamUrl,
                                           @NonNull final CompositeDisposable disposables,
                                           @Nullable final Consumer<TextView> onCompletion,
-                                          @Nullable final Runnable onAfterTimestampClick) {
+                                          @Nullable final Runnable onTimestampClick) {
         disposables.add(Single.fromCallable(() -> {
                     final Context context = textView.getContext();
 
@@ -277,7 +278,7 @@ public final class TextLinkifier {
                         final String url = span.getURL();
                         final LongPressClickableSpan longPressClickableSpan =
                                 new UrlLongPressClickableSpan(context, url,
-                                        onAfterTimestampClick);
+                                        onTimestampClick);
 
                         textBlockLinked.setSpan(longPressClickableSpan,
                                 textBlockLinked.getSpanStart(span),
@@ -292,7 +293,7 @@ public final class TextLinkifier {
                         if (relatedStreamUrl != null) {
                             addClickListenersOnTimestamps(context, textBlockLinked,
                                     relatedInfoService, relatedStreamUrl, disposables,
-                                    onAfterTimestampClick);
+                                    onTimestampClick);
                         }
                         addClickListenersOnHashtags(context, textBlockLinked, relatedInfoService);
                     }
@@ -351,23 +352,24 @@ public final class TextLinkifier {
     }
 
     /**
-     * Add click listeners which opens the popup player on timestamps in a plain text.
+     * Add click listeners which plays the content in the main player on timestamps in a plain
+     * text.
      *
      * <p>
      * This method finds all timestamps in the {@link SpannableStringBuilder} of the description
-     * using a regular expression, adds for each a {@link LongPressClickableSpan} which opens the
-     * popup player at the time indicated in the timestamps and copy the timestamp in clipboard
-     * when long-pressed.
+     * using a regular expression, adds for each a {@link LongPressClickableSpan} which plays the
+     * content in the main player at the time indicated in the timestamps and copy the timestamp in
+     * clipboard when long-pressed.
      * </p>
      *
      * @param context              the {@link Context} to use
      * @param spannableDescription the {@link SpannableStringBuilder} with the text of the
      *                             content description
      * @param relatedInfoService   the service of the {@code relatedStreamUrl}
-     * @param relatedStreamUrl     what to open in the popup player when timestamps are clicked
+     * @param relatedStreamUrl     what to play in the main player when timestamps are clicked
      * @param disposables          disposables created by the method are added here and their
      *                             lifecycle should be handled by the calling class
-     * @param onAfterTimestampClick will be run after a timestamp link click action is resolved
+     * @param onTimestampClick     will be run after a timestamp link click action is resolved
      */
     private static void addClickListenersOnTimestamps(
             @NonNull final Context context,
@@ -375,7 +377,7 @@ public final class TextLinkifier {
             @NonNull final StreamingService relatedInfoService,
             @NonNull final String relatedStreamUrl,
             @NonNull final CompositeDisposable disposables,
-            @Nullable final Runnable onAfterTimestampClick) {
+            @Nullable final Runnable onTimestampClick) {
         final String descriptionText = spannableDescription.toString();
         final Matcher timestampsMatches = TimestampExtractor.TIMESTAMPS_PATTERN.matcher(
                 descriptionText);
@@ -391,7 +393,7 @@ public final class TextLinkifier {
             spannableDescription.setSpan(
                     new TimestampLongPressClickableSpan(context, descriptionText, disposables,
                             relatedInfoService, relatedStreamUrl, timestampMatchDTO,
-                            onAfterTimestampClick),
+                            onTimestampClick),
                     timestampMatchDTO.timestampStart(),
                     timestampMatchDTO.timestampEnd(),
                     0);

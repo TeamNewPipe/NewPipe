@@ -15,14 +15,14 @@ final class UrlLongPressClickableSpan extends LongPressClickableSpan {
     @NonNull
     private final String url;
     @Nullable
-    private final Runnable onAfterTimestampClick;
+    private final Runnable onTimestampClick;
 
     UrlLongPressClickableSpan(@NonNull final Context context,
                               @NonNull final String url,
-                              @Nullable final Runnable onAfterTimestampClick) {
+                              @Nullable final Runnable onTimestampClick) {
         this.context = context;
         this.url = url;
-        this.onAfterTimestampClick = onAfterTimestampClick;
+        this.onTimestampClick = onTimestampClick;
     }
 
     @Override
@@ -31,8 +31,8 @@ final class UrlLongPressClickableSpan extends LongPressClickableSpan {
         // player seek was dispatched; only then scroll back to the player. Regular URLs fall
         // through to the browser/app chooser and should not trigger a scroll.
         if (InternalUrlsHandler.handleUrlDescriptionTimestamp(context, url)) {
-            if (onAfterTimestampClick != null) {
-                onAfterTimestampClick.run();
+            if (onTimestampClick != null) {
+                onTimestampClick.run();
             }
         } else {
             ShareUtils.openUrlInApp(context, url);

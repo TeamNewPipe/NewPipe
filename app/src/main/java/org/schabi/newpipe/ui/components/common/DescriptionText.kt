@@ -1,6 +1,5 @@
 package org.schabi.newpipe.ui.components.common
 
-import android.net.Uri
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -17,6 +16,7 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.fromHtml
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.core.net.toUri
 import org.schabi.newpipe.extractor.stream.Description
 import org.schabi.newpipe.util.external_communication.ShareUtils
 import org.schabi.newpipe.util.text.TimestampExtractor
@@ -159,7 +159,7 @@ fun rememberParsedDescription(
 
 private fun getTimestampSecondsFromUrl(url: String): Int? {
     return try {
-        Uri.parse(url).getQueryParameter("t")?.toIntOrNull()
+        url.toUri().getQueryParameter("t")?.toIntOrNull()
     } catch (_: Exception) {
         null
     }

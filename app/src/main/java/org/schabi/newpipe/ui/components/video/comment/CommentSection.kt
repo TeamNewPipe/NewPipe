@@ -70,7 +70,7 @@ private fun CommentSection(
         runCatching { NewPipe.getService(commentInfo.serviceId) }.getOrNull()
             ?.let { service ->
                 { seconds: Int ->
-                    InternalUrlsHandler.playOnPopup(context, commentInfo.url, service, seconds)
+                    InternalUrlsHandler.playAtTimestamp(context, commentInfo.url, service, seconds)
                     onScrollToPlayerState.value()
                 }
             }
@@ -166,12 +166,10 @@ private fun CommentSection(
                                         )
                                     }
                                 } else {
-                                    items(comments.itemCount) {
-                                        Comment(
-                                            comment = comments[it]!!,
-                                            onCommentAuthorOpened = {},
-                                            onTimestampClick = onTimestampClick
-                                        )
+                                    items(comments.itemCount) { index ->
+                                        comments[index]?.let { comment ->
+                                            Comment(comment = comment, onTimestampClick = onTimestampClick)
+                                        }
                                     }
 
                                     // handle append (next page) errors

@@ -43,7 +43,7 @@ public class DescriptionFragment extends BaseDescriptionFragment {
 
     @Nullable
     @Override
-    protected Runnable getAfterTimestampClickRunnable() {
+    protected Runnable getTimestampClickAction() {
         return () -> {
             final VideoDetailFragment parent =
                     (VideoDetailFragment) getParentFragment();

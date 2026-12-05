@@ -2,7 +2,6 @@ package org.schabi.newpipe.ui.components.video.comment
 
 import android.content.res.Configuration
 import androidx.compose.animation.animateContentSize
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -53,7 +52,6 @@ import org.schabi.newpipe.util.NavigationHelper
 import org.schabi.newpipe.util.external_communication.copyToClipboardCallback
 import org.schabi.newpipe.util.image.ImageStrategy
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun Comment(
     comment: CommentsInfoItem,
@@ -285,7 +283,7 @@ private fun CommentPreview(
 ) {
     AppTheme {
         Surface {
-            Comment(commentsInfoItem, onCommentAuthorOpened = {})
+            Comment(commentsInfoItem) {}
         }
     }
 }
@@ -297,7 +295,7 @@ private fun CommentListPreview() {
         Surface {
             Column {
                 for (comment in CommentPreviewProvider().values) {
-                    Comment(comment, onCommentAuthorOpened = {})
+                    Comment(comment) {}
                 }
             }
         }

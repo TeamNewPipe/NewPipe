@@ -145,12 +145,14 @@ private fun CommentRepliesDialog(
                         }
                     }
                 } else {
-                    items(comments.itemCount) {
-                        Comment(
-                            comment = comments[it]!!,
-                            onCommentAuthorOpened = nestedOnCommentAuthorOpened,
-                            onTimestampClick = onTimestampClick
-                        )
+                    items(comments.itemCount) { index ->
+                        comments[index]?.let { comment ->
+                            Comment(
+                                comment = comment,
+                                onCommentAuthorOpened = nestedOnCommentAuthorOpened,
+                                onTimestampClick = onTimestampClick
+                            )
+                        }
                     }
                 }
             }

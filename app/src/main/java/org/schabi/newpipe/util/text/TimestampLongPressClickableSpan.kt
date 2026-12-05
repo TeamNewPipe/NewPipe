@@ -30,7 +30,7 @@ class TimestampLongPressClickableSpan(
     private val onAfterClick: Runnable? = null
 ) : LongPressClickableSpan() {
     override fun onClick(view: View) {
-        InternalUrlsHandler.playOnPopup(
+        InternalUrlsHandler.playAtTimestamp(
             context,
             relatedStreamUrl,
             relatedInfoService,

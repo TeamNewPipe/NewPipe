@@ -20,6 +20,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import androidx.appcompat.widget.TooltipCompat;
+
 import com.google.android.material.chip.Chip;
 
 import org.schabi.newpipe.BaseFragment;
@@ -74,7 +75,7 @@ public abstract class BaseDescriptionFragment extends BaseFragment {
      * @return runnable to execute, or null if no action needed
      */
     @Nullable
-    protected Runnable getAfterTimestampClickRunnable() {
+    protected Runnable getTimestampClickAction() {
         return null;
     }
 
@@ -151,7 +152,7 @@ public abstract class BaseDescriptionFragment extends BaseFragment {
             TextLinkifier.fromDescription(binding.detailDescriptionView,
                     description, getService(), getStreamUrl(),
                     descriptionDisposables, SET_LINK_MOVEMENT_METHOD,
-                    getAfterTimestampClickRunnable());
+                    getTimestampClickAction());
         }
 
         binding.detailDescriptionNoteView.setVisibility(View.GONE);
