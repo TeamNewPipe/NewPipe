@@ -22,7 +22,7 @@
 <p align="center"><a href="https://newpipe.net">Website</a> &bull; <a href="https://newpipe.net/blog/">Blog</a> &bull; <a href="https://newpipe.net/FAQ/">FAQ</a> &bull; <a href="https://newpipe.net/press/">Press</a></p>
 <hr>
 
-*Read this document in other languages: [Deutsch](/doc/README.de.md), [English](/doc/README.md),
+*Bu belgeyi başka dillerde okuyun: [Deutsch](/doc/README.de.md), [English](/doc/README.md),
 [Español](/doc/README.es.md), [Français](/doc/README.fr.md), [हिन्दी](/doc/README.hi.md),
 [Italiano](/doc/README.it.md), [한국어](/doc/README.ko.md), [Português Brasil](/doc/README.pt_BR.md),
 [Português Portugal](/doc/README.pt_PT.md), [Polski](/doc/README.pl.md), [ਪੰਜਾਬੀ
@@ -30,14 +30,14 @@
 [Soomaali](/doc/README.so.md), [Türkçe](/doc/README.tr.md), [正體中文](/doc/README.zh_TW.md),
 [অসমীয়া](/doc/README.asm.md), [Српски](/doc/README.sr.md), [العربية](/doc/README.ar.md)*
 
-> [!warning] <b>THIS APP IS IN BETA, SO YOU MAY ENCOUNTER BUGS. IF YOU DO, OPEN AN ISSUE IN OUR
-> GITHUB REPOSITORY BY FILLING OUT THE ISSUE TEMPLATE.</b>
+> [!warning] <b>BU UYGULAMA BETA AŞAMASINDADIR, BU YÜZDEN HATALARLA KARŞILAŞABİLİRSİNİZ.
+> KARŞILAŞIRSANIZ, SORUN ŞABLONUNU DOLDURARAK GITHUB DEPOMUZDA BİR SORUN KAYDI AÇIN.</b>
 > 
-> <b>GOOGLE PLAY STORE'A NEWPIPE VEYA BAŞKA BİR KOPYASINI KOYMAK, PLAY STORE ŞARTLARINI VE
+> <b>NEWPIPE'I YA DA HERHANGİ BİR ÇATALINI GOOGLE PLAY STORE'A KOYMAK, PLAY STORE'UN HÜKÜM VE
 > KOŞULLARINI İHLAL EDER.</b>
 > 
-> <b>“NewPipe”, [TİCARİ MARKA İLKESİ](https://newpipe-ev.de/policy/trademark/) KAPSAMINDA TESCİLLİ
-> BİR SÖZCÜK MARKASIDIR. HAK İHLALİ OLUŞTURAN KULLANIMLARA MÜSAADE EDİLMEYECEKTİR.</b>
+> <b>“NewPipe”, [TİCARİ MARKA İLKESİNE](https://newpipe-ev.de/policy/trademark/) TABİ, TESCİLLİ BİR
+> SÖZCÜK MARKASIDIR. HAK İHLALİ OLUŞTURAN UYGULAMALARA GÖZ YUMULMAYACAKTIR.</b>
 
 ## Ekran görüntüleri
 
@@ -59,10 +59,10 @@
 NewPipe şu anda şu hizmetleri destekliyor:
 
 <!-- We link to the service websites separately to avoid people accidentally opening a website they didn't want to. -->
-* YouTube ([web sitesi](https://www.youtube.com/)) ve YouTube Müzik ([web
+* YouTube ([web sitesi](https://www.youtube.com/)) ve YouTube Music ([web
   sitesi](https://music.youtube.com/)) ([wiki](https://en.wikipedia.org/wiki/YouTube))
-* PeerTube ([web sitesi](https://joinpeertube.org/)) ve tüm örnekleri (Ne anlama geldiğini öğrenmek
-  için web sitesini açın!) ([wiki](https://en.wikipedia.org/wiki/PeerTube))
+* PeerTube ([web sitesi](https://joinpeertube.org/)) ve tüm sunucuları (bunun ne anlama geldiğini
+  öğrenmek için web sitesini açın!) ([wiki](https://en.wikipedia.org/wiki/PeerTube))
 * Bandcamp ([web sitesi](https://bandcamp.com/)) ([wiki](https://en.wikipedia.org/wiki/Bandcamp))
 * SoundCloud ([web sitesi](https://soundcloud.com/))
   ([wiki](https://en.wikipedia.org/wiki/SoundCloud))
@@ -79,84 +79,92 @@ lütfen bu hizmetlere yönelik desteğimizi geliştirmemize yardımcı olun! Sou
 bakım sorumluları arıyoruz.
 
 Yeni bir hizmet eklemeyi düşünüyorsanız, lütfen önce bizimle iletişime geçin!
-[Belgelerimiz](https://teamnewpipe.github.io/documentation/), uygulama ve [NewPipe
-Çıkarıcı](https://github.com/TeamNewPipe/NewPipeExtractor) için yeni bir hizmetin nasıl
-eklenebileceği konusunda daha fazla bilgi sağlar.
+[Belgelerimiz](https://teamnewpipe.github.io/documentation/), uygulamaya ve [NewPipe
+Extractor](https://github.com/TeamNewPipe/NewPipeExtractor) kitaplığına yeni bir hizmetin nasıl
+ekleneceği hakkında daha fazla bilgi verir.
 
 ## Açıklama
 
-NewPipe herhangi bir Google çerçeve kütüphanesini, ya da YouTube API hizmetlerini kullanmaz. Gerekli
-web hizmetleri yalnızca gerekli bilgileri almak için kaynak olarak kullanılır, bu nedenle bu
-uygulama Google hizmetleri yüklü olmayan cihazlarda da kullanılabilir. Ayrıca, copyleft özgür
-yazılımı olan NewPipe'ı kullanmak için bir YouTube hesabına ihtiyacınız yoktur.
+NewPipe, kullandığınız hizmetin resmî API'sinden (ör. PeerTube) gerekli verileri alarak çalışır.
+Resmî API amaçlarımız için kısıtlıysa (ör. YouTube) ya da tescilliyse, uygulama bunun yerine web
+sitesini ayrıştırır veya dahili bir API kullanır. Bu sayede NewPipe'ı kullanmak için hiçbir hizmette
+hesabınızın olması gerekmez.
 
-Ayrıca, bunlar özgür ve açık kaynaklı yazılımlar olduğu için, ne uygulama ne de Çıkarıcı, Google
-Play Hizmetleri gibi özgür olmayan kütüphaneler veya çerçeveler kullanmaz. Bu, Google
-uygulamalarının kurulu olmadığı aygıtlarda veya özel ROM’larda NewPipe'ı kullanabileceğiniz anlamına
-gelir.
+Ayrıca uygulama da Extractor da özgür ve açık kaynaklı yazılım olduğundan, Google Play Hizmetleri
+gibi tescilli kitaplıklar veya çerçeveler kullanmaz. Bu sayede NewPipe'ı Google uygulamaları kurulu
+olmayan aygıtlarda veya özel ROM'larda kullanabilirsiniz.
 
 ### Özellikler
 
-* Video arama
-* Videolar hakkında genel bilgileri görüntüleme
-* YouTube videoları izleme
-* YouTube videolarını dinleme
-* Pop-up modu (hareketli oynatıcı)
-* Video izlemek için akış oynatıcısını seçme
-* Video indirme
-* Sadece ses indirme
-* Videoyu Kodi'de açma
-* Sonraki video/ilgili videolar
-* YouTube'u belirli bir dilde arayın
-* Yaş sınırlı içeriği izleme/engelleme
-* Kanallar hakkındaki genel bilgileri görüntüleme
-* Kanal arama
-* Bir kanaldaki videoları izleme
-* Orbot/Tor desteği (henüz direkt olarak değil)
-* 1080p/2K/4K desteği
-* Geçmişi görme
-* Kanallara abone olma
-* Geçmişte arama
-* Oynatma listesi arama/oynatma
-* Çalma listelerini sıralayıp oynatın
+* 4K'ya kadar çözünürlüklerde video izleme
+* Arka planda ses dinleme (veri tasarrufu için yalnızca ses akışı yüklenir)
+* Açılır pencere kipi (kayan oynatıcı, diğer adıyla pencere içinde pencere)
+* Canlı yayın izleme
+* Alt yazıları/kapalı alt yazıları gösterme/gizleme
+* Video ve ses arama (YouTube'da içerik dilini de belirtebilirsiniz)
+* Videoları kuyruğa ekleme (ve isterseniz yerel oynatma listesi olarak kaydetme)
+* Videolarla ilgili genel bilgileri (açıklama ve etiketler gibi) gösterme/gizleme
+* Sonraki/ilgili videoları gösterme/gizleme
+* Yorumları gösterme/gizleme
+* Video, ses, kanal, oynatma listesi ve albüm arama
+* Bir kanaldaki videolara ve seslere göz atma
+* Kanallara abone olma (evet, hiçbir hesaba giriş yapmadan!)
+* Abone olduğunuz kanallardaki yeni videolar için bildirim alma
+* Kanal kümeleri oluşturma ve düzenleme (daha kolay gezinme ve yönetim için)
+* Kanal kümelerinizden oluşturulan video beslemelerine göz atma
+* İzleme geçmişinizi görüntüleme ve geçmişte arama
+* Oynatma listelerini arama ve izleme (bunlar uzak oynatma listeleridir, yani göz attığınız
+  hizmetten alınırlar)
+* Yerel oynatma listeleri oluşturma ve düzenleme (bunlar uygulamanın içinde oluşturulup kaydedilir
+  ve hiçbir hizmetle ilgileri yoktur)
+* Video/ses/alt yazı (kapalı alt yazı) indirme
+* Kodi'de açma
+* Yaş kısıtlı içeriği izleme/engelleme
 
 <!-- Hidden span to keep old links compatible. You should remove this span if you're translating the README into another language.-->
 <span id="updates"></span>
 
 ## Kurulum ve güncellemeler
 Aşağıdaki yöntemlerden birini kullanarak NewPipe'ı kurabilirsiniz:
- 1. Özel depomuzu F-Droid'e ekleyin ve oradan yükleyin. Kılavuzu şurada bulabilirsiniz:
+ 1. Özel depomuzu F-Droid'e ekleyin ve oradan kurun. Talimatlar burada:
     https://newpipe.net/FAQ/tutorials/install-add-fdroid-repo/
- 2. APK'yı [GitHub sürümlerinden](https://github.com/TeamNewPipe/NewPipe/releases) indirin ve kurun.
+ 2. APK'yı [GitHub Releases](https://github.com/TeamNewPipe/NewPipe/releases) sayfasından indirin,
+    [imzalama anahtarını karşılaştırın](#apk-info) ve kurun.
  3. F-Droid ile güncelleyin. Bu, güncellemeleri almanın en yavaş yöntemidir, çünkü F-Droid
     değişiklikleri tanımalı, APK'yı kendisi oluşturmalı, imzalamalı ve ardından güncellemeyi
     kullanıcılara dağıtmalıdır.
- 4. Kendiniz bir APK derleyin. Bu yöntem, cihazınızda yeni özellikler edinmenin en hızlı yoludur,
-    ancak çok daha karmaşıktır, bu nedenle diğer yöntemlerden birini kullanmanızı öneririz.
- 5. Verilerinizi yedekleyin. `NewPipe Ayarları > İçerik > Veritabanını dışa aktar` seçeneklerini
-    izleyerek aboneliklerinizi, oynatma listelerinizi ve geçmişinizi yedekleyin.
+ 4. Kendiniz bir hata ayıklama (debug) APK'sı derleyin. Bu, yeni özellikleri aygıtınıza almanın en
+    hızlı yoludur, ancak çok daha karmaşıktır; bu yüzden diğer yöntemlerden birini kullanmanızı
+    öneririz.
+ 5. Bu depodaki bir Pull Request'te sunulan belirli bir özellik veya hata düzeltmesiyle
+    ilgileniyorsanız, o PR'ın APK'sını PR sayfasından da indirebilirsiniz. Talimatlar için PR
+    açıklamasını okuyun. PR'a özel APK'ların güzel yanı, resmî uygulamanın yanına ayrı bir uygulama
+    olarak kurulmalarıdır; böylece verilerinizi kaybetmekten ya da bir şeyleri bozmaktan endişe
+    etmeniz gerekmez.
 
-Çoğu kullanıcı için yöntem 1'i öneririz. Yöntem 1 veya 2 kullanılarak yüklenen APK'lar birbiriyle
-uyumludur, ancak yöntem 3 kullanılarak yüklenenlerle uyumlu değildir. Bu durum, 1 ve 2 için
-kullanılan aynı imzalama anahtarıın (bizim anahtarımız) 3 için kullanılan imzalama anahtarından
-(F-Droid'in anahtarı) farklı olmasından kaynaklanmaktadır. Yöntem 4 kullanılarak oluşturulan
-deneysel APK'larda anahtar yoktur. İmzalama anahtarları, bir kullanıcının bir uygulamaya kötü amaçlı
-bir güncelleme yüklemek için kandırılmadığından emin olmanıza yardımcı olur.
+Çoğu kullanıcıya yöntem 1'i öneririz. Yöntem 1 veya 2 ile kurulan APK'lar birbiriyle uyumludur (yani
+NewPipe'ı yöntem 1 ya da 2 ile kurduysanız diğeriyle de güncelleyebilirsiniz), ancak yöntem 3 ile
+kurulanlarla uyumlu değildir. Bunun nedeni, 1 ve 2 için aynı imzalama anahtarının (bizimkinin), 3
+için ise farklı bir imzalama anahtarının (F-Droid'inkinin) kullanılmasıdır. Yöntem 4 ile derlenen
+hata ayıklama APK'larında hiç anahtar bulunmaz. İmzalama anahtarları, kullanıcının kandırılıp bir
+uygulamaya kötü amaçlı bir güncelleme kurmasını önlemeye yardımcı olur. Yöntem 5'te her APK, GitHub
+Actions'ın sağladığı farklı ve rastgele bir anahtarla imzalanır; bu yüzden onu güncelleyemezsiniz
+bile. Her yeni APK'yı kullanmak istediğinizde uygulama verilerini yedekleyip geri yüklemeniz
+gerekir.
 
-Bu arada, herhangi bir nedenle kaynakları değiştirmek istiyorsanız (örneğin, NewPipe'ın temel bir
-işlevi bozuldu ve F-Droid tarafında henüz bir güncelleme yayınlanmadı), bu prosedürü izlemenizi
-öneririz:
-1. NewPipe'ı kaldırın
-2. APK dosyasını yeni bir kaynaktan indirin ve yükleyin
-3. `Ayarlar > İçerik > Veritabanını içe aktar` seçeneklerini izleyerek 1. adımdaki verileri içe
+Bu arada, herhangi bir nedenle kaynak değiştirmek isterseniz (ör. NewPipe'ın temel işlevleri
+bozulduysa ve F-Droid'de en son güncelleme henüz yoksa), şu adımları izlemenizi öneririz:
+1. Geçmişinizi, aboneliklerinizi ve oynatma listelerinizi korumak için verilerinizi Ayarlar >
+   Yedekle ve geri yükle > Veri tabanını dışa aktar yoluyla yedekleyin
+2. NewPipe'ı kaldırın
+3. APK'yı yeni kaynaktan indirip kurun
+4. 1. adımdaki verileri Ayarlar > Yedekle ve geri yükle > Veri tabanını içe aktar yoluyla içe
    aktarın
-4. Ayarlar > Yedekle ve Geri Yükle > Veri Tabanını İçe Aktar seçeneği üzerinden 1. adımdaki verileri
-   içe aktarın
 
-> [!Not] Resmi uygulamaya bir veri tabanı içe aktarırken, bunun her zaman resmi uygulamadan _dışa
-> aktarılan_ veri tabanı olduğundan emin olun. Resmi uygulama dışındaki bir APK'dan dışa aktarılan
-> bir veri tabanını içe aktarırsanız, bu durum sorunlara yol açabilir. Bu tür bir işlem desteklenmez
-> ve yalnızca ne yaptığınızı tam olarak bildiğinizden kesinlikle emin olduğunuzda bunu yapmalısınız.
+> [!Note] Resmî uygulamaya bir veri tabanı içe aktarırken, bunun her zaman resmî uygulamadan _dışa
+> aktardığınız_ veri tabanı olduğundan emin olun. Resmî uygulama dışındaki bir APK'dan dışa
+> aktarılmış bir veri tabanını içe aktarırsanız bir şeyler bozulabilir. Bu tür bir işlem
+> desteklenmez; bunu yalnızca ne yaptığınızı kesinlikle bildiğinizden eminseniz yapın.
 
 ### APK Bilgileri
 
@@ -168,18 +176,18 @@ CB:84:06:9B:D6:81:16:BA:FA:E5:EE:4E:E5:B0:8A:56:7A:A6:D8:98:40:4E:7C:B1:2F:9E:75
 ```
 
 ## Katkıda bulunma
-Fikirleriniz, çevirileriniz, tasarım değişiklikleriniz, kod temizlemeniz veya ağır kod
-değişiklikleriniz olsun, yardımınıza her zaman açığız. Yapılan her değişiklikle NewPipe daha da iyi
-bir konuma geliyor!
+Fikirleriniz, çevirileriniz, tasarım değişiklikleriniz, kod temizliğiniz ya da büyük kod
+değişiklikleriniz olsun, yardımınıza her zaman açığız. Küçük ya da büyük, her katkıyla uygulama daha
+da iyi oluyor! Katılmak isterseniz [katkı notlarımıza](/.github/CONTRIBUTING.md) göz atın.
 
 <a href="https://hosted.weblate.org/engage/newpipe/">
 <img src="https://hosted.weblate.org/widgets/newpipe/-/287x66-grey.png" alt="Translation status" />
 </a>
 
 ## Bağış
-NewPipe'ı beğendiyseniz, yapacağınız bağışlar bizi motive eder. Bitcoin gönderebilir veya
-Bountysource veya Liberapay aracılığıyla bağış yapabilirsiniz. NewPipe'a bağış yapma hakkında daha
-fazla bilgi için lütfen [web sitemizi](https://newpipe.net/donate) ziyaret edin.
+NewPipe'ı beğendiyseniz bağış yapabilirsiniz. Hem açık kaynaklı hem de kâr amacı gütmeyen bir
+platform olduğu için Liberapay'i tercih ediyoruz. NewPipe'a bağış yapma hakkında daha fazla bilgi
+için lütfen [web sitemizi](https://newpipe.net/donate) ziyaret edin.
 
 <table>
   <tr>
@@ -189,19 +197,20 @@ fazla bilgi için lütfen [web sitemizi](https://newpipe.net/donate) ziyaret edi
   </tr>
 </table>
 
-## Gizlilik politikası
+## Gizlilik İlkesi
 
-NewPipe projesi, çevrimiçi akış hizmetlerini kullanmak için özel, özgür ve anonim bir deneyim
-sunmayı amaçlamaktadır. Bu doğrultuda, uygulama sizin izniniz olmadan herhangi bir veri toplamaz.
-NewPipe'ın Gizlilik Politikası, bir çökme raporu gönderdiğinizde veya blogumuzda yorum yaptığınızda
-hangi verilerin gönderildiğini ve saklandığını ayrıntılı olarak açıklar. İlgili belgeyi
+NewPipe projesi, web tabanlı medya hizmetlerini kullanırken gizliliğinizi koruyan, anonim bir
+deneyim sunmayı amaçlar. Bu nedenle uygulama, izniniz olmadan hiçbir veri toplamaz. NewPipe'ın
+gizlilik ilkesi, bir çökme raporu gönderdiğinizde veya blogumuza yorum bıraktığınızda hangi
+verilerin gönderildiğini ve saklandığını ayrıntılı olarak açıklar. Belgeyi
 [burada](https://newpipe.net/legal/privacy/) bulabilirsiniz.
 
 ## Lisans
 [![GNU GPLv3
-Resmi](https://www.gnu.org/graphics/gplv3-127x51.png)](https://www.gnu.org/licenses/gpl-3.0.en.html)
+Görseli](https://www.gnu.org/graphics/gplv3-127x51.png)](https://www.gnu.org/licenses/gpl-3.0.en.html)
 
-NewPipe özgür bir yazılımdır. Kendi başınıza kullanabilir, öğrenebilir, paylaşabilir ve
-geliştirebilirsiniz. Free Software Foundation tarafından yayınlanan GNU Genel Kamu Lisansı, Lisansın
-3. sürümü veya (isteğe bağlı olarak) daha sonraki bir sürümü şartları ve koşulları altında yeniden
-dağıtabilir ve/veya değiştirebilirsiniz.
+NewPipe özgür bir yazılımdır: Onu dilediğiniz gibi kullanabilir, inceleyebilir, paylaşabilir ve
+geliştirebilirsiniz. Özellikle, Özgür Yazılım Vakfı tarafından yayımlanan [GNU Genel Kamu
+Lisansı](https://www.gnu.org/licenses/gpl.html) kapsamında, lisansın 3. sürümü veya (tercihinize
+bağlı olarak) daha sonraki herhangi bir sürümünün koşullarına göre yeniden dağıtabilir ve/veya
+değiştirebilirsiniz.
