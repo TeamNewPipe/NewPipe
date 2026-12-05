@@ -52,9 +52,18 @@ fun rememberParsedDescription(
     // Use a boolean key so the string is only rebuilt when handler presence changes,
     // not on every lambda identity change.
     val hasTimestampHandler = onTimestampClick != null
+    val linkStyle = remember { TextLinkStyles(SpanStyle(textDecoration = TextDecoration.Underline)) }
 
     return remember(description, hasTimestampHandler) {
-        val linkStyle = TextLinkStyles(SpanStyle(textDecoration = TextDecoration.Underline))
+        // Single builder for all the timestamp links of a description, so that every
+        // timestamp behaves the same way wherever it is detected.
+        fun buildClickableTimestamp(seconds: Int) = LinkAnnotation.Clickable(
+            tag = "timestamp",
+            styles = linkStyle,
+            linkInteractionListener = {
+                onTimestampClickState.value?.invoke(seconds)
+            }
+        )
 
         if (description.type == Description.Type.HTML) {
             val baseString = AnnotatedString.fromHtml(description.content, linkStyle)
@@ -80,18 +89,14 @@ fun rememberParsedDescription(
                             val secs = getTimestampSecondsFromUrl(ann.url)
                             if (secs != null) {
                                 addLink(
-                                    clickable = LinkAnnotation.Clickable(
-                                        tag = "timestamp",
-                                        styles = linkStyle,
-                                        linkInteractionListener = {
-                                            onTimestampClickState.value?.invoke(secs)
-                                        }
-                                    ),
+                                    clickable = buildClickableTimestamp(secs),
                                     start = link.start,
                                     end = link.end
                                 )
                                 handledRanges += link.start..link.end
                             } else {
+                                // Links that are not timestamps are opened in the app, like
+                                // the XML description does.
                                 val url = ann.url
                                 addLink(
                                     clickable = LinkAnnotation.Clickable(
@@ -119,13 +124,7 @@ fun rememberParsedDescription(
                     if (handledRanges.none { dto.timestampStart() in it }) {
                         val secs = dto.seconds()
                         addLink(
-                            clickable = LinkAnnotation.Clickable(
-                                tag = "timestamp",
-                                styles = linkStyle,
-                                linkInteractionListener = {
-                                    onTimestampClickState.value?.invoke(secs)
-                                }
-                            ),
+                            clickable = buildClickableTimestamp(secs),
                             start = dto.timestampStart(),
                             end = dto.timestampEnd()
                         )
@@ -148,13 +147,7 @@ fun rememberParsedDescription(
                     val dto = TimestampExtractor.getTimestampFromMatcher(matcher, text) ?: continue
                     val secs = dto.seconds()
                     addLink(
-                        clickable = LinkAnnotation.Clickable(
-                            tag = "timestamp",
-                            styles = linkStyle,
-                            linkInteractionListener = {
-                                onTimestampClickState.value?.invoke(secs)
-                            }
-                        ),
+                        clickable = buildClickableTimestamp(secs),
                         start = dto.timestampStart(),
                         end = dto.timestampEnd()
                     )
