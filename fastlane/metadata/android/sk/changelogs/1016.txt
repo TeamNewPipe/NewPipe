@@ -1,0 +1,9 @@
+Zobrazenie kapitol na posuvníku prehrávača videa
+[YouTube] Pridaná podpora pre karty „Podcasty“ a „Kurzy“
+Vylepšený vzhľad názvov položiek v ponuke vyhľadávania
+Zobrazenie úplných názvov titulkov, ak ich služba poskytuje
+Rôzne opravy prehrávača, vrátane potlačenia zvuku, čiernych obrazoviek a otvárania odkazov s časovými značkami
+[YouTube] Menšie opravy a údržba
+Mnoho vnútorných vylepšení a opráv chýb
+
+Ďakujeme tohtoročným študentom softvérového inžinierstva z ANU, ktorí prispeli k projektu NewPipe v rámci svojej úlohy v oblasti otvoreného softvéru (OSS)!
