@@ -36,7 +36,7 @@ data class StreamItem(
 
     /**
      * Will be executed at the end of the [StreamItem.bind] (with (ListStreamItemBinding,Int)).
-     * Can be used e.g. for highlighting a item.
+     * Can be used e.g. for highlighting an item.
      */
     var execBindEnd: Consumer<ListStreamItemBinding>? = null
 
