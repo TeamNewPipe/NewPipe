@@ -6,8 +6,13 @@
 package net.newpipe.app.platform
 
 import co.touchlab.kermit.Logger
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flowOf
+import net.newpipe.app.model.FeedGroupInfo
 import net.newpipe.app.model.PeertubeInstance
+import net.newpipe.app.model.SavedPlaylist
 import net.newpipe.app.model.StreamingServiceInfo
+import net.newpipe.app.model.SubscribedChannel
 
 interface ContentActions {
     val usesSystemAppLanguageSettings: Boolean
@@ -33,6 +38,12 @@ interface ContentActions {
     fun defaultKioskId(): String?
 
     fun feedGroupIconResources(): Map<Int, Int>
+
+    fun subscribedChannels(): Flow<List<SubscribedChannel>>
+
+    fun savedPlaylists(): Flow<List<SavedPlaylist>>
+
+    fun feedGroups(): Flow<List<FeedGroupInfo>>
 }
 
 internal object NoOpContentActions : ContentActions {
@@ -55,11 +66,20 @@ internal object NoOpContentActions : ContentActions {
 
     override fun applyPeertubeInstance(instance: PeertubeInstance) = logUnsupported("applyPeertubeInstance")
 
-    private fun logUnsupported(action: String) = Logger.w(messageString = "Content action '$action' is unsupported on this platform")
-
     override fun streamingServices(): List<StreamingServiceInfo> = emptyList()
 
     override fun defaultKioskId(): String? = null
 
     override fun feedGroupIconResources(): Map<Int, Int> = emptyMap()
+
+    // Empty lists rather than no emission, so the pickers show their empty text instead of loading forever
+    override fun subscribedChannels(): Flow<List<SubscribedChannel>> = flowOf(emptyList())
+
+    override fun savedPlaylists(): Flow<List<SavedPlaylist>> = flowOf(emptyList())
+
+    override fun feedGroups(): Flow<List<FeedGroupInfo>> = flowOf(emptyList())
+
+    private fun logUnsupported(action: String) = Logger.w(
+        messageString = "Content action '$action' is unsupported on this platform"
+    )
 }

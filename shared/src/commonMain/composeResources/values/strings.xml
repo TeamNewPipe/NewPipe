@@ -358,6 +358,12 @@
     <string name="trending_music">Trending music</string>
     <string name="trending_movies">Trending movies and shows</string>
     <string name="trending_podcasts">Trending podcasts</string>
+    <string name="select_a_channel">Select a channel</string>
+    <string name="no_channel_subscribed_yet">No channel subscriptions yet</string>
+    <string name="select_a_playlist">Select a playlist</string>
+    <string name="no_playlist_bookmarked_yet">No playlist bookmarks yet</string>
+    <string name="select_a_feed_group">Select a feed group</string>
+    <string name="no_feed_group_created_yet">No feed group created yet</string>
 
     <!-- Notification Settings -->
     <string name="settings_category_player_notification_title">Player notification</string>
@@ -425,7 +431,5 @@
     <string name="export_complete_toast">Exported</string>
     <string name="no_valid_zip_file">No valid ZIP file</string>
     <string name="could_not_import_all_files">Warning: Could not import all files.</string>
-
-
 
 </resources>

@@ -6,18 +6,26 @@
 package net.newpipe.app.viewmodel.settings
 
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.russhwolf.settings.Settings
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.serialization.json.Json
+import net.newpipe.app.model.FeedGroupInfo
 import net.newpipe.app.model.MainPageTab
+import net.newpipe.app.model.SavedPlaylist
 import net.newpipe.app.model.StreamingServiceInfo
+import net.newpipe.app.model.SubscribedChannel
 import net.newpipe.app.platform.ContentActions
 import net.newpipe.app.preferences.MainPageTabsPreferences
 import net.newpipe.app.preferences.MainPageTabsPreferences.DEFAULT_TABS
 import net.newpipe.app.preferences.MainPageTabsPreferences.KEY_SAVED_TABS
 import net.newpipe.app.screen.settings.model.MainPageTabEntry
 import org.koin.core.annotation.KoinViewModel
+
+private const val STOP_TIMEOUT_MILLIS = 5_000L
 
 @KoinViewModel
 class MainPageContentSettingsViewModel(
@@ -37,6 +45,16 @@ class MainPageContentSettingsViewModel(
         .entries
         .associate { (iconId, iconRes) -> iconRes to iconId }
 
+    // The picker lists are null while loading, so the pickers can show a spinner like the legacy ones
+    val channels: StateFlow<List<SubscribedChannel>?> = contentActions.subscribedChannels()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), null)
+
+    val playlists: StateFlow<List<SavedPlaylist>?> = contentActions.savedPlaylists()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), null)
+
+    val feedGroups: StateFlow<List<FeedGroupInfo>?> = contentActions.feedGroups()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), null)
+
     private var nextKey = 0L
 
     private val savedTabs = MainPageTabsPreferences.decodeTabs(json, settings.getStringOrNull(KEY_SAVED_TABS))
@@ -51,7 +69,6 @@ class MainPageContentSettingsViewModel(
 
     fun remove(key: Long) {
         val remaining = tabs.value.filterNot { entry -> entry.key == key }
-        // The main page needs a tab, so an emptied list gets a blank one, like the legacy screen
         save(remaining.ifEmpty { listOf(entry(MainPageTab.Blank)) })
     }
 

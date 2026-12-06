@@ -15,8 +15,13 @@ import android.provider.Settings as AndroidSettings
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.LocaleListCompat
 import co.touchlab.kermit.Logger
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flowOf
+import net.newpipe.app.model.FeedGroupInfo
 import net.newpipe.app.model.PeertubeInstance
+import net.newpipe.app.model.SavedPlaylist
 import net.newpipe.app.model.StreamingServiceInfo
+import net.newpipe.app.model.SubscribedChannel
 import net.newpipe.app.preferences.ContentPreferences
 import org.koin.core.annotation.Singleton
 
@@ -74,19 +79,18 @@ class AndroidContentActions(private val context: Context) : ContentActions {
     override fun applyPeertubeInstance(instance: PeertubeInstance) {
         host?.applyPeertubeInstance(instance.url, instance.name)
     }
+
     override fun streamingServices(): List<StreamingServiceInfo> = host?.streamingServices().orEmpty()
 
     override fun defaultKioskId(): String? = host?.defaultKioskId()
 
     override fun feedGroupIconResources(): Map<Int, Int> = host?.feedGroupIconResources().orEmpty()
 
-    private fun loadHost(context: Context): ContentHost? = runCatching {
-        Class.forName(HOST_CLASS)
-            .getDeclaredConstructor(Context::class.java)
-            .newInstance(context) as ContentHost
-    }.onFailure { error ->
-        Logger.w(messageString = "No host content actions found, skipping host-side changes", throwable = error)
-    }.getOrNull()
+    override fun subscribedChannels(): Flow<List<SubscribedChannel>> = host?.subscribedChannels() ?: flowOf(emptyList())
+
+    override fun savedPlaylists(): Flow<List<SavedPlaylist>> = host?.savedPlaylists() ?: flowOf(emptyList())
+
+    override fun feedGroups(): Flow<List<FeedGroupInfo>> = host?.feedGroups() ?: flowOf(emptyList())
 
     private companion object {
         const val HOST_CLASS = "org.schabi.newpipe.settings.ComposeContentHost"
