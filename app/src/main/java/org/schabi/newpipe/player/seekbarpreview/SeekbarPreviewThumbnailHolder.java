@@ -187,8 +187,8 @@ public class SeekbarPreviewThumbnailHolder {
 
             // If the cut out bitmap is identical to its source,
             // we need to copy the bitmap to create a new instance.
-            // createBitmap allows itself to return the original object that is was created with
-            // this leads to recycled bitmaps being returned (if they are identical)
+            // createBitmap allows itself to return the original object that it was created with.
+            // This leads to recycled bitmaps being returned (if they are identical)
             // Reference: https://stackoverflow.com/a/23683075 + first comment
             // Fixes: https://github.com/TeamNewPipe/NewPipe/issues/11461
             return cutOutBitmap == srcBitMap
