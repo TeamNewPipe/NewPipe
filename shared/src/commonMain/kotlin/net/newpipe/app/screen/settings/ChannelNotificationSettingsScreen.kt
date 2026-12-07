@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import net.newpipe.app.composable.TopAppBar
 import net.newpipe.app.model.ChannelNotification
+import net.newpipe.app.navigation.LocalNavigator
 import net.newpipe.app.navigation.Navigator
 import net.newpipe.app.preview.ThemePreviewProvider
 import net.newpipe.app.viewmodel.settings.ChannelNotificationSettingsViewModel
@@ -41,7 +42,6 @@ import newpipe.shared.generated.resources.ic_checklist
 import newpipe.shared.generated.resources.toggle_all
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 
 private const val CHANNEL_NAME_MAX_LINES = 2
@@ -49,7 +49,7 @@ private const val DESCRIPTION_KEY = "description"
 
 @Composable
 fun ChannelNotificationSettingsScreen(
-    navigator: Navigator = koinInject(),
+    navigator: Navigator = LocalNavigator.current,
     viewModel: ChannelNotificationSettingsViewModel = koinViewModel()
 ) {
     val channels by viewModel.channels.collectAsStateWithLifecycle()

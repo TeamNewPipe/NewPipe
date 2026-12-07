@@ -5,7 +5,8 @@
 
 package net.newpipe.app.navigation
 
-import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.snapshots.SnapshotStateList
+import androidx.compose.runtime.staticCompositionLocalOf
 import co.touchlab.kermit.Logger
 import net.newpipe.app.screen.about.AboutScreen
 import net.newpipe.app.screen.settings.AppearanceSettingsScreen
@@ -23,11 +24,8 @@ import net.newpipe.app.screen.settings.SettingsHomeScreen
 import net.newpipe.app.screen.settings.UpdateSettingsScreen
 import net.newpipe.app.screen.settings.VideoAudioSettingsScreen
 import org.koin.core.annotation.KoinExperimentalAPI
-import org.koin.core.annotation.Provided
-import org.koin.core.annotation.Singleton
 import org.koin.dsl.module
 import org.koin.dsl.navigation3.navigation
-import org.koin.plugin.module.dsl.single
 
 /**
  * Navigation module to make navigation easier with nav3
@@ -36,8 +34,6 @@ import org.koin.plugin.module.dsl.single
  */
 @OptIn(KoinExperimentalAPI::class)
 fun navModule() = module {
-    single<Navigator>()
-
     navigation<Destination.About> {
         AboutScreen()
     }
@@ -101,20 +97,13 @@ fun navModule() = module {
 
 /**
  * Helper to navigate up and to different destinations in compose
+ * @param backstack Backstack shown by the [NavDisplay] owning this navigator
+ * @param onCloseRequest Closes the host once there is nothing left to navigate up to
  */
-@Singleton
 class Navigator(
-    @Provided
-    private val startDestination: Destination,
-
-    @Provided
+    val backstack: SnapshotStateList<Destination>,
     private val onCloseRequest: () -> Unit
 ) {
-
-    /**
-     * Navigation backstack in compose
-     */
-    val backstack = mutableStateListOf(startDestination)
 
     /**
      * Navigates to the given destination
@@ -132,4 +121,11 @@ class Navigator(
             onCloseRequest()
         }
     }
+}
+
+/**
+ * Navigator of the closest [NavDisplay]
+ */
+val LocalNavigator = staticCompositionLocalOf<Navigator> {
+    error("No Navigator provided, the screen must be shown inside NavDisplay")
 }

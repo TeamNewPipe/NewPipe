@@ -73,6 +73,7 @@ import net.newpipe.app.composable.ReorderableItem
 import net.newpipe.app.composable.TopAppBar
 import net.newpipe.app.composable.rememberReorderableListState
 import net.newpipe.app.model.PeertubeInstance
+import net.newpipe.app.navigation.LocalNavigator
 import net.newpipe.app.navigation.Navigator
 import net.newpipe.app.preferences.PeertubePreferences.DEFAULT_INSTANCE
 import net.newpipe.app.preferences.PeertubePreferences.INSTANCE_LIST_URL
@@ -97,7 +98,6 @@ import newpipe.shared.generated.resources.restore_defaults
 import newpipe.shared.generated.resources.restore_defaults_confirmation
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 
 private const val HELP_KEY = "help"
@@ -105,7 +105,7 @@ private const val INSTANCE_CONTENT_TYPE = "instance"
 
 @Composable
 fun PeertubeInstanceSettingsScreen(
-    navigator: Navigator = koinInject(),
+    navigator: Navigator = LocalNavigator.current,
     viewModel: PeertubeInstanceSettingsViewModel = koinViewModel()
 ) {
     val instances by viewModel.instances.collectAsStateWithLifecycle()

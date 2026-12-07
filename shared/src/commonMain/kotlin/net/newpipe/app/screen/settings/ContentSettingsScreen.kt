@@ -35,6 +35,7 @@ import net.newpipe.app.composable.PreferenceRow
 import net.newpipe.app.composable.SwitchPreference
 import net.newpipe.app.composable.TopAppBar
 import net.newpipe.app.navigation.Destination
+import net.newpipe.app.navigation.LocalNavigator
 import net.newpipe.app.navigation.Navigator
 import net.newpipe.app.platform.ContentActions
 import net.newpipe.app.preferences.ContentPreferences.DEFAULT_FEED_UPDATE_THRESHOLD
@@ -123,7 +124,7 @@ private const val SECONDS_PER_DAY = 86_400
 
 @Composable
 fun ContentSettingsScreen(
-    navigator: Navigator = koinInject(),
+    navigator: Navigator = LocalNavigator.current,
     viewModel: ContentSettingsViewModel = koinViewModel(),
     contentActions: ContentActions = koinInject()
 ) {

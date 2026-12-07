@@ -44,6 +44,7 @@ import net.newpipe.app.composable.PreferenceRow
 import net.newpipe.app.composable.SwitchPreference
 import net.newpipe.app.composable.TopAppBar
 import net.newpipe.app.navigation.Destination
+import net.newpipe.app.navigation.LocalNavigator
 import net.newpipe.app.navigation.Navigator
 import net.newpipe.app.platform.PlayerSettingsSections
 import net.newpipe.app.platform.PopupPermissionActions
@@ -187,7 +188,7 @@ import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun VideoAudioSettingsScreen(
-    navigator: Navigator = koinInject(),
+    navigator: Navigator = LocalNavigator.current,
     viewModel: VideoAudioSettingsViewModel = koinViewModel(),
     playerSettings: PlayerSettingsSections = koinInject(),
     popupPermissionActions: PopupPermissionActions = koinInject()
