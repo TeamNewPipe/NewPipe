@@ -73,7 +73,6 @@ import newpipe.shared.generated.resources.content
 import newpipe.shared.generated.resources.content_language_title
 import newpipe.shared.generated.resources.country_codes
 import newpipe.shared.generated.resources.country_names
-import newpipe.shared.generated.resources.days
 import newpipe.shared.generated.resources.default_content_country_title
 import newpipe.shared.generated.resources.feed_fetch_channel_tabs
 import newpipe.shared.generated.resources.feed_fetch_channel_tabs_summary
@@ -82,7 +81,6 @@ import newpipe.shared.generated.resources.feed_update_threshold_summary
 import newpipe.shared.generated.resources.feed_update_threshold_title
 import newpipe.shared.generated.resources.feed_use_dedicated_fetch_method_summary
 import newpipe.shared.generated.resources.feed_use_dedicated_fetch_method_title
-import newpipe.shared.generated.resources.hours
 import newpipe.shared.generated.resources.image_quality_high
 import newpipe.shared.generated.resources.image_quality_low
 import newpipe.shared.generated.resources.image_quality_medium
@@ -94,7 +92,6 @@ import newpipe.shared.generated.resources.language_names
 import newpipe.shared.generated.resources.local_search_suggestions
 import newpipe.shared.generated.resources.main_page_content
 import newpipe.shared.generated.resources.main_page_content_summary
-import newpipe.shared.generated.resources.minutes
 import newpipe.shared.generated.resources.peertube_instance_url_summary
 import newpipe.shared.generated.resources.peertube_instance_url_title
 import newpipe.shared.generated.resources.remote_search_suggestions
@@ -118,7 +115,6 @@ import newpipe.shared.generated.resources.thumbnail_cache_wipe_complete_notice
 import newpipe.shared.generated.resources.youtube_restricted_mode_enabled_summary
 import newpipe.shared.generated.resources.youtube_restricted_mode_enabled_title
 import org.jetbrains.compose.resources.StringArrayResource
-import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringArrayResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
@@ -451,7 +447,6 @@ private fun localeEntries(
     names: StringArrayResource
 ): List<ListPreferenceEntry> = listOf(ListPreferenceEntry(DEFAULT_LOCALIZATION, systemDefault)) +
     stringArrayResource(codes).zip(stringArrayResource(names), ::ListPreferenceEntry)
-
 
 @PreviewWrapper(ThemePreviewProvider::class)
 @PreviewLightDark
