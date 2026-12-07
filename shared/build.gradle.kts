@@ -32,6 +32,46 @@ val buildConfigGenerator by tasks.registering(Sync::class) {
     into(layout.buildDirectory.dir("generated/kotlin/"))
 }
 
+val ktlint by configurations.creating
+
+val ktlintOutputDir = project.layout.buildDirectory.dir("reports/ktlint/")
+val ktlintFiles = fileTree("src") { include("**/*.kt") }
+
+tasks.register<JavaExec>("runKtlint") {
+    inputs.files(ktlintFiles)
+    outputs.dir(ktlintOutputDir)
+    mainClass.set("com.pinterest.ktlint.Main")
+    classpath = configurations.getByName("ktlint")
+    args = listOf("--editorconfig=../.editorconfig", "src/**/*.kt")
+    jvmArgs = listOf("--add-opens", "java.base/java.lang=ALL-UNNAMED")
+}
+
+tasks.register<JavaExec>("formatKtlint") {
+    inputs.files(ktlintFiles)
+    outputs.dir(ktlintOutputDir)
+    mainClass.set("com.pinterest.ktlint.Main")
+    classpath = configurations.getByName("ktlint")
+    args = listOf("--editorconfig=../.editorconfig", "-F", "src/**/*.kt")
+    jvmArgs = listOf("--add-opens", "java.base/java.lang=ALL-UNNAMED")
+}
+
+tasks.named("check") {
+    dependsOn("runKtlint")
+}
+
+tasks.matching { it.name == "lintAnalyzeAndroidHostTest" }.configureEach {
+    dependsOn("runKtlint")
+}
+
+afterEvaluate {
+    tasks.named("build").configure {
+        if (!System.getProperties().containsKey("skipFormatKtlint")) {
+            dependsOn("formatKtlint")
+        }
+        dependsOn("runCheckstyle", "runKtlint", "checkDependenciesOrder")
+    }
+}
+
 kotlin {
     jvmToolchain(21)
 
@@ -146,6 +186,7 @@ kotlin {
 }
 
 dependencies {
+    ktlint(libs.pinterest.ktlint)
     androidRuntimeClasspath(libs.jetbrains.compose.tooling)
 }
 
