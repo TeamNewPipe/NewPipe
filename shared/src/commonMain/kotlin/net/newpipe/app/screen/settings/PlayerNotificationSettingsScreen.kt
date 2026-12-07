@@ -35,6 +35,7 @@ import net.newpipe.app.composable.NotificationActionSlot
 import net.newpipe.app.composable.SwitchPreference
 import net.newpipe.app.composable.TopAppBar
 import net.newpipe.app.model.NotificationAction
+import net.newpipe.app.navigation.LocalNavigator
 import net.newpipe.app.navigation.Navigator
 import net.newpipe.app.platform.NotificationActions
 import net.newpipe.app.preferences.PlayerNotificationPreferences.DEFAULT_COLORIZE
@@ -79,7 +80,7 @@ private const val SYSTEM_MEDIA_CONTROL_SLOTS = 3
 
 @Composable
 fun PlayerNotificationSettingsScreen(
-    navigator: Navigator = koinInject(),
+    navigator: Navigator = LocalNavigator.current,
     viewModel: PlayerNotificationSettingsViewModel = koinViewModel(),
     notificationActions: NotificationActions = koinInject()
 ) {

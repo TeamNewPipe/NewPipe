@@ -38,6 +38,7 @@ import net.newpipe.app.composable.TopAppBar
 import net.newpipe.app.composable.noFileManagerMessage
 import net.newpipe.app.model.BackupFile
 import net.newpipe.app.model.SettingsFormat
+import net.newpipe.app.navigation.LocalNavigator
 import net.newpipe.app.navigation.Navigator
 import net.newpipe.app.platform.BackupRestoreActions
 import net.newpipe.app.platform.DownloadStorageActions
@@ -76,7 +77,7 @@ import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun BackupRestoreSettingsScreen(
-    navigator: Navigator = koinInject(),
+    navigator: Navigator = LocalNavigator.current,
     viewModel: BackupRestoreSettingsViewModel = koinViewModel(),
     backupRestoreActions: BackupRestoreActions = koinInject(),
     storage: DownloadStorageActions = koinInject()
