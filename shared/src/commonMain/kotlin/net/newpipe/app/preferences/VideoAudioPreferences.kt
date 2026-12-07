@@ -142,6 +142,7 @@ object VideoAudioPreferences {
         inexactSeek -> SEEK_DURATIONS_MS.filter { seekDurationSeconds(it) % 10 != 5 }
         else -> SEEK_DURATIONS_MS
     }
+
     /**
      * The seek duration to switch to when [inexactSeek] hides the currently selected
      * one, or null when no adjustment is needed.
@@ -154,7 +155,7 @@ object VideoAudioPreferences {
 
     private fun insertHighResolutions(
         base: List<String>,
-        showHigher: Boolean,
+        showHigher: Boolean
     ): List<String> {
         if (!showHigher) {
             return base

@@ -39,7 +39,6 @@ import net.newpipe.app.platform.DownloadStorageActions
 import net.newpipe.app.platform.FolderPickResult
 import net.newpipe.app.preferences.DownloadPreferences.CHARSET_LETTERS_AND_DIGITS
 import net.newpipe.app.preferences.DownloadPreferences.CHARSET_MOST_SPECIAL
-import net.newpipe.app.preferences.DownloadPreferences.DEFAULT_DOWNLOAD_FOLDER
 import net.newpipe.app.preferences.DownloadPreferences.DEFAULT_FILE_CHARSET
 import net.newpipe.app.preferences.DownloadPreferences.DEFAULT_LIMIT_QUEUE
 import net.newpipe.app.preferences.DownloadPreferences.DEFAULT_MAXIMUM_RETRIES
@@ -52,7 +51,6 @@ import net.newpipe.app.preferences.DownloadPreferences.MAXIMUM_RETRY_COUNTS
 import net.newpipe.app.preview.ThemePreviewProvider
 import net.newpipe.app.viewmodel.settings.DownloadSettingsViewModel
 import newpipe.shared.generated.resources.Res
-import newpipe.shared.generated.resources.cancel
 import newpipe.shared.generated.resources.charset_letters_and_digits
 import newpipe.shared.generated.resources.charset_most_special_characters
 import newpipe.shared.generated.resources.download_path_audio_summary

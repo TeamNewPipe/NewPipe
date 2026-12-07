@@ -27,4 +27,3 @@ class SettingsViewModel(buildInfo: BuildInfo) : ViewModel() {
             }
         }
 }
-
