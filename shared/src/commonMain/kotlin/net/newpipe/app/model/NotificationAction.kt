@@ -5,10 +5,6 @@
 
 package net.newpipe.app.model
 
-/**
- * Actions that can be placed in a slot of the player notification
- */
-
 import newpipe.shared.generated.resources.Res
 import newpipe.shared.generated.resources.close
 import newpipe.shared.generated.resources.ic_close

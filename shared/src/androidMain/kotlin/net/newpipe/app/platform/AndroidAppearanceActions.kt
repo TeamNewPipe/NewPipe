@@ -18,7 +18,7 @@ import org.koin.core.annotation.Singleton
 @Singleton(binds = [AppearanceActions::class])
 class AndroidAppearanceActions(
     private val context: Context,
-    private val settings: Settings,
+    private val settings: Settings
 ) : AppearanceActions {
 
     override fun isCaptionSettingsAvailable(): Boolean =
