@@ -18,6 +18,7 @@ class SettingsViewModel(buildInfo: BuildInfo) : ViewModel() {
     val categories: StateFlow<List<SettingsCategoryType>>
         field = MutableStateFlow(computeVisible(buildInfo))
 
+    @Suppress("ktlint:standard:function-signature")
     private fun computeVisible(buildInfo: BuildInfo): List<SettingsCategoryType> =
         SettingsCategoryType.entries.filter { type ->
             when (type) {

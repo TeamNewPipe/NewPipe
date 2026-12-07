@@ -52,9 +52,11 @@ class PlayerSettingsViewModel(private val settings: Settings) : ViewModel() {
             ) == MEDIA_TUNNELING_AUTO_DISABLED
         )
 
+    @Suppress("ktlint:standard:function-signature")
     fun setProgressiveLoadInterval(value: String) =
         progressiveLoadInterval.persist(KEY_PROGRESSIVE_LOAD_INTERVAL, value)
 
+    @Suppress("ktlint:standard:function-signature")
     fun setUseExoplayerDecoderFallback(value: Boolean) =
         useExoplayerDecoderFallback.persist(KEY_USE_EXOPLAYER_DECODER_FALLBACK, value)
 
@@ -69,14 +71,18 @@ class PlayerSettingsViewModel(private val settings: Settings) : ViewModel() {
         }
     }
 
+    @Suppress("ktlint:standard:function-signature")
     fun setAlwaysUseSetOutputSurfaceWorkaround(value: Boolean) =
         alwaysUseSetOutputSurfaceWorkaround.persist(
             KEY_ALWAYS_USE_SET_OUTPUT_SURFACE_WORKAROUND,
             value
         )
+
+    @Suppress("ktlint:standard:function-signature")
     private fun stringFlow(key: String, defaultValue: String) =
         MutableStateFlow(settings.getString(key, defaultValue))
 
+    @Suppress("ktlint:standard:function-signature")
     private fun booleanFlow(key: String, defaultValue: Boolean) =
         MutableStateFlow(settings.getBoolean(key, defaultValue))
 
