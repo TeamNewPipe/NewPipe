@@ -21,6 +21,7 @@ class AndroidAppearanceActions(
     private val settings: Settings
 ) : AppearanceActions {
 
+    @Suppress("ktlint:standard:function-signature")
     override fun isCaptionSettingsAvailable(): Boolean =
         Intent(AndroidSettings.ACTION_CAPTIONING_SETTINGS)
             .resolveActivity(context.packageManager) != null

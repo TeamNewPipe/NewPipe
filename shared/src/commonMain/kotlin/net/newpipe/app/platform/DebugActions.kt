@@ -43,6 +43,7 @@ internal object NoOpDebugActions : DebugActions {
 
     override fun reportDummyError() = logUnsupported("reportDummyError")
 
+    @Suppress("ktlint:standard:function-signature")
     private fun logUnsupported(action: String) =
         Logger.w(messageString = "Debug action '$action' is unsupported on this platform")
 }
