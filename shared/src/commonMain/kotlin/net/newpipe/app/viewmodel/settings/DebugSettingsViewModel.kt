@@ -50,6 +50,7 @@ class DebugSettingsViewModel(private val settings: Settings) : ViewModel() {
     fun setShowCrashThePlayer(value: Boolean) = showCrashThePlayer
         .persist(KEY_SHOW_CRASH_THE_PLAYER, value)
 
+    @Suppress("ktlint:standard:function-signature")
     private fun booleanFlow(key: String, defaultValue: Boolean) =
         MutableStateFlow(settings.getBoolean(key, defaultValue))
 

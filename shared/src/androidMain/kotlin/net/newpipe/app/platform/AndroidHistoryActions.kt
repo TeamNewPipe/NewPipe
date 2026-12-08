@@ -6,7 +6,6 @@
 package net.newpipe.app.platform
 
 import android.content.Context
-import co.touchlab.kermit.Logger
 import org.koin.core.annotation.Singleton
 
 /**
