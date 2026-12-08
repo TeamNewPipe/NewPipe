@@ -42,6 +42,18 @@ public enum PlaylistSortMode {
         return labelRes;
     }
 
+    /**
+     * Whether the user may reorder the playlists by dragging them.
+     *
+     * <p>Only the {@link #CUSTOM} order is persisted, so it is the only order in which a
+     * reorder can be saved; {@link #NAME} and {@link #LOCAL_FIRST} are derived views.</p>
+     *
+     * @return true only for {@link #CUSTOM}
+     */
+    public boolean allowsManualReorder() {
+        return this == CUSTOM;
+    }
+
     public void save(final Context context) {
         PreferenceManager.getDefaultSharedPreferences(context)
                 .edit()

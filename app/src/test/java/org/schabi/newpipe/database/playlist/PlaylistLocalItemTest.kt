@@ -164,6 +164,14 @@ class PlaylistLocalItemTest {
     }
 
     @Test
+    fun onlyCustomModeAllowsManualReordering() {
+        assertEquals(
+            listOf(PlaylistSortMode.CUSTOM),
+            PlaylistSortMode.values().filter { it.allowsManualReorder() }
+        )
+    }
+
+    @Test
     fun sortByNameComparesNumberedNamesAsText() {
         val localPlaylists = listOf(
             localPlaylist(1, "Playlist 2", 0),

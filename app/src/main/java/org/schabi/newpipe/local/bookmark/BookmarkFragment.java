@@ -130,7 +130,7 @@ public final class BookmarkFragment extends BaseLocalListFragment<List<PlaylistL
     protected void initViews(final View rootView, final Bundle savedInstanceState) {
         super.initViews(rootView, savedInstanceState);
 
-        itemListAdapter.setUseItemHandle(currentSortMode() == PlaylistSortMode.CUSTOM);
+        itemListAdapter.setUseItemHandle(currentSortMode().allowsManualReorder());
     }
 
     @Nullable
@@ -172,7 +172,7 @@ public final class BookmarkFragment extends BaseLocalListFragment<List<PlaylistL
         if (itemListAdapter == null) {
             return;
         }
-        itemListAdapter.setUseItemHandle(currentSortMode() == PlaylistSortMode.CUSTOM);
+        itemListAdapter.setUseItemHandle(currentSortMode().allowsManualReorder());
         startLoading(true);
     }
 
@@ -227,7 +227,7 @@ public final class BookmarkFragment extends BaseLocalListFragment<List<PlaylistL
             @Override
             public void drag(final LocalItem selectedItem,
                              final RecyclerView.ViewHolder viewHolder) {
-                if (currentSortMode() == PlaylistSortMode.CUSTOM
+                if (currentSortMode().allowsManualReorder()
                         && itemTouchHelper != null) {
                     itemTouchHelper.startDrag(viewHolder);
                 }
@@ -439,7 +439,7 @@ public final class BookmarkFragment extends BaseLocalListFragment<List<PlaylistL
         final List<PlaylistRemoteEntity> remoteItemsUpdate = new ArrayList<>();
         final List<Long> remoteItemsDeleteUid = new ArrayList<>();
 
-        final boolean customOrder = currentSortMode() == PlaylistSortMode.CUSTOM;
+        final boolean customOrder = currentSortMode().allowsManualReorder();
         if (customOrder) {
             // Calculate display index only when the visible order is the custom order.
             for (int i = 0; i < items.size(); i++) {
@@ -507,7 +507,7 @@ public final class BookmarkFragment extends BaseLocalListFragment<List<PlaylistL
             public boolean onMove(@NonNull final RecyclerView recyclerView,
                                   @NonNull final RecyclerView.ViewHolder source,
                                   @NonNull final RecyclerView.ViewHolder target) {
-                if (currentSortMode() != PlaylistSortMode.CUSTOM) {
+                if (!currentSortMode().allowsManualReorder()) {
                     return false;
                 }
 
