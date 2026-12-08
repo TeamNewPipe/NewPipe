@@ -283,6 +283,7 @@ fun MainPageContentSettingsScreenContent(
 private fun MainPageTabRow(
     title: String,
     icon: DrawableResource,
+    @Suppress("ModifierParameter")
     handleModifier: Modifier,
     onRemove: () -> Unit
 ) {
@@ -418,7 +419,6 @@ private fun FeedGroupPickerDialog(
     }
 }
 
-
 @Composable
 private fun <T> PickerDialog(
     title: String,
@@ -474,6 +474,7 @@ private fun DialogRow(icon: DrawableResource, title: String, onClick: () -> Unit
 private fun ThumbnailDialogRow(
     thumbnailUrl: String?,
     placeholder: DrawableResource,
+    @Suppress("ModifierParameter")
     imageModifier: Modifier,
     contentScale: ContentScale,
     title: String,

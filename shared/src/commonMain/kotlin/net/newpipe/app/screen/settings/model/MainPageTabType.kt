@@ -22,6 +22,10 @@ enum class MainPageTabType {
     PLAYLIST,
     FEED_GROUP;
 
+    /**
+     * Returns the corresponding [MainPageTab] if this [MainPageTabType] is a simple tab
+     * and `null` otherwise.
+     */
     val simpleTab: MainPageTab?
         get() = when (this) {
             BLANK -> MainPageTab.Blank
