@@ -12,6 +12,7 @@ import io.reactivex.rxjava3.schedulers.Schedulers
 import org.schabi.newpipe.database.AppDatabase
 import org.schabi.newpipe.database.playlist.model.PlaylistRemoteEntity
 import org.schabi.newpipe.extractor.playlist.PlaylistInfo
+import org.schabi.newpipe.util.image.ImageStrategy
 
 class RemotePlaylistManager(database: AppDatabase) {
     private val playlistRemoteTable = database.playlistRemoteDAO()
@@ -54,8 +55,15 @@ class RemotePlaylistManager(database: AppDatabase) {
 
     fun onUpdate(playlistId: Long, playlistInfo: PlaylistInfo): Single<Int> {
         return Single.fromCallable {
-            val playlist = PlaylistRemoteEntity(playlistInfo).apply { uid = playlistId }
-            playlistRemoteTable.update(playlist)
+            playlistRemoteTable.updateMetadata(
+                playlistId = playlistId,
+                name = playlistInfo.name,
+                thumbnailUrl = ImageStrategy.imageListToDbUrl(
+                    playlistInfo.thumbnails.ifEmpty { playlistInfo.uploaderAvatars }
+                ),
+                uploader = playlistInfo.uploaderName,
+                streamCount = playlistInfo.streamCount
+            )
         }.subscribeOn(Schedulers.io())
     }
 }
