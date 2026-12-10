@@ -40,6 +40,28 @@ interface PlaylistRemoteDAO : BasicDAO<PlaylistRemoteEntity> {
     @Query("SELECT uid FROM remote_playlists WHERE url = :url AND service_id = :serviceId")
     fun getPlaylistIdInternal(serviceId: Long, url: String?): Long?
 
+    /**
+     * Updates the metadata of an existing playlist, leaving its display_index untouched so that a
+     * metadata refresh does not move the playlist in the bookmarks list.
+     */
+    @Query(
+        """
+        UPDATE remote_playlists
+        SET name = :name,
+            thumbnail_url = :thumbnailUrl,
+            uploader = :uploader,
+            stream_count = :streamCount
+        WHERE uid = :playlistId
+        """
+    )
+    fun updateMetadata(
+        playlistId: Long,
+        name: String?,
+        thumbnailUrl: String?,
+        uploader: String?,
+        streamCount: Long?
+    ): Int
+
     @Transaction
     fun upsert(playlist: PlaylistRemoteEntity): Long {
         val playlistId = getPlaylistIdInternal(playlist.serviceId.toLong(), playlist.url)
