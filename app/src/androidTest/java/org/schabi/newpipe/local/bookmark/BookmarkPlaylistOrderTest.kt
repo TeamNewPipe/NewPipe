@@ -51,8 +51,8 @@ class BookmarkPlaylistOrderTest {
             namesIn(PlaylistSortMode.NAME)
         )
         assertEquals(
-            listOf("banana", "Zebra", "Apple", "Mango"),
-            namesIn(PlaylistSortMode.LOCAL_FIRST)
+            listOf("banana", "Zebra", "Mango", "Apple"),
+            namesIn(PlaylistSortMode.TYPE)
         )
     }
 
@@ -66,14 +66,14 @@ class BookmarkPlaylistOrderTest {
             namesInCustomOrder()
         )
 
-        // Name and Local first are views over the stored order, not a new stored order.
+        // Name and Type are views over the stored order, not a new stored order.
         assertEquals(
             listOf("Apple", "banana", "Mango", "Zebra"),
             namesIn(PlaylistSortMode.NAME)
         )
         assertEquals(
-            listOf("banana", "Zebra", "Apple", "Mango"),
-            namesIn(PlaylistSortMode.LOCAL_FIRST)
+            listOf("banana", "Zebra", "Mango", "Apple"),
+            namesIn(PlaylistSortMode.TYPE)
         )
 
         // Reading again, as returning to Custom does, still yields the manual order.
@@ -88,8 +88,8 @@ class BookmarkPlaylistOrderTest {
         // display indexes are interleaved across both tables and do not follow the names
         database.playlistDAO().insert(localPlaylist("Zebra", 1))
         database.playlistDAO().insert(localPlaylist("banana", 2))
-        database.playlistRemoteDAO().insert(remotePlaylist("Apple", 0))
-        database.playlistRemoteDAO().insert(remotePlaylist("Mango", 3))
+        database.playlistRemoteDAO().insert(remotePlaylist("Apple", 1, 0))
+        database.playlistRemoteDAO().insert(remotePlaylist("Mango", 0, 3))
     }
 
     private fun localPlaylist(name: String, displayIndex: Long) = PlaylistEntity(
@@ -99,15 +99,21 @@ class BookmarkPlaylistOrderTest {
         displayIndex = displayIndex
     )
 
-    private fun remotePlaylist(name: String, displayIndex: Long) = PlaylistRemoteEntity(
-        serviceId = 1,
-        orderingName = name,
-        url = "https://example.com/$name",
-        thumbnailUrl = "",
-        uploader = "",
-        displayIndex = displayIndex,
-        streamCount = 1
-    )
+    private fun remotePlaylist(
+        name: String,
+        serviceId: Int,
+        displayIndex: Long
+    ): PlaylistRemoteEntity {
+        return PlaylistRemoteEntity(
+            serviceId = serviceId,
+            orderingName = name,
+            url = "https://example.com/$name",
+            thumbnailUrl = "",
+            uploader = "",
+            displayIndex = displayIndex,
+            streamCount = 1
+        )
+    }
 
     /**
      * Writes the visible order the way the bookmarks list saves a drag in Custom mode.
@@ -148,6 +154,6 @@ class BookmarkPlaylistOrderTest {
     private fun namesInCustomOrder() = namesIn(PlaylistSortMode.CUSTOM)
 
     private fun namesIn(sortMode: PlaylistSortMode): List<String?> {
-        return MergedPlaylistManager.sort(mergedItems(), sortMode).map { it.orderingName }
+        return MergedPlaylistManager.sort(mergedItems(), sortMode, false).map { it.orderingName }
     }
 }

@@ -76,43 +76,47 @@ public final class MergedPlaylistManager {
      * Sort the merged bookmarked playlists for the selected mode.
      *
      * <p>{@link PlaylistSortMode#NAME} sorts local and remote playlists together by name;
-     * {@link PlaylistSortMode#LOCAL_FIRST} sorts each group by name and puts the local
-     * playlists first; {@link PlaylistSortMode#CUSTOM} keeps the merge order based on the
-     * display index.</p>
+     * {@link PlaylistSortMode#TYPE} puts the local playlists first and then groups the remote
+     * playlists by service, sorting by name inside each group; {@link PlaylistSortMode#CUSTOM}
+     * keeps the merge order based on the display index.</p>
+     *
+     * <p>The reverse flag only flips the name order inside the visible groups; it never changes
+     * the group order of {@link PlaylistSortMode#TYPE} and is ignored by
+     * {@link PlaylistSortMode#CUSTOM}.</p>
      *
      * @param playlists the merged playlists
      * @param sortMode the selected sort mode
+     * @param reversed whether names are sorted Z-A instead of A-Z
      * @return the playlists in the requested order
      */
     public static List<PlaylistLocalItem> sort(
             final List<PlaylistLocalItem> playlists,
-            final PlaylistSortMode sortMode) {
+            final PlaylistSortMode sortMode,
+            final boolean reversed) {
         if (sortMode == PlaylistSortMode.CUSTOM) {
             return playlists;
         }
 
+        final Comparator<String> nameOrder = reversed
+                ? String.CASE_INSENSITIVE_ORDER.reversed()
+                : String.CASE_INSENSITIVE_ORDER;
         final Comparator<PlaylistLocalItem> byName = Comparator.comparing(
                 PlaylistLocalItem::getOrderingName,
-                Comparator.nullsLast(String.CASE_INSENSITIVE_ORDER));
-
-        if (sortMode == PlaylistSortMode.LOCAL_FIRST) {
-            final List<PlaylistLocalItem> localPlaylists = new ArrayList<>();
-            final List<PlaylistLocalItem> remotePlaylists = new ArrayList<>();
-            for (final PlaylistLocalItem playlist : playlists) {
-                if (playlist instanceof PlaylistMetadataEntry) {
-                    localPlaylists.add(playlist);
-                } else {
-                    remotePlaylists.add(playlist);
-                }
-            }
-            Collections.sort(localPlaylists, byName);
-            Collections.sort(remotePlaylists, byName);
-            localPlaylists.addAll(remotePlaylists);
-            return localPlaylists;
-        }
+                Comparator.nullsLast(nameOrder));
 
         final List<PlaylistLocalItem> sorted = new ArrayList<>(playlists);
-        Collections.sort(sorted, byName);
+        if (sortMode == PlaylistSortMode.TYPE) {
+            final Comparator<PlaylistLocalItem> byType = Comparator.comparingInt(item -> {
+                if (item instanceof PlaylistMetadataEntry) {
+                    return 0;
+                }
+                final int serviceId = ((PlaylistRemoteEntity) item).getServiceId();
+                return serviceId < 0 ? Integer.MAX_VALUE : 1 + serviceId;
+            });
+            Collections.sort(sorted, byType.thenComparing(byName));
+        } else {
+            Collections.sort(sorted, byName);
+        }
         return sorted;
     }
 

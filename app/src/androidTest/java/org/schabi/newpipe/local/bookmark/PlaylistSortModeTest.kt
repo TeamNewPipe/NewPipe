@@ -5,6 +5,8 @@ import androidx.preference.PreferenceManager
 import androidx.test.core.app.ApplicationProvider
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
@@ -15,7 +17,10 @@ class PlaylistSortModeTest {
     @Before
     @After
     fun removeSortPreference() {
-        preferences.edit().remove(PlaylistSortMode.PREFERENCE_KEY).commit()
+        preferences.edit()
+            .remove(PlaylistSortMode.PREFERENCE_KEY)
+            .remove(PlaylistSortMode.REVERSE_PREFERENCE_KEY)
+            .commit()
     }
 
     @Test
@@ -30,14 +35,25 @@ class PlaylistSortModeTest {
     }
 
     @Test
-    fun explicitLocalFirstIsHonored() {
-        PlaylistSortMode.LOCAL_FIRST.save(context)
-        assertEquals(PlaylistSortMode.LOCAL_FIRST, PlaylistSortMode.fromPreferences(context))
+    fun explicitTypeIsHonored() {
+        PlaylistSortMode.TYPE.save(context)
+        assertEquals(PlaylistSortMode.TYPE, PlaylistSortMode.fromPreferences(context))
     }
 
     @Test
     fun explicitCustomIsHonored() {
         PlaylistSortMode.CUSTOM.save(context)
         assertEquals(PlaylistSortMode.CUSTOM, PlaylistSortMode.fromPreferences(context))
+    }
+
+    @Test
+    fun reverseDefaultsToFalse() {
+        assertFalse(PlaylistSortMode.isReversed(context))
+    }
+
+    @Test
+    fun reversePreferenceIsHonored() {
+        PlaylistSortMode.setReversed(context, true)
+        assertTrue(PlaylistSortMode.isReversed(context))
     }
 }

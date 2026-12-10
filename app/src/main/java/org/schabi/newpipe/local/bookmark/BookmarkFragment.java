@@ -67,6 +67,7 @@ public final class BookmarkFragment extends BaseLocalListFragment<List<PlaylistL
 
     private Subscription databaseSubscription;
     private CompositeDisposable disposables = new CompositeDisposable();
+    private Disposable debounceSaveDisposable;
     private LocalPlaylistManager localPlaylistManager;
     private RemotePlaylistManager remotePlaylistManager;
     private ItemTouchHelper itemTouchHelper;
@@ -142,6 +143,9 @@ public final class BookmarkFragment extends BaseLocalListFragment<List<PlaylistL
         headerBinding = BookmarkHeaderBinding.inflate(activity.getLayoutInflater(), itemsList,
                 false);
         headerBinding.headerSort.setOnClickListener(this::showSortMenu);
+        headerBinding.headerSortDirection.setOnClickListener(ignored -> PlaylistSortMode
+                .setReversed(requireContext(), !PlaylistSortMode.isReversed(requireContext())));
+        updateSortDirectionButton();
         return headerBinding::getRoot;
     }
 
@@ -173,7 +177,21 @@ public final class BookmarkFragment extends BaseLocalListFragment<List<PlaylistL
             return;
         }
         itemListAdapter.setUseItemHandle(currentSortMode().allowsManualReorder());
+        updateSortDirectionButton();
         startLoading(true);
+    }
+
+    private void updateSortDirectionButton() {
+        if (headerBinding == null) {
+            return;
+        }
+        final boolean visible = currentSortMode().supportsReverseOrder();
+        headerBinding.headerSortDirection.setVisibility(visible ? View.VISIBLE : View.GONE);
+        if (visible) {
+            headerBinding.headerSortDirection.setText(PlaylistSortMode.isReversed(requireContext())
+                    ? R.string.sort_descending
+                    : R.string.sort_ascending);
+        }
     }
 
     private PlaylistSortMode currentSortMode() {
@@ -183,7 +201,8 @@ public final class BookmarkFragment extends BaseLocalListFragment<List<PlaylistL
     @Override
     public void onSharedPreferenceChanged(final SharedPreferences preferences, final String key) {
         super.onSharedPreferenceChanged(preferences, key);
-        if (PlaylistSortMode.PREFERENCE_KEY.equals(key) && isResumed()) {
+        if ((PlaylistSortMode.PREFERENCE_KEY.equals(key)
+                || PlaylistSortMode.REVERSE_PREFERENCE_KEY.equals(key)) && isResumed()) {
             applySortMode();
         }
     }
@@ -244,14 +263,19 @@ public final class BookmarkFragment extends BaseLocalListFragment<List<PlaylistL
         super.startLoading(forceLoad);
 
         if (debounceSaver != null) {
-            disposables.add(debounceSaver.getDebouncedSaver());
+            if (debounceSaveDisposable != null) {
+                debounceSaveDisposable.dispose();
+            }
+            debounceSaveDisposable = debounceSaver.getDebouncedSaver();
+            disposables.add(debounceSaveDisposable);
             debounceSaver.setNoChangesToSave();
         }
         isLoadingComplete.set(false);
 
         final PlaylistSortMode sortMode = currentSortMode();
+        final boolean reversed = PlaylistSortMode.isReversed(requireContext());
         getMergedOrderedPlaylists(localPlaylistManager, remotePlaylistManager)
-                .map(playlists -> MergedPlaylistManager.sort(playlists, sortMode))
+                .map(playlists -> MergedPlaylistManager.sort(playlists, sortMode, reversed))
                 .onBackpressureLatest()
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(getPlaylistsSubscriber());

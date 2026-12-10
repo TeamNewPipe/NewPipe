@@ -10,10 +10,11 @@ import org.schabi.newpipe.R;
 
 public enum PlaylistSortMode {
     NAME("name", R.string.name),
-    LOCAL_FIRST("local_first", R.string.sort_local_first),
+    TYPE("type", R.string.sort_type),
     CUSTOM("custom", R.string.sort_custom);
 
     public static final String PREFERENCE_KEY = "playlist_sort_mode";
+    public static final String REVERSE_PREFERENCE_KEY = "playlist_sort_reverse";
 
     private final String preferenceValue;
 
@@ -46,12 +47,35 @@ public enum PlaylistSortMode {
      * Whether the user may reorder the playlists by dragging them.
      *
      * <p>Only the {@link #CUSTOM} order is persisted, so it is the only order in which a
-     * reorder can be saved; {@link #NAME} and {@link #LOCAL_FIRST} are derived views.</p>
+     * reorder can be saved; {@link #NAME} and {@link #TYPE} are derived views.</p>
      *
      * @return true only for {@link #CUSTOM}
      */
     public boolean allowsManualReorder() {
         return this == CUSTOM;
+    }
+
+    /**
+     * Whether the order can be reversed with the A-Z / Z-A toggle.
+     *
+     * <p>{@link #CUSTOM} has its own stored order and is left untouched.</p>
+     *
+     * @return true for {@link #NAME} and {@link #TYPE}
+     */
+    public boolean supportsReverseOrder() {
+        return this != CUSTOM;
+    }
+
+    public static boolean isReversed(final Context context) {
+        return PreferenceManager.getDefaultSharedPreferences(context)
+                .getBoolean(REVERSE_PREFERENCE_KEY, false);
+    }
+
+    public static void setReversed(final Context context, final boolean reversed) {
+        PreferenceManager.getDefaultSharedPreferences(context)
+                .edit()
+                .putBoolean(REVERSE_PREFERENCE_KEY, reversed)
+                .apply();
     }
 
     public void save(final Context context) {
