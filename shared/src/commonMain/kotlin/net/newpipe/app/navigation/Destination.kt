@@ -18,6 +18,9 @@ sealed interface Destination : NavKey {
     data object PeertubeInstanceSettings : Destination
 
     @Serializable
+    data object MainPageContentSettings : Destination
+
+    @Serializable
     data object ChannelNotificationSettings : Destination
 
     @Serializable
