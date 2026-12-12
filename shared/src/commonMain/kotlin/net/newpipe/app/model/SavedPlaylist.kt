@@ -26,3 +26,11 @@ sealed interface SavedPlaylist {
         override val thumbnailUrl: String?
     ) : SavedPlaylist
 }
+
+/**
+ * The main page tab that shows this playlist
+ */
+fun SavedPlaylist.toMainPageTab(): MainPageTab = when (this) {
+    is SavedPlaylist.Local -> MainPageTab.LocalPlaylist(playlistId, name)
+    is SavedPlaylist.Remote -> MainPageTab.RemotePlaylist(serviceId, url, name)
+}

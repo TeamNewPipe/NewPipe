@@ -61,9 +61,14 @@ import net.newpipe.app.model.MainPageTab
 import net.newpipe.app.model.SavedPlaylist
 import net.newpipe.app.model.StreamingServiceInfo
 import net.newpipe.app.model.SubscribedChannel
+import net.newpipe.app.model.toMainPageTab
+import net.newpipe.app.navigation.LocalNavigator
 import net.newpipe.app.navigation.Navigator
 import net.newpipe.app.preferences.MainPageTabsPreferences.DEFAULT_TABS
 import net.newpipe.app.preview.ThemePreviewProvider
+import net.newpipe.app.resources.feedGroupIcon
+import net.newpipe.app.resources.kioskName
+import net.newpipe.app.resources.serviceIcon
 import net.newpipe.app.screen.settings.model.MainPageTabEntry
 import net.newpipe.app.screen.settings.model.MainPageTabType
 import net.newpipe.app.viewmodel.settings.MainPageContentSettingsViewModel
@@ -91,7 +96,6 @@ import newpipe.shared.generated.resources.tab_choose
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 
 private const val HELP_KEY = "help"
@@ -99,7 +103,7 @@ private const val TAB_CONTENT_TYPE = "tab"
 
 @Composable
 fun MainPageContentSettingsScreen(
-    navigator: Navigator = koinInject(),
+    navigator: Navigator = LocalNavigator.current,
     viewModel: MainPageContentSettingsViewModel = koinViewModel()
 ) {
     val tabs by viewModel.tabs.collectAsStateWithLifecycle()
@@ -393,7 +397,7 @@ private fun PlaylistPickerDialog(
             contentScale = ContentScale.Fit,
             title = playlist.name,
             maxLines = 2,
-            onClick = { onSelect(playlist.toTab()) }
+            onClick = { onSelect(playlist.toMainPageTab()) }
         )
     }
 }
@@ -505,11 +509,6 @@ private fun ThumbnailDialogRow(
             overflow = TextOverflow.Ellipsis
         )
     }
-}
-
-private fun SavedPlaylist.toTab(): MainPageTab = when (this) {
-    is SavedPlaylist.Local -> MainPageTab.LocalPlaylist(playlistId, name)
-    is SavedPlaylist.Remote -> MainPageTab.RemotePlaylist(serviceId, url, name)
 }
 
 @PreviewWrapper(ThemePreviewProvider::class)
