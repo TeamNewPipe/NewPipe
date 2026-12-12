@@ -233,4 +233,7 @@
     <string name="channel_tab_shorts">Shorts</string>
     <string name="channel_tab_albums">Альбомы</string>
     <string name="channel_tab_podcasts">Падкасты</string>
+    <string name="systems_language">Мова сістэмы</string>
+    <string name="content_language_title">Прадвызначаная мова змесціва</string>
+    <string name="default_content_country_title">Прадвызначаная краіна змесціва</string>
 </resources>
