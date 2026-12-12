@@ -1,3 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    </resources>
+    <string name="navigate_back">Πίσω</string>
+    <string name="title_activity_about">Σχετικά με το NewPipe</string>
+    <string name="title_licenses">Άδειες τρίτων κατασκευαστών</string>
+    <string name="license">Από %1$s στην κατηγορία %2$s</string>
+    <string name="tab_about">Σχετικά και συχνές ερωτήσεις</string>
+    <string name="tab_licenses">Άδειες</string>
+    <string name="app_description">Ελαφριά και ελεύθερη εφαρμογή streaming για Android.</string>
+    <string name="contribution_title">Συνεισφορά</string>
+    <string name="contribution_encouragement">Είτε έχετε ιδέες για μεταφράσεις, αλλαγές στον σχεδιασμό, βελτίωση του κώδικα ή σημαντικές αλλαγές σε αυτόν, κάθε βοήθεια είναι ευπρόσδεκτη. Όσο περισσότερα γίνονται, τόσο καλύτερο γίνεται!</string>
+</resources>

@@ -244,7 +244,6 @@
     <string name="restore_defaults">بازنشانی پیش‌فرض‌ها</string>
     <string name="restore_defaults_confirmation">می‌خواهید پیش‌فرض‌ها را بازنشانی کنید؟</string>
     <string name="updates_setting_title">به‌روز رسانی‌ها</string>
-    <string name="list_view_mode">حالت نمایش سیاهه</string>
     <string name="list">سیاهه</string>
     <string name="grid">شبکه</string>
     <string name="auto">خودکار</string>
@@ -824,4 +823,5 @@
     <string name="migration_info_7_8_message">یوتوب از تاریخ ۳ مرداد ۱۴۰۴، صفحهٔ داغ‌های ترکیبی را متوقّف کرده است. نیوپایپ صفحهٔ داغ پیش‌گزیده را با پخش زنده‌های داغ جایگزین کرده است.\n\nهمچنین می‌توانید صفحات داغ مختلف را در «تنظیمات &gt; محتوا &gt; محتوای صفحه اصلی» بگزینید.</string>
     <string name="youtube_player_http_403">هنگام پخش کردن از کارساز خطای ۴۰۳ گرفته شد. احتمالاً به خاطر مشکلات رفع ابهام نشانی جریان یا انسداد آی‌پی</string>
     <string name="player_http_403">هنگام پخش کردن از کارساز خطای ۴۰۳ گرفته شد. احتمالاً به خاطر انقضای نشانی جریان یا انسداد آی‌پی</string>
+    <string name="list_view_mode">حالت نمایش سیاهه</string>
 </resources>
