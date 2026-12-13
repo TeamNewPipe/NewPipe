@@ -51,6 +51,25 @@ class PlaylistRemoteMetadataTest {
         assertEquals(5L, playlist.streamCount)
     }
 
+    @Test
+    fun metadataUpdateKeepsStoredThumbnailWhenNewOneIsMissing() {
+        val playlistId = remotePlaylistDAO.insert(
+            remotePlaylist("name", 3).copy(thumbnailUrl = "https://example.com/stored")
+        )
+
+        remotePlaylistDAO.updateMetadata(
+            playlistId = playlistId,
+            name = "name",
+            thumbnailUrl = null,
+            uploader = "",
+            streamCount = 2
+        )
+
+        val playlist = remotePlaylistDAO.getPlaylist(playlistId).blockingFirst()
+        assertEquals("https://example.com/stored", playlist.thumbnailUrl)
+        assertEquals(3L, playlist.displayIndex)
+    }
+
     private fun remotePlaylist(name: String, displayIndex: Long): PlaylistRemoteEntity {
         return PlaylistRemoteEntity(
             serviceId = 1,

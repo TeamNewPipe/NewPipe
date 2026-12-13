@@ -43,12 +43,16 @@ interface PlaylistRemoteDAO : BasicDAO<PlaylistRemoteEntity> {
     /**
      * Updates the metadata of an existing playlist, leaving its display_index untouched so that a
      * metadata refresh does not move the playlist in the bookmarks list.
+     *
+     * A null [thumbnailUrl] keeps the stored one: extraction can fail per field, and overwriting
+     * a usable thumbnail with null loses it for good, because the next comparison finds nothing
+     * changed.
      */
     @Query(
         """
         UPDATE remote_playlists
         SET name = :name,
-            thumbnail_url = :thumbnailUrl,
+            thumbnail_url = COALESCE(:thumbnailUrl, thumbnail_url),
             uploader = :uploader,
             stream_count = :streamCount
         WHERE uid = :playlistId
