@@ -58,4 +58,5 @@
     <string name="updates_setting_title">به‌روز رسانی‌ها</string>
     <string name="channel_tab_podcasts">پادپخش‌ها</string>
     <string name="close">بستن</string>
+    <string name="list_view_mode">حالت نمایش سیاهه</string>
 </resources>

@@ -161,18 +161,18 @@
     <string name="delete_item_search_history">Doriți să ștergeți acest element din istoricul de căutare?</string>
     <string name="main_page_content">Conținutul paginii principale</string>
     <string name="blank_page_summary">Pagină goală</string>
-    <string name="kiosk_page_summary">Pagina de chioșc</string>
-    <string name="channel_page_summary">Pagină canal</string>
-    <string name="select_a_channel">Alegeți un canal</string>
-    <string name="no_channel_subscribed_yet">Nu v-ați abonat la niciun canal deocamdată</string>
-    <string name="select_a_kiosk">Alegeți un chioșc</string>
-    <string name="trending">Tendințe</string>
+    <string name="kiosk_page_summary">Pagină de chioșc</string>
+    <string name="channel_page_summary">Pagină de canal</string>
+    <string name="select_a_channel">Selectează un canal</string>
+    <string name="no_channel_subscribed_yet">Încă nu te-ai abonat la niciun canal</string>
+    <string name="select_a_kiosk">Selectează un chioșc</string>
+    <string name="trending">În tendințe</string>
     <string name="top_50">Top 50</string>
     <string name="new_and_hot">Noi și populare</string>
     <string name="no_player_found_toast">Niciun player pentru streaming găsit. (Totuși, puteți instala VLC).</string>
     <string name="controls_download_desc">Descărcați fișierul de flux</string>
     <string name="show_info">Afișează informații</string>
-    <string name="tab_bookmarks">Playlisturi salvate</string>
+    <string name="tab_bookmarks">Liste de redare salvate</string>
     <string name="controls_add_to_playlist_title">Salvare în</string>
     <string name="use_inexact_seek_title">Utilizează căutarea rapidă inexactă</string>
     <string name="use_inexact_seek_summary">Căutarea inexactă permite playerului să se deplaseze mai rapid la anumite poziții, cu o precizie redusă. Căutarea pentru 5, 15 sau 25 de secunde nu funcționează în acest caz</string>
@@ -269,7 +269,7 @@
     <string name="accept">Acceptați</string>
     <string name="decline">Refuzați</string>
     <string name="unsubscribe">Dezabonare</string>
-    <string name="tab_choose">Alegeți fila</string>
+    <string name="tab_choose">Alege fila</string>
     <string name="settings_category_updates_title">Actualizări</string>
     <string name="events">Evenimente</string>
     <string name="file_deleted">Fișier șters</string>
@@ -298,7 +298,7 @@
     <string name="privacy_policy_title">Politica de Confidențialitate NewPipe</string>
     <string name="privacy_policy_encouragement">Proiectul NewPipe acordă o importanță deosebită confidențialității datelor tale. Prin urmare, aplicația nu colectează nicio informație fără consimțământul tău.\nPolitica de confidențialitate a NewPipe explică în detaliu ce date sunt transmise și stocate atunci când trimiți un raport de eroare.</string>
     <string name="read_privacy_policy">Citește politica de confidențialitate</string>
-    <string name="saved_tabs_invalid_json">Nu s-au putut citi filele salvate, deci se folosesc cele implicite</string>
+    <string name="saved_tabs_invalid_json">Nu s-au putut citi filele salvate, așa că se folosesc cele implicite</string>
     <string name="restore_defaults">Restabilește valorile implicite</string>
     <string name="restore_defaults_confirmation">Vrei să restabilești valorile implicite?</string>
     <string name="subscribers_count_not_available">Numărul de abonați nu este disponibil</string>
@@ -522,8 +522,8 @@
     <string name="most_liked">Cele mai apreciate</string>
     <string name="recently_added">Adăugate recent</string>
     <string name="local">Local</string>
-    <string name="no_playlist_bookmarked_yet">Nu există încă marcaje în playlist</string>
-    <string name="select_a_playlist">Selectați un playlist</string>
+    <string name="no_playlist_bookmarked_yet">Încă nu există liste de redare salvate</string>
+    <string name="select_a_playlist">Selectează o listă de redare</string>
     <string name="default_kiosk_page_summary">Chioșc implicit</string>
     <string name="msg_calculating_hash">Se calculează hash-ul</string>
     <string name="infinite_videos">∞ videoclipuri</string>
@@ -607,7 +607,7 @@
         <item quantity="other">%s de descărcări finalizate</item>
     </plurals>
     <string name="disable_media_tunneling_title">Dezactivează tunelarea conținutului media</string>
-    <string name="main_page_content_swipe_remove">Glisați elementele pentru a le elimina</string>
+    <string name="main_page_content_swipe_remove">Glisează elementele pentru a le elimina</string>
     <string name="no_dir_yet">Încă nu este setat niciun folder de descărcare, alegeți acum folderul de descărcare implicit</string>
     <string name="comments_are_disabled">Comentariile sunt dezactivate</string>
     <string name="start_main_player_fullscreen_summary">Nu porniți videoclipurile în mini-player, ci treceți direct în modul ecran complet, dacă rotirea automată este blocată. Puteți accesa în continuare mini-playerul ieșind din modul ecran complet</string>
@@ -792,7 +792,7 @@
     <string name="feed_group_page_summary">Pagina grupului de canale</string>
     <string name="search_with_service_name">Căutare: %1$s</string>
     <string name="search_with_service_name_and_filter">Căutare %1$s (%2$s)</string>
-    <string name="select_a_feed_group">Selectați un grup de fluxuri</string>
+    <string name="select_a_feed_group">Selectează un grup de fluxuri</string>
     <string name="no_feed_group_created_yet">Încă nu a fost creat niciun grup de fluxuri</string>
     <string name="channel_tab_likes">Aprecieri</string>
     <string name="migration_info_6_7_title">Pagina SoundCloud Top 50 a fost eliminată</string>
@@ -811,7 +811,7 @@
     <string name="entry_deleted">Intrare ștearsă</string>
     <string name="trending_music">Muzică în tendințe</string>
     <string name="trending_movies">Filme și seriale în tendințe</string>
-    <string name="trending_podcasts">Podcast-uri în tendințe</string>
+    <string name="trending_podcasts">Podcasturi în tendințe</string>
     <string name="trending_gaming">Jocuri în tendințe</string>
     <string name="migration_info_7_8_message">YouTube a desființat pagina combinată de tendințe începând cu 21 iulie 2025. NewPipe a înlocuit pagina implicită de tendințe cu secțiunea de transmisiuni live în tendințe.\n\nDe asemenea, puteți selecta diferite pagini de tendințe din „Setări &gt; Conținut &gt; Conținutul paginii principale”.</string>
     <string name="migration_info_7_8_title">Youtube a desființat pagina combinată de tendințe</string>

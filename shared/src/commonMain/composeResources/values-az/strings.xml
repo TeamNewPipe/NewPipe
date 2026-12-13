@@ -341,4 +341,15 @@
     <string name="close">Bağla</string>
     <string name="toggle_all">Hamısın dəyişdir</string>
     <string name="channel_notifications_description">Yeni yayımlar haqqında bildiriş almaq istədiyiniz kanalları seçin</string>
+    <string name="permission_display_over_apps">Digər tətbiqlərin üzərində göstərməyə icazə ver</string>
+    <string name="permission_display_over_apps_message">Ani oynadıcı istifadə etmək üçün lütfən, aşağıdakı Android tənzimləmələr menyusunda %1$s seçin və %2$s-ı aktivləşdirin.</string>
+    <string name="permission_display_over_apps_permission_name">"Digər tətbiqlər üzərində göstərməyə icazə verin"</string>
+    <string name="peertube_instance_url_help">%1$s-də bəyəndiyiniz serverləri tapın</string>
+    <string name="peertube_instance_add_title">Server əlavə et</string>
+    <string name="peertube_instance_add_help">Server URL'sini daxil et</string>
+    <string name="peertube_instance_add_fail">Serveri təsdiqləmək mümkün olmadı</string>
+    <string name="peertube_instance_add_https_only">Yalnız HTTPS URL'ləri dəstəklənir</string>
+    <string name="peertube_instance_add_exists">Server artıq mövcuddur</string>
+    <string name="restore_defaults">Standartları qaytar</string>
+    <string name="restore_defaults_confirmation">İlkin tənzimləmələri qaytarmaq istəyirsiniz?</string>
 </resources>

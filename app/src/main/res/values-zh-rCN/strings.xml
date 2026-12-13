@@ -177,7 +177,7 @@
     <string name="subscription_change_failed">无法修改订阅</string>
     <string name="subscription_update_failed">无法更新订阅</string>
     <string name="tab_subscriptions">订阅</string>
-    <string name="fragment_feed_title">最新</string>
+    <string name="fragment_feed_title">新内容</string>
     <string name="resume_on_audio_focus_gain_title">继续播放</string>
     <string name="resume_on_audio_focus_gain_summary">中断后继续播放（如通话）</string>
     <string name="enable_search_history_title">搜索历史</string>
@@ -194,14 +194,14 @@
     <string name="delete_item_search_history">是否删除此条搜索历史记录？</string>
     <string name="main_page_content">主页的内容</string>
     <string name="blank_page_summary">空白页</string>
-    <string name="kiosk_page_summary">Kiosk 页面</string>
+    <string name="kiosk_page_summary">Kiosk 页</string>
     <string name="channel_page_summary">频道页</string>
-    <string name="select_a_channel">选择一个频道</string>
-    <string name="no_channel_subscribed_yet">尚未订阅频道</string>
-    <string name="select_a_kiosk">选择一个时下流行页</string>
+    <string name="select_a_channel">选择频道</string>
+    <string name="no_channel_subscribed_yet">尚无频道订阅</string>
+    <string name="select_a_kiosk">选择 kiosk</string>
     <string name="trending">时下流行</string>
-    <string name="top_50">前 50</string>
-    <string name="new_and_hot">最新与热门</string>
+    <string name="top_50">Top 50</string>
+    <string name="new_and_hot">新且热门</string>
     <string name="show_hold_to_append_title">显示“长按加入播放队列”提示</string>
     <string name="show_hold_to_append_summary">在视频详情页中，按下后台播放或悬浮窗播放按钮时显示提示</string>
     <string name="player_stream_failure">无法播放此串流</string>
@@ -243,7 +243,7 @@
     <string name="could_not_import_all_files">警告：无法导入全部文件。</string>
     <string name="override_current_data">这会覆盖当前设置。</string>
     <string name="show_info">显示信息</string>
-    <string name="tab_bookmarks">收藏</string>
+    <string name="tab_bookmarks">加入书签的播放列表</string>
     <string name="title_last_played">最近观看</string>
     <string name="title_most_played">最多观看</string>
     <string name="always_ask_open_action">始终询问</string>
@@ -325,13 +325,13 @@
     <string name="playback_reset">重置</string>
     <string name="tracks">曲目</string>
     <string name="users">用户</string>
-    <string name="tab_choose">选择标签</string>
+    <string name="tab_choose">选择标签页</string>
     <string name="content_language_title">默认的内容语言</string>
     <string name="app_update_notification_channel_name">应用更新通知</string>
     <string name="app_update_notification_channel_description">NewPipe 新版本的通知</string>
     <string name="download_to_sdcard_error_title">外部存储不可用</string>
     <string name="download_to_sdcard_error_message">无法下载到外部 SD 卡。重置下载文件夹位置？</string>
-    <string name="saved_tabs_invalid_json">读取已保存标签时发生错误，因此使用默认标签</string>
+    <string name="saved_tabs_invalid_json">无法读取已保存的标签页，因此使用默认标签页</string>
     <string name="restore_defaults">恢复默认</string>
     <string name="restore_defaults_confirmation">要恢复默认吗？</string>
     <string name="updates_setting_title">更新</string>
@@ -356,7 +356,7 @@
     <string name="pause_downloads_on_mobile">在按流量计费网络上中断</string>
     <string name="pause_downloads_on_mobile_desc">切换到手机流量时有用，尽管一些下载无法被暂停</string>
     <string name="events">事件</string>
-    <string name="conferences">会议大会</string>
+    <string name="conferences">会议</string>
     <string name="show_comments_title">显示评论</string>
     <string name="show_comments_summary">关闭来隐藏评论</string>
     <string name="error_unable_to_load_comments">无法加载评论</string>
@@ -387,7 +387,7 @@
     <string name="clear_playback_states_title">删除播放位置</string>
     <string name="clear_playback_states_summary">删除所有播放位置</string>
     <string name="delete_playback_states_alert">删除所有播放位置？</string>
-    <string name="default_kiosk_page_summary">『时下流行』页-默认</string>
+    <string name="default_kiosk_page_summary">默认 Kiosk</string>
     <string name="no_one_watching">没有人在观看</string>
     <plurals name="watching">
         <item quantity="other">%s 人在观看</item>
@@ -406,7 +406,7 @@
     <string name="peertube_instance_add_exists">实例已存在</string>
     <string name="local">本地</string>
     <string name="recently_added">最近添加</string>
-    <string name="most_liked">最受欢迎</string>
+    <string name="most_liked">最多赞</string>
     <string name="playlist_no_uploader">自动生成的（找不到上传者）</string>
     <string name="recovering">正在恢复</string>
     <string name="error_download_resource_gone">无法恢复此下载</string>
@@ -476,7 +476,7 @@
     <string name="youtube_restricted_mode_enabled_title">启用 YouTube“受限模式”</string>
     <string name="feed_group_show_only_ungrouped_subscriptions">仅显示未分组订阅</string>
     <string name="playlist_page_summary">播放列表页</string>
-    <string name="no_playlist_bookmarked_yet">尚无收藏</string>
+    <string name="no_playlist_bookmarked_yet">尚无播放列表书签</string>
     <string name="select_a_playlist">选择播放列表</string>
     <string name="error_report_open_github_notice">请先检查您的要提交的问题是否已经存在。如果你创建了重复的反馈, 就会额外耗费我们用来修复这个问题的宝贵时间。</string>
     <string name="error_report_open_issue_button_text">在 GitHub 上反馈</string>
@@ -519,7 +519,7 @@
     <string name="hash_channel_name">视频哈希值计算通知</string>
     <string name="hash_channel_description">正在计算视频哈希值时显示的通知</string>
     <string name="msg_calculating_hash">正在计算哈希值</string>
-    <string name="recent">最近</string>
+    <string name="recent">近期</string>
     <string name="show_meta_info_summary">关闭来隐藏含有关于串流创作者、串流内容或搜索请求的附加信息的元信息框</string>
     <string name="show_meta_info_title">显示元信息</string>
     <string name="show_description_title">显示描述</string>
@@ -590,7 +590,7 @@
     <plurals name="download_finished_notification">
         <item quantity="other">完成了 %s 个下载</item>
     </plurals>
-    <string name="main_page_content_swipe_remove">滑动即可删除项目</string>
+    <string name="main_page_content_swipe_remove">滑动项目来删除它们</string>
     <string name="start_main_player_fullscreen_summary">如果锁定了自动旋转，不要在迷你播放器中启动视频，而是直接转向全屏模式。你仍可通过退出全屏访问迷你播放器</string>
     <string name="start_main_player_fullscreen_title">全屏启动主播放器</string>
     <string name="enqueued_next">已添加为下一个播放</string>
@@ -762,8 +762,8 @@
     <string name="share_playlist_as_youtube_temporary_playlist">分享为 YouTube 临时播放列表</string>
     <string name="tab_bookmarks_short">播放列表</string>
     <string name="feed_group_page_summary">频道组页面</string>
-    <string name="select_a_feed_group">选择一个订阅源组</string>
-    <string name="no_feed_group_created_yet">尚未创建订阅源组</string>
+    <string name="select_a_feed_group">选择订阅源组</string>
+    <string name="no_feed_group_created_yet">还没有创建订阅源组</string>
     <string name="channel_tab_likes">赞</string>
     <string name="search_with_service_name">搜索%1$s</string>
     <string name="search_with_service_name_and_filter">搜索 %1$s （%2$s）</string>
@@ -771,10 +771,10 @@
     <string name="migration_info_6_7_message">SoundCloud 已停止发布原创 Top 50 榜单。相应的标签页已从你的主页移除。</string>
     <string name="migration_info_7_8_title">移除了 Youtube 合并的“时下流行”标签页</string>
     <string name="migration_info_7_8_message">自 2025.7.21 起， Youtube 下线了合并的“时下流行”标签页。Newpipe 用“时下流行”的直播替代了默认的“时下流行”页。\n\n你也可以在 “设置 &gt; 内容&gt; 主页内容”中选择不同的“时下流行”页。</string>
-    <string name="trending_gaming">“时下流行”的游戏视频</string>
-    <string name="trending_podcasts">“时下流行”的播客</string>
-    <string name="trending_movies">“时下流行”的电影和娱乐节目</string>
-    <string name="trending_music">“时下流行”的音乐</string>
+    <string name="trending_gaming">游戏趋势</string>
+    <string name="trending_podcasts">时下流行的播客</string>
+    <string name="trending_movies">时下流行的电影和节目</string>
+    <string name="trending_music">时下流行的音乐</string>
     <string name="short_thousand">%s千</string>
     <string name="short_million">%s百万</string>
     <string name="short_billion">%s十亿</string>

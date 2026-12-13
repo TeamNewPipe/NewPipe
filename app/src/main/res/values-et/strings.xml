@@ -45,8 +45,8 @@
     <string name="show_play_with_kodi_title">Kuva valik \"Esita Kodi abil\"</string>
     <string name="show_play_with_kodi_summary">Kuva valik video esitamiseks Kodi meediakeskuse kaudu</string>
     <string name="play_audio">Heli</string>
-    <string name="default_audio_format_title">Heli vaikevorming</string>
-    <string name="default_video_format_title">Video vaikevorming</string>
+    <string name="default_audio_format_title">Vaikimisi helivorming</string>
+    <string name="default_video_format_title">Vaikimisi videovorming</string>
     <string name="theme_title">Kujundus</string>
     <string name="light_theme_title">Hele kujundus</string>
     <string name="dark_theme_title">Tume kujundus</string>
@@ -291,7 +291,7 @@
     <string name="contribution_encouragement">Kui sul on ideid kujunduse muutmise, koodi puhastamise või suurema edasiarenduse osas - abi on alati teretulnud. Mida rohkem tehtud, seda paremaks läheb!</string>
     <string name="donation_encouragement">NewPipe\'i arendajad on vabatahtlikud, kes kulutavad oma vaba aega, toomaks sulle parimat kasutuskogemust. On aeg anda tagasi aidates arendajaid ja muuta NewPipe\'i veel paremaks, nautides ise tassi kohvi.</string>
     <string name="give_back">Anna kogukonnale tagasi</string>
-    <string name="privacy_policy_encouragement">NewPipe võtab privaatsust väga tõsiselt. Seetõttu ei kogu rakendus ilma nõusolekuta mingeid andmeid. \nNewPipe\'i andmekaitsepõhimõtted selgitavad üksikasjalikult, milliseid andmeid saadetakse ja kogutakse veateate saatmisel.</string>
+    <string name="privacy_policy_encouragement">NewPipe võtab privaatsust väga tõsiselt. Seetõttu ei kogu rakendus ilma nõusolekuta mingeid andmeid. \nNewPipe\'i andmekaitsepõhimõtted selgitavad üksikasjalikult, milliseid andmeid saadetakse ja kogutakse veateate koostamisel.</string>
     <string name="app_license">NewPipe on vaba ja avatud lähtekoodiga tarkvara. Seda võid kasutada, uurida, jagada ja parandada nii, nagu õigemaks pead. Täpsemalt - seda võid levitada ja/või muuta vastavalt Vaba Tarkvara Sihtasutuse avaldatud GNU Üldise Avaliku Litsentsi v.3 (või sinu valikul hilisema versiooni) tingimustele.</string>
     <string name="enable_disposed_exceptions_title">Teavita elutsüklist väljas vigadest</string>
     <string name="import_soundcloud_instructions">Impordi SoundCloudi profiil trükkides URL või oma ID: \n \n1. Luba \"töölaua režiim\" veebilehitsejas (mobiilsete seadmete jaoks leht pole kättesaadav) \n2. Ava URL: %1$s \n3. Logi sisse \n4. Kopeeri suunatud profiili URL.</string>
@@ -325,7 +325,7 @@
     <string name="conferences">Konverentsid</string>
     <string name="updates_setting_title">Uuendused</string>
     <string name="updates_setting_description">Kuva teavitus, kui uus versioon on saadaval</string>
-    <string name="list_view_mode">Nimekirjavaate režiim</string>
+    <string name="list_view_mode">Loendivaate režiim</string>
     <string name="list">Nimekiri</string>
     <string name="grid">Võrgustik</string>
     <string name="auto">Auto</string>
@@ -548,7 +548,7 @@
     <string name="metadata_privacy_unlisted">Määratlemata</string>
     <string name="off">Väljalülitatatud</string>
     <string name="on">Kasutusel</string>
-    <string name="tablet_mode_title">Vaade tahvelarvuti jaoks</string>
+    <string name="tablet_mode_title">Tahvelarvuti režiim</string>
     <string name="open_website_license">Vaata veebis</string>
     <string name="metadata_privacy_internal">Sisemine</string>
     <string name="metadata_privacy_private">Privaatne</string>
@@ -690,8 +690,8 @@
     <string name="right_gesture_control_summary">Vali viibe meediamängija ekraani parema poole jaoks</string>
     <string name="right_gesture_control_title">Toiming viipel paremal poolel</string>
     <string name="progressive_load_interval_summary">Muuda video laadimise välpa (hetkel %s). Väiksemast väärtusest võib abi olla, kui tahad et video esitamine algaks varem</string>
-    <string name="prefer_original_audio_title">Eelista algset heliriba</string>
-    <string name="prefer_original_audio_summary">Sõltumata keelevalikutest eelista esmaseks määratud heliriba</string>
+    <string name="prefer_original_audio_title">Eelista algset helivormingut</string>
+    <string name="prefer_original_audio_summary">Sõltumata keelest eelista algset heliriba</string>
     <string name="prefer_descriptive_audio_title">Eelista kirjeldavat heliriba</string>
     <string name="prefer_descriptive_audio_summary">Eelista nägemispuudega inimeste jaoks koostatud heliriba, kui selline on olemas</string>
     <string name="play_queue_audio_track">Heli: %s</string>

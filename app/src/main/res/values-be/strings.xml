@@ -74,8 +74,8 @@
     <string name="show_hold_to_append_title">Паказваць падказку «Утрымлівайце, каб дадаць у чаргу»</string>
     <string name="show_hold_to_append_summary">Паказваць падказку пры націсканні кнопкі «У акне» або «У фоне» на старонцы відэа</string>
     <string name="unsupported_url">URL не падтрымліваецца</string>
-    <string name="default_content_country_title">Прадвызначаная краіна кантэнту</string>
-    <string name="content_language_title">Прадвызначаная мова кантэнту</string>
+    <string name="default_content_country_title">Прадвызначаная краіна змесціва</string>
+    <string name="content_language_title">Прадвызначаная мова змесціва</string>
     <string name="settings_category_player_title">Плэер</string>
     <string name="settings_category_player_behavior_title">Паводзіны</string>
     <string name="settings_category_video_audio_title">Відэа і аўдыя</string>
@@ -406,7 +406,7 @@
     <string name="notification_action_1_title">Кнопка другога дзеяння</string>
     <string name="notification_action_0_title">Кнопка першага дзеяння</string>
     <string name="feed_groups_header_title">Групы каналаў</string>
-    <string name="systems_language">Як у сістэме</string>
+    <string name="systems_language">Мова сістэмы</string>
     <string name="app_language_title">Мова праграмы</string>
     <string name="choose_instance_prompt">Выберыце сервер</string>
     <string name="delete_downloaded_files">Выдаліць спампаваныя файлы</string>
