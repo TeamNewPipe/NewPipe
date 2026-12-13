@@ -22,16 +22,18 @@
 <p align="center"><a href="https://newpipe.net">Website</a> &bull; <a href="https://newpipe.net/blog/">Blog</a> &bull; <a href="https://newpipe.net/FAQ/">FAQ</a> &bull; <a href="https://newpipe.net/press/">Press</a></p>
 <hr>
 
-*Read this document in other languages: [Deutsch](/doc/README.de.md), [English](/doc/README.md),
-[Español](/doc/README.es.md), [Français](/doc/README.fr.md), [हिन्दी](/doc/README.hi.md),
-[Italiano](/doc/README.it.md), [한국어](/doc/README.ko.md), [Português Brasil](/doc/README.pt_BR.md),
-[Português Portugal](/doc/README.pt_PT.md), [Polski](/doc/README.pl.md), [ਪੰਜਾਬੀ
-](/doc/README.pa.md), [日本語](/doc/README.ja.md), [Română](/doc/README.ro.md),
-[Soomaali](/doc/README.so.md), [Türkçe](/doc/README.tr.md), [正體中文](/doc/README.zh_TW.md),
-[অসমীয়া](/doc/README.asm.md), [Српски](/doc/README.sr.md), [العربية](/doc/README.ar.md)*
+*Consultez ce document dans d'autres langues : [Deutsch](/doc/README.de.md),
+[English](/doc/README.md), [Español](/doc/README.es.md), [Français](/doc/README.fr.md),
+[हिन्दी](/doc/README.hi.md), [Italiano](/doc/README.it.md), [한국어](/doc/README.ko.md), [Português
+Brasil](/doc/README.pt_BR.md), [Português Portugal](/doc/README.pt_PT.md),
+[Polski](/doc/README.pl.md), [ਪੰਜਾਬੀ ](/doc/README.pa.md), [日本語](/doc/README.ja.md),
+[Română](/doc/README.ro.md), [Soomaali](/doc/README.so.md), [Türkçe](/doc/README.tr.md),
+[正體中文](/doc/README.zh_TW.md), [অসমীয়া](/doc/README.asm.md), [Српски](/doc/README.sr.md),
+[العربية](/doc/README.ar.md)*
 
-> [!warning] <b>THIS APP IS IN BETA, SO YOU MAY ENCOUNTER BUGS. IF YOU DO, OPEN AN ISSUE IN OUR
-> GITHUB REPOSITORY BY FILLING OUT THE ISSUE TEMPLATE.</b>
+> [!warning] <b>CETTE APPLICATION EST EN VERSION BÊTA ; VOUS POURRIEZ DONC RENCONTRER DES BOGUES. SI
+> C'EST LE CAS, VEUILLEZ OUVRIR UN TICKET DANS NOTRE DÉPÔT GITHUB EN REMPLISSANT LE MODÈLE DE
+> TICKET.</b>
 > 
 > <b>LA PUBLICATION DE NEWPIPE, OU DE TOUTE VERSION DÉRIVÉE DE CETTE APPLICATION, SUR LE GOOGLE PLAY
 > STORE CONSTITUE UNE VIOLATION DE LEURS CONDITIONS GÉNÉRALES.</b>
