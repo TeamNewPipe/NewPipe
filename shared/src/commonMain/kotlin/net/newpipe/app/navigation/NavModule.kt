@@ -16,6 +16,7 @@ import net.newpipe.app.screen.settings.ContentSettingsScreen
 import net.newpipe.app.screen.settings.DebugSettingsScreen
 import net.newpipe.app.screen.settings.DownloadSettingsScreen
 import net.newpipe.app.screen.settings.HistorySettingsScreen
+import net.newpipe.app.screen.settings.MainPageContentSettingsScreen
 import net.newpipe.app.screen.settings.NotificationSettingsScreen
 import net.newpipe.app.screen.settings.PeertubeInstanceSettingsScreen
 import net.newpipe.app.screen.settings.PlayerNotificationSettingsScreen
@@ -92,6 +93,10 @@ fun navModule() = module {
 
     navigation<Destination.PeertubeInstanceSettings> {
         PeertubeInstanceSettingsScreen()
+    }
+
+    navigation<Destination.MainPageContentSettings> {
+        MainPageContentSettingsScreen()
     }
 }
 

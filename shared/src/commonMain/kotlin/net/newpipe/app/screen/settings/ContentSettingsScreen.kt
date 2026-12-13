@@ -186,6 +186,7 @@ fun ContentSettingsScreen(
         onFeedFetchChannelTabsChange = viewModel::setFeedFetchChannelTabs,
         onImageCacheWipedShown = viewModel::onImageCacheWipedShown,
         onOpenPeertubeInstances = { navigator.navigateTo(Destination.PeertubeInstanceSettings) },
+        onOpenMainPageContent = { navigator.navigateTo(Destination.MainPageContentSettings) },
         onNavigateUp = { navigator.navigateUp() }
     )
 }
@@ -228,6 +229,7 @@ fun ContentSettingsScreenContent(
     onFeedFetchChannelTabsChange: (Set<String>) -> Unit = {},
     onImageCacheWipedShown: () -> Unit = {},
     onOpenPeertubeInstances: () -> Unit = {},
+    onOpenMainPageContent: () -> Unit = {},
     onNavigateUp: () -> Unit = {}
 ) {
     val scope = rememberCoroutineScope()
@@ -330,10 +332,10 @@ fun ContentSettingsScreenContent(
                 selectedValue = contentCountry,
                 onValueSelected = onContentCountryChange
             )
-            // TODO: open the main page content screen once it is migrated
             PreferenceRow(
                 title = stringResource(Res.string.main_page_content),
-                summary = stringResource(Res.string.main_page_content_summary)
+                summary = stringResource(Res.string.main_page_content_summary),
+                onClick = onOpenMainPageContent
             )
             MultiSelectListPreference(
                 title = stringResource(Res.string.show_channel_tabs),
