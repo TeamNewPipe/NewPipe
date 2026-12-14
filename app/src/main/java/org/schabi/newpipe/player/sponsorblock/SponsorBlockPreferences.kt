@@ -19,10 +19,13 @@ object SponsorBlockPreferences {
 
     const val DEFAULT_SERVER_ADDRESS = "https://sponsor.ajay.app"
 
+    @JvmStatic
     fun isEnabled(context: Context): Boolean = prefs(context).getBoolean(context.getString(R.string.sponsorblock_enabled_key), false)
 
+    @JvmStatic
     fun showMarkers(context: Context): Boolean = prefs(context).getBoolean(context.getString(R.string.sponsorblock_show_markers_key), true)
 
+    @JvmStatic
     fun serverAddress(context: Context): String {
         val stored = prefs(context).getString(
             context.getString(R.string.sponsorblock_server_address_key),
@@ -32,8 +35,10 @@ object SponsorBlockPreferences {
     }
 
     /** API names of the categories the user enabled (defaults apply if unset). */
+    @JvmStatic
     fun enabledCategoryApiNames(context: Context): Set<String> = enabledCategories(context).map { it.apiName }.toSet()
 
+    @JvmStatic
     fun enabledCategories(context: Context): Set<SponsorCategory> {
         val preferences = prefs(context)
         return SponsorCategory.entries
@@ -47,11 +52,13 @@ object SponsorBlockPreferences {
             .toSet()
     }
 
+    @JvmStatic
     fun isPrivacyAcknowledged(context: Context): Boolean = prefs(context).getBoolean(
         context.getString(R.string.sponsorblock_privacy_acknowledged_key),
         false
     )
 
+    @JvmStatic
     @StringRes
     fun categoryKeyRes(category: SponsorCategory): Int = when (category) {
         SponsorCategory.SPONSOR -> R.string.sponsorblock_category_sponsor_key
@@ -67,6 +74,7 @@ object SponsorBlockPreferences {
         SponsorCategory.UNKNOWN -> R.string.sponsorblock_category_sponsor_key
     }
 
+    @JvmStatic
     @StringRes
     fun categoryTitleRes(category: SponsorCategory): Int = when (category) {
         SponsorCategory.SPONSOR -> R.string.sponsorblock_category_sponsor_title
@@ -86,6 +94,7 @@ object SponsorBlockPreferences {
      * Normalizes a server address for storage: trims whitespace and trailing
      * slashes. Returns null if [raw] is not a valid `https` URL with a host.
      */
+    @JvmStatic
     fun normalizeServerAddress(raw: String?): String? {
         val trimmed = raw?.trim()?.trimEnd('/') ?: return null
         if (trimmed.isEmpty()) return null

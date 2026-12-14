@@ -89,12 +89,14 @@ class SponsorBlockApiClient(private val fetcher: Fetcher) {
         }
 
         /** First 5 hex characters of the SHA-256 hash of [videoId] (UTF-8). */
+        @JvmStatic
         fun sha256HashPrefix(videoId: String): String {
             val digest = MessageDigest.getInstance("SHA-256")
                 .digest(videoId.toByteArray(Charsets.UTF_8))
             return digest.joinToString("") { "%02x".format(it) }.substring(0, 5)
         }
 
+        @JvmStatic
         fun buildHashPrefixUrl(
             serverAddress: String,
             videoId: String,
@@ -118,6 +120,7 @@ class SponsorBlockApiClient(private val fetcher: Fetcher) {
          * belonging to [videoId], sorted by start time. Malformed entries are
          * skipped instead of failing the whole response.
          */
+        @JvmStatic
         fun parseResponse(body: String, videoId: String): List<SponsorSegment> {
             val root = try {
                 JsonParser.array().from(body)
@@ -178,6 +181,7 @@ class SponsorBlockApiClient(private val fetcher: Fetcher) {
          * (`watch?v=`, `youtu.be/`, `/shorts/`, `/live/`, `/embed/`).
          * Returns null if no ID can be found.
          */
+        @JvmStatic
         fun extractYouTubeVideoId(url: String?): String? {
             if (url.isNullOrEmpty()) return null
             val hashIndex = url.indexOf('#')

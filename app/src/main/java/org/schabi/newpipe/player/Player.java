@@ -58,6 +58,7 @@ import android.media.AudioManager;
 import android.support.v4.media.session.MediaSessionCompat;
 import android.util.Log;
 import android.view.LayoutInflater;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -110,6 +111,12 @@ import org.schabi.newpipe.player.playback.PlaybackListener;
 import org.schabi.newpipe.player.playqueue.PlayQueue;
 import org.schabi.newpipe.player.playqueue.PlayQueueItem;
 import org.schabi.newpipe.player.playqueue.SinglePlayQueue;
+import org.schabi.newpipe.player.sponsorblock.OkHttpSponsorBlockFetcher;
+import org.schabi.newpipe.player.sponsorblock.SponsorBlockApiClient;
+import org.schabi.newpipe.player.sponsorblock.SponsorBlockPreferences;
+import org.schabi.newpipe.player.sponsorblock.SponsorBlockSkip;
+import org.schabi.newpipe.player.sponsorblock.SponsorBlockSkipController;
+import org.schabi.newpipe.player.sponsorblock.SponsorSegment;
 import org.schabi.newpipe.player.resolver.AudioPlaybackResolver;
 import org.schabi.newpipe.player.resolver.VideoPlaybackResolver;
 import org.schabi.newpipe.player.resolver.VideoPlaybackResolver.SourceType;
@@ -127,9 +134,11 @@ import org.schabi.newpipe.util.SerializedCache;
 import org.schabi.newpipe.util.StreamTypeUtil;
 import org.schabi.newpipe.util.image.CoilHelper;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.Set;
 import java.util.stream.IntStream;
 
 import coil3.target.Target;
@@ -259,6 +268,19 @@ public final class Player implements PlaybackListener, Listener {
     private final CompositeDisposable databaseUpdateDisposable = new CompositeDisposable();
     @NonNull
     private final CompositeDisposable streamItemDisposable = new CompositeDisposable();
+
+    // SponsorBlock is hooked into this single Player class (rather than each
+    // PlayerUi) because the same instance serves the main, background and
+    // popup players; the progress loop and seek entry points also live here.
+    @NonNull
+    private final SponsorBlockSkipController sponsorBlockController =
+            new SponsorBlockSkipController();
+    @NonNull
+    private final SponsorBlockApiClient sponsorBlockApiClient =
+            new SponsorBlockApiClient(new OkHttpSponsorBlockFetcher());
+    @NonNull
+    private final SerialDisposable sponsorBlockDisposable = new SerialDisposable();
+    private int sponsorBlockGeneration = 0;
 
     /*//////////////////////////////////////////////////////////////////////////
     // Utils
@@ -683,6 +705,10 @@ public final class Player implements PlaybackListener, Listener {
         if (isProgressLoopRunning()) {
             stopProgressLoop();
         }
+        sponsorBlockGeneration++;
+        sponsorBlockApiClient.cancel();
+        sponsorBlockDisposable.set(null);
+        sponsorBlockController.clear();
         if (playQueue != null) {
             playQueue.dispose();
         }
@@ -1029,6 +1055,8 @@ public final class Player implements PlaybackListener, Listener {
         if (exoPlayerIsNull()) {
             return;
         }
+
+        maybeSkipSponsorBlockSegment();
 
         onUpdateProgress(Math.max((int) simpleExoPlayer.getCurrentPosition(), 0),
                 (int) simpleExoPlayer.getDuration(), simpleExoPlayer.getBufferedPercentage());
@@ -1725,8 +1753,12 @@ public final class Player implements PlaybackListener, Listener {
         }
         if (!exoPlayerIsNull()) {
             // prevent invalid positions when fast-forwarding/-rewinding
-            simpleExoPlayer.seekTo(MathUtils.clamp(positionMillis, 0,
-                    simpleExoPlayer.getDuration()));
+            final long clampedPosition = MathUtils.clamp(positionMillis, 0,
+                    simpleExoPlayer.getDuration());
+            // Manual seeks are reported so the segment landed in is not
+            // auto-skipped right away and is not recorded as skipped.
+            sponsorBlockController.onManualSeek(clampedPosition);
+            simpleExoPlayer.seekTo(clampedPosition);
         }
     }
 
@@ -1933,6 +1965,79 @@ public final class Player implements PlaybackListener, Listener {
         notifyMetadataUpdateToListeners();
         notifyAudioTrackUpdateToListeners();
         UIs.call(playerUi -> playerUi.onMetadataChanged(info));
+
+        loadSponsorBlockSegments(info);
+    }
+
+    private void loadSponsorBlockSegments(@NonNull final StreamInfo info) {
+        sponsorBlockGeneration++;
+        final int generation = sponsorBlockGeneration;
+        sponsorBlockApiClient.cancel();
+
+        final boolean isLive = info.getStreamType() == StreamType.LIVE_STREAM
+                || info.getStreamType() == StreamType.AUDIO_LIVE_STREAM;
+        final String videoId = SponsorBlockApiClient.extractYouTubeVideoId(info.getUrl());
+        if (!SponsorBlockPreferences.isEnabled(context)
+                || info.getServiceId() != YouTube.getServiceId()
+                || isLive || videoId == null || videoId.isEmpty()) {
+            sponsorBlockController.clear();
+            UIs.call(playerUi -> playerUi.onSponsorBlockSegmentsChanged(
+                    Collections.emptyList()));
+            return;
+        }
+
+        final List<SponsorSegment> cached =
+                sponsorBlockController.onNewVideo(videoId);
+        UIs.call(playerUi -> playerUi.onSponsorBlockSegmentsChanged(
+                sponsorBlockController.getCurrentSegments()));
+        if (cached != null) {
+            return; // already fetched for this video in this player session
+        }
+
+        final Set<String> categories =
+                SponsorBlockPreferences.enabledCategoryApiNames(context);
+        if (categories.isEmpty()) {
+            return;
+        }
+        final String serverAddress = SponsorBlockPreferences.serverAddress(context);
+        sponsorBlockDisposable.set(Single.fromCallable(() -> sponsorBlockApiClient
+                        .fetchSegments(videoId, categories, serverAddress))
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(segments -> {
+                    if (generation != sponsorBlockGeneration) {
+                        return; // video changed or player was destroyed meanwhile
+                    }
+                    sponsorBlockController.setSegments(segments);
+                    UIs.call(playerUi -> playerUi.onSponsorBlockSegmentsChanged(segments));
+                }, error -> Log.w(TAG, "Failed to load SponsorBlock segments", error)));
+    }
+
+    private void maybeSkipSponsorBlockSegment() {
+        if (exoPlayerIsNull() || !SponsorBlockPreferences.isEnabled(context)
+                || sponsorBlockController.getCurrentSegments().isEmpty()) {
+            return;
+        }
+        final long durationMs = simpleExoPlayer.getDuration();
+        if (durationMs <= 0 || isLive()) {
+            return; // unknown duration / livestream: never skip
+        }
+        final SponsorBlockSkip skip = sponsorBlockController.getSkipTarget(
+                simpleExoPlayer.getCurrentPosition(), durationMs);
+        if (skip == null) {
+            return;
+        }
+        if (DEBUG) {
+            Log.d(TAG, "SponsorBlock - skipping " + skip.getCategory()
+                    + " to " + skip.getTargetMs() + "ms");
+        }
+        // Direct ExoPlayer seek (not seekTo()) so it is not treated as manual.
+        simpleExoPlayer.seekTo(skip.getTargetMs());
+        if (!audioPlayerSelected()) {
+            Toast.makeText(context, context.getString(R.string.sponsorblock_skipped_format,
+                    context.getString(SponsorBlockPreferences.categoryTitleRes(
+                            skip.getCategory()))), Toast.LENGTH_SHORT).show();
+        }
     }
 
     @NonNull

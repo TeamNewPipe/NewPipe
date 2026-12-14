@@ -15,6 +15,7 @@ import com.google.android.exoplayer2.video.VideoSize;
 
 import org.schabi.newpipe.extractor.stream.StreamInfo;
 import org.schabi.newpipe.player.Player;
+import org.schabi.newpipe.player.sponsorblock.SponsorSegment;
 
 import java.util.List;
 
@@ -187,6 +188,15 @@ public abstract class PlayerUi {
      *             available video streams (to be used to build the resolution menus, for example)
      */
     public void onMetadataChanged(@NonNull final StreamInfo info) {
+    }
+
+    /**
+     * Called when the SponsorBlock segments of the current stream were loaded
+     * (or cleared, e.g. for non-YouTube streams or when the feature is disabled).
+     *
+     * @param segments the segments to display, sorted by start time; may be empty
+     */
+    public void onSponsorBlockSegmentsChanged(@NonNull final List<SponsorSegment> segments) {
     }
 
     /**
