@@ -7,11 +7,15 @@ import android.provider.Settings;
 import android.text.format.DateUtils;
 import android.widget.Toast;
 
+import androidx.appcompat.app.AlertDialog;
+import androidx.preference.EditTextPreference;
 import androidx.preference.ListPreference;
+import androidx.preference.SwitchPreferenceCompat;
 
 import com.google.android.material.snackbar.Snackbar;
 
 import org.schabi.newpipe.R;
+import org.schabi.newpipe.player.sponsorblock.SponsorBlockPreferences;
 import org.schabi.newpipe.util.ListHelper;
 import org.schabi.newpipe.util.PermissionHelper;
 
@@ -27,6 +31,7 @@ public class VideoAudioSettingsFragment extends BasePreferenceFragment {
 
         updateSeekOptions();
         updateResolutionOptions();
+        setupSponsorBlockPreferences();
         listener = (sharedPreferences, key) -> {
 
             // on M and above, if user chooses to minimise to popup player on exit
@@ -51,6 +56,51 @@ public class VideoAudioSettingsFragment extends BasePreferenceFragment {
                 updateResolutionOptions();
             }
         };
+    }
+
+    private void setupSponsorBlockPreferences() {
+        final SwitchPreferenceCompat enabledPreference =
+                requirePreference(R.string.sponsorblock_enabled_key);
+        enabledPreference.setOnPreferenceChangeListener((preference, newValue) -> {
+            if (Boolean.TRUE.equals(newValue)
+                    && !SponsorBlockPreferences.isPrivacyAcknowledged(requireContext())) {
+                showSponsorBlockPrivacyDialog(enabledPreference);
+                // Not enabled yet; the dialog enables it on confirmation.
+                return false;
+            }
+            return true;
+        });
+
+        final EditTextPreference serverPreference =
+                requirePreference(R.string.sponsorblock_server_address_key);
+        serverPreference.setOnPreferenceChangeListener((preference, newValue) -> {
+            final String normalized = SponsorBlockPreferences.normalizeServerAddress(
+                    String.valueOf(newValue));
+            if (normalized == null) {
+                Toast.makeText(getContext(), R.string.sponsorblock_invalid_server_toast,
+                        Toast.LENGTH_LONG).show();
+                return false;
+            }
+            // Persist the normalized value (no trailing slash) via the preference.
+            serverPreference.setText(normalized);
+            return false;
+        });
+    }
+
+    private void showSponsorBlockPrivacyDialog(final SwitchPreferenceCompat enabledPreference) {
+        new AlertDialog.Builder(requireContext())
+                .setTitle(R.string.sponsorblock_privacy_dialog_title)
+                .setMessage(R.string.sponsorblock_privacy_dialog_message)
+                .setPositiveButton(R.string.sponsorblock_privacy_understood,
+                        (dialog, which) -> {
+                            getPreferenceManager().getSharedPreferences().edit()
+                                    .putBoolean(getString(
+                                            R.string.sponsorblock_privacy_acknowledged_key), true)
+                                    .apply();
+                            enabledPreference.setChecked(true);
+                        })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
     }
 
     /**
