@@ -28,11 +28,13 @@ import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import net.newpipe.app.composable.EditTextPreference
 import net.newpipe.app.composable.ListPreference
-import net.newpipe.app.composable.ListPreferenceEntry
+import net.newpipe.app.composable.OptionLabel
 import net.newpipe.app.composable.PreferenceRow
+import net.newpipe.app.composable.SettingOption
 import net.newpipe.app.composable.SwitchPreference
 import net.newpipe.app.composable.TopAppBar
 import net.newpipe.app.composable.noFileManagerMessage
+import net.newpipe.app.composable.toEntries
 import net.newpipe.app.navigation.LocalNavigator
 import net.newpipe.app.navigation.Navigator
 import net.newpipe.app.platform.DownloadFolderError
@@ -87,6 +89,18 @@ import newpipe.shared.generated.resources.settings_file_replacement_character_ti
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
+
+internal val FILE_CHARSET_OPTIONS = listOf(
+    SettingOption(CHARSET_LETTERS_AND_DIGITS, Res.string.charset_letters_and_digits),
+    SettingOption(CHARSET_MOST_SPECIAL, Res.string.charset_most_special_characters)
+)
+
+internal val MAXIMUM_RETRY_OPTIONS = MAXIMUM_RETRY_COUNTS.map { count ->
+    when (count) {
+        MAXIMUM_RETRIES_NONE -> SettingOption(count, Res.string.none)
+        else -> SettingOption(count, OptionLabel.Text(count))
+    }
+}
 
 @Composable
 fun DownloadSettingsScreen(
@@ -177,24 +191,8 @@ fun DownloadSettingsScreenContent(
     onDismissFolderError: () -> Unit = {},
     onNavigateUp: () -> Unit = {}
 ) {
-    val charsetEntries = listOf(
-        ListPreferenceEntry(
-            CHARSET_LETTERS_AND_DIGITS,
-            stringResource(Res.string.charset_letters_and_digits)
-        ),
-        ListPreferenceEntry(
-            CHARSET_MOST_SPECIAL,
-            stringResource(Res.string.charset_most_special_characters)
-        )
-    )
-
-    val noRetriesLabel = stringResource(Res.string.none)
-    val maximumRetryEntries = MAXIMUM_RETRY_COUNTS.map { count ->
-        ListPreferenceEntry(
-            value = count,
-            title = if (count == MAXIMUM_RETRIES_NONE) noRetriesLabel else count
-        )
-    }
+    val charsetEntries = FILE_CHARSET_OPTIONS.toEntries()
+    val maximumRetryEntries = MAXIMUM_RETRY_OPTIONS.toEntries()
 
     val storageAskSummary = when {
         storageAccessFrameworkConfigurable -> {
