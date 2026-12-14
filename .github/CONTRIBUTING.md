@@ -1,3 +1,5 @@
+> **About this fork:** This repository (JanDziaslo/NewPipe) is an unofficial, personal fork of [TeamNewPipe/NewPipe](https://github.com/TeamNewPipe/NewPipe), not affiliated with or endorsed by the NewPipe project or NewPipe e.V. The guidelines below belong to the upstream project and apply in full to contributions made upstream. Issues and pull requests in this fork are handled on a best-effort basis and are only in scope when they concern this fork's own changes.
+
 ### Please do **not** open pull requests for *new features* now, as we are planning to rewrite large chunks of the code. Only bugfix PRs will be accepted. More details will be announced soon!
 
 NewPipe contribution guidelines

@@ -1,1 +1,3 @@
+Unofficial fork notice: This is an unofficial personal fork (JanDziaslo/NewPipe) of the upstream project at https://github.com/TeamNewPipe/NewPipe, not affiliated with or endorsed by NewPipe e.V. / TeamNewPipe. "NewPipe" is their registered word mark; it is used here only to identify the upstream codebase this fork derives from.
+
 NewPipe does not use any Google framework libraries, or the YouTube API. It only parses the website in order to gain the information it needs. Therefore this app can be used on devices without Google Services installed. Also, you don't need a YouTube account to use NewPipe, and it's FLOSS.

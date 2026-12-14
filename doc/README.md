@@ -1,35 +1,33 @@
-<p align="center"><a href="https://newpipe.net"><img src="/assets/new_pipe_icon_5.png" width="150"></a></p> 
-<h2 align="center"><b>NewPipe</b></h2>
-<h4 align="center">A libre lightweight streaming front-end for Android.</h4>
-
-<p align="center"><a href="https://f-droid.org/packages/org.schabi.newpipe/"><img src="https://fdroid.gitlab.io/artwork/badge/get-it-on-en.svg" alt="Get it on F-Droid" width=206/></a></p>
+<p align="center"><a href="https://github.com/TeamNewPipe/NewPipe"><img src="/assets/new_pipe_icon_5.png" width="150"></a></p> 
+<h2 align="center"><b>NewPipe Fork</b></h2>
+<h4 align="center">Unofficial personal fork of NewPipe, maintained by <a href="https://github.com/JanDziaslo">JanDziaslo</a>.</h4>
 
 <p align="center">
-<a href="https://github.com/TeamNewPipe/NewPipe/releases" alt="GitHub NewPipe releases"><img src="https://img.shields.io/github/release/TeamNewPipe/NewPipe.svg" ></a>
-<a href="https://github.com/TeamNewPipe/NewPipe-nightly/releases" alt="GitHub NewPipe nightly releases"><img src="https://img.shields.io/github/release/TeamNewPipe/NewPipe-nightly.svg?labelColor=purple&label=dev%20nightly"></a>
 <a href="https://www.gnu.org/licenses/gpl-3.0" alt="License: GPLv3"><img src="https://img.shields.io/badge/License-GPL%20v3-blue.svg"></a>
-<a href="https://github.com/TeamNewPipe/NewPipe/actions" alt="Build Status"><img src="https://github.com/TeamNewPipe/NewPipe/actions/workflows/ci.yml/badge.svg?branch=dev&event=push"></a>
-<a href="https://hosted.weblate.org/engage/newpipe/" alt="Translation Status"><img src="https://hosted.weblate.org/widgets/newpipe/-/svg-badge.svg"></a>
-</p>
-
-<p align="center">
-<a href="https://web.libera.chat/#newpipe" alt="IRC channel: #newpipe"><img src="https://img.shields.io/badge/IRC%20chat-%23newpipe-brightgreen.svg"></a>
-<a href="https://matrix.to/#/#newpipe:matrix.newpipe-ev.de" alt="Matrix channel: #newpipe"><img src="https://img.shields.io/badge/Matrix%20chat-%23newpipe-blue"></a>
+<a href="https://github.com/JanDziaslo/NewPipe/actions/workflows/ci.yml" alt="Build Status"><img src="https://github.com/JanDziaslo/NewPipe/actions/workflows/ci.yml/badge.svg" ></a>
 </p>
 
 <hr>
-<p align="center"><a href="#screenshots">Screenshots</a> &bull; <a href="#supported-services">Supported Services</a> &bull; <a href="#description">Description</a> &bull; <a href="#features">Features</a> &bull; <a href="#installation-and-updates">Installation and updates</a> &bull; <a href="#contribution">Contribution</a> &bull; <a href="#donate">Donate</a> &bull; <a href="#license">License</a></p>
-<p align="center"><a href="https://newpipe.net">Website</a> &bull; <a href="https://newpipe.net/blog/">Blog</a> &bull; <a href="https://newpipe.net/FAQ/">FAQ</a> &bull; <a href="https://newpipe.net/press/">Press</a></p>
+<p align="center"><a href="#about-this-fork">About this fork</a> &bull; <a href="#screenshots">Screenshots</a> &bull; <a href="#supported-services">Supported Services</a> &bull; <a href="#description">Description</a> &bull; <a href="#installation-and-updates">Installation and updates</a> &bull; <a href="#license">License</a></p>
 <hr>
 
-*Read this document in other languages: [Deutsch](/doc/README.de.md), [English](/doc/README.md), [Español](/doc/README.es.md), [Français](/doc/README.fr.md), [हिन्दी](/doc/README.hi.md), [Italiano](/doc/README.it.md), [한국어](/doc/README.ko.md), [Português Brasil](/doc/README.pt_BR.md), [Português Portugal](/doc/README.pt_PT.md), [Polski](/doc/README.pl.md), [ਪੰਜਾਬੀ ](/doc/README.pa.md), [日本語](/doc/README.ja.md), [Română](/doc/README.ro.md), [Soomaali](/doc/README.so.md), [Türkçe](/doc/README.tr.md), [正體中文](/doc/README.zh_TW.md), [অসমীয়া](/doc/README.asm.md), [Српски](/doc/README.sr.md), [العربية](/doc/README.ar.md)* 
+## About this fork
 
 > [!warning]
-> <b>THIS APP IS IN BETA, SO YOU MAY ENCOUNTER BUGS. IF YOU DO, OPEN AN ISSUE IN OUR GITHUB REPOSITORY BY FILLING OUT THE ISSUE TEMPLATE.</b>
-> 
-> <b>PUTTING NEWPIPE, OR ANY FORK OF IT, INTO THE GOOGLE PLAY STORE VIOLATES THEIR TERMS AND CONDITIONS.</b>
+> **This is an unofficial fork made for personal use. It is NOT affiliated with, sponsored by, or endorsed by the NewPipe project, TeamNewPipe, or NewPipe e.V.**
 >
-> <b>"NewPipe" IS A REGISTERED WORD MARK SUBJECT TO [ITS TRADEMARK POLICY](https://newpipe-ev.de/policy/trademark/). INFRINGING APPLICATIONS WILL NOT BE TOLERATED.</b>
+> "NewPipe" is a registered word mark of NewPipe e.V. (see [its trademark policy](https://newpipe-ev.de/policy/trademark/)), and the NewPipe name and logo belong to the NewPipe project. They are used in this repository only to describe which upstream project this fork is based on — not to claim ownership of, or any connection to, the original project.
+>
+> The original project lives at **https://github.com/TeamNewPipe/NewPipe**. If you want the official app, get it there, from [newpipe.net](https://newpipe.net), or from F-Droid. Please report bugs in upstream functionality to the upstream tracker, not here. Only this fork's own changes (see below) are supported in this repository.
+
+This fork is periodically synced with upstream's `dev` branch and exists mainly for its maintainer's personal use. Upstream changes may be picked up with a delay, and fork-specific changes may occasionally be dropped when they conflict with upstream.
+
+### Differences from upstream
+
+- **SponsorBlock** — optional, off by default. When enabled in *Settings → Video and audio → SponsorBlock*, YouTube segments (sponsor, self-promo, interaction, intro, outro, …) are automatically skipped, shown as markers on the seek bar, and announced with a toast. Categories are configurable per type; segment data comes from the SponsorBlock server (`https://sponsor.ajay.app` by default, changeable in settings) using its privacy-preserving hash-prefix API.
+- **Personal release builds** — APKs built by GitHub Actions (`.github/workflows/build-release-apk.yml`), published as Releases in this repository when a `v*` tag is pushed. Signed with this fork's own key when configured, otherwise with the debug key of the `continuous` build type.
+
+Everything else is upstream NewPipe — see the upstream [website](https://newpipe.net), [blog](https://newpipe.net/blog/), [FAQ](https://newpipe.net/FAQ/) and [documentation](https://teamnewpipe.github.io/documentation/).
 
 ## Screenshots
 
@@ -48,7 +46,7 @@
 
 ### Supported Services
 
-NewPipe currently supports these services:
+The app currently supports these services:
 
 <!-- We link to the service websites separately to avoid people accidentally opening a website they didn't want to. -->
 * YouTube ([website](https://www.youtube.com/)) and YouTube Music ([website](https://music.youtube.com/)) ([wiki](https://en.wikipedia.org/wiki/YouTube))
@@ -56,12 +54,6 @@ NewPipe currently supports these services:
 * Bandcamp ([website](https://bandcamp.com/)) ([wiki](https://en.wikipedia.org/wiki/Bandcamp))
 * SoundCloud ([website](https://soundcloud.com/)) ([wiki](https://en.wikipedia.org/wiki/SoundCloud))
 * media.ccc.de ([website](https://media.ccc.de/)) ([wiki](https://en.wikipedia.org/wiki/Chaos_Computer_Club))
-
-As you can see, NewPipe supports multiple video and audio services. Though it started off with YouTube, other people have added more services over the years, making NewPipe more and more versatile!
-
-Partially due to circumstance, and partially due to its popularity, YouTube is the best supported out of these services. If you use or are familiar with any of these other services, please help us improve support for them! We're looking for maintainers for SoundCloud and PeerTube.
-
-If you intend to add a new service, please get in touch with us first! Our [docs](https://teamnewpipe.github.io/documentation/) provide more information on how a new service can be added to the app and to the [NewPipe Extractor](https://github.com/TeamNewPipe/NewPipeExtractor).
 
 ## Description
 
@@ -93,59 +85,37 @@ Also, since they are free and open source software, neither the app nor the Extr
 * Download videos/audios/subtitles (closed captions)
 * Open in Kodi
 * Watch/Block age-restricted material
-
-<!-- Hidden span to keep old links compatible. You should remove this span if you're translating the README into another language.-->
-<span id="updates"></span>
+* *(fork only)* Automatically skip SponsorBlock segments on YouTube (optional, off by default)
 
 ## Installation and updates
-You can install NewPipe using one of the following methods:
- 1. Add our custom repo to F-Droid and install it from there. The instructions are here: https://newpipe.net/FAQ/tutorials/install-add-fdroid-repo/
- 2. Download the APK from [GitHub Releases](https://github.com/TeamNewPipe/NewPipe/releases), [compare the signing key](#apk-info) and install it.
- 3. Update via F-Droid. This is the slowest method of getting updates, as F-Droid must recognize changes, build the APK itself, sign it, and then push the update to users.
- 4. Build a debug APK yourself. This is the fastest way to get new features on your device, but is much more complicated, so we recommend using one of the other methods.
- 5. If you're interested in a specific feature or bugfix provided in a Pull Request in this repo, you can also download its APK from within the PR. Read the PR description for instructions. The great thing about PR-specific APKs is that they're installed side-by-side the official app, so you don't have to worry about losing your data or messing anything up.
 
-We recommend method 1 for most users. APKs installed using method 1 or 2 are compatible with each other (meaning that if you installed NewPipe using either method 1 or 2, you can also update NewPipe using the other), but not with those installed using method 3. This is due to the same signing key (ours) being used for 1 and 2, but a different signing key (F-Droid's) being used for 3. Building a debug APK using method 4 excludes a key entirely. Signing keys help ensure that a user isn't tricked into installing a malicious update to an app. When using method 5, each APK is signed with a different random key supplied by GitHub Actions, so you cannot even update it. You will have to backup and restore the app data each time you wish to use a new APK.
+This fork is **not** available on F-Droid or in the Google Play Store (putting NewPipe, or any fork of it, into the Google Play Store violates their terms). Install it from this repository instead:
 
-In the meanwhile, if you want to switch sources for some reason (e.g. NewPipe's core functionality breaks and F-Droid doesn't have the latest update yet), we recommend following this procedure:
-1. Back up your data via Settings > Backup and Restore > Export Database so you keep your history, subscriptions, and playlists
-2. Uninstall NewPipe
-3. Download the APK from the new source and install it
-4. Import the data from step 1 via Settings > Backup and Restore > Import Database
+1. Download the APK from this fork's [GitHub Releases](https://github.com/JanDziaslo/NewPipe/releases), or build one with the *Build personal APK* action in this repo's Actions tab.
+2. Or build it yourself: `./gradlew assembleDebug` (debug-signed) or `./gradlew assembleRelease`.
+
+Signing keys: APKs from this fork are signed with this fork's own key (when configured in CI) or with a debug key — **not** with the official NewPipe signing key. The official fingerprint published by the NewPipe project therefore does not apply to this fork's builds. Because the signing key differs from the official app's, installing this fork over the official app (or vice versa) requires uninstalling first; export your data via *Settings → Backup and Restore → Export Database* beforehand and re-import it afterwards if you want to keep your history, subscriptions and playlists.
 
 > [!Note]
-> When you're importing a database into the official app, always make sure that it is the one you exported _from_ the official app. If you import a database exported from an APK other than the official app, it may break things. Such an action is unsupported, and you should only do so when you're absolutely certain you know what you're doing.
-
-### APK Info
-
-This is the SHA fingerprint of NewPipe's signing key to verify downloaded APKs which are signed by us. The fingerprint is also available on [NewPipe's website](https://newpipe.net#download). This is relevant for method 2.
-```
-CB:84:06:9B:D6:81:16:BA:FA:E5:EE:4E:E5:B0:8A:56:7A:A6:D8:98:40:4E:7C:B1:2F:9E:75:6D:F5:CF:5C:AB
-```
+> If you import a database exported from a different build variant, it may break things. Such actions are unsupported — only do so when you're absolutely certain you know what you're doing.
 
 ## Contribution
-Whether you have ideas, translations, design changes, code cleaning, or even major code changes, help is always welcome. The app gets better and better with each contribution, no matter how big or small! If you'd like to get involved, check our [contribution notes](/.github/CONTRIBUTING.md).
 
-<a href="https://hosted.weblate.org/engage/newpipe/">
-<img src="https://hosted.weblate.org/widgets/newpipe/-/287x66-grey.png" alt="Translation status" />
-</a>
+This is a personal fork: issues and pull requests here are handled on a best-effort basis and may be closed without explanation, especially if they only make sense upstream. For contributing to NewPipe itself, please go to the [upstream repository](https://github.com/TeamNewPipe/NewPipe) and follow its [contribution guidelines](https://github.com/TeamNewPipe/NewPipe/blob/dev/.github/CONTRIBUTING.md).
 
-## Donate
-If you like NewPipe, you're welcome to send a donation. We prefer Liberapay, as it is both open-source and non-profit. For further info on donating to NewPipe, please visit our [website](https://newpipe.net/donate).
+## Support the original project
 
-<table>
-  <tr>
-    <td><a href="https://liberapay.com/TeamNewPipe/"><img src="https://upload.wikimedia.org/wikipedia/commons/2/27/Liberapay_logo_v2_white-on-yellow.svg" alt="Liberapay" width="80px" ></a></td>
-    <td><a href="https://liberapay.com/TeamNewPipe/"><img src="/assets/liberapay_qr_code.png" alt="Visit NewPipe at liberapay.com" width="100px"></a></td>
-    <td><a href="https://liberapay.com/TeamNewPipe/donate"><img src="/assets/liberapay_donate_button.svg" alt="Donate via Liberapay" height="35px"></a></td>
-  </tr>
-</table>
+No donations go to this fork's maintainer. If you like NewPipe, support the people who actually develop it: donations to the upstream project are collected at [newpipe.net/donate](https://newpipe.net/donate) (TeamNewPipe on Liberapay).
 
 ## Privacy Policy
 
-The NewPipe project aims to provide a private, anonymous experience for using web-based media services. Therefore, the app does not collect any data without your consent. NewPipe's privacy policy explains in detail what data is sent and stored when you send a crash report, or leave a comment in our blog. You can find the document [here](https://newpipe.net/legal/privacy/).
+This fork inherits upstream NewPipe's privacy posture: the app does not collect your data without your consent; see upstream's [privacy policy](https://newpipe.net/legal/privacy/) for details.
+
+One fork-specific difference: when SponsorBlock is enabled (it is off by default), NewPipe sends a hash prefix of each watched YouTube video's ID to the configured SponsorBlock server (default `https://sponsor.ajay.app`) to fetch skip segments for it. See SponsorBlock's privacy policy: https://wiki.sponsor.ajay.app/w/Privacy_Policy
 
 ## License
 [![GNU GPLv3 Image](https://www.gnu.org/graphics/gplv3-127x51.png)](https://www.gnu.org/licenses/gpl-3.0.en.html)  
 
 NewPipe is Free Software: You can use, study, share, and improve it at will. Specifically you can redistribute and/or modify it under the terms of the [GNU General Public License](https://www.gnu.org/licenses/gpl.html) as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+
+This fork is distributed under the same GPL-3.0-or-later terms. The GPL covers the code; it does not grant any rights to the "NewPipe" name or logo, which remain trademarks of NewPipe e.V. / the NewPipe project (see [trademark policy](https://newpipe-ev.de/policy/trademark/)).

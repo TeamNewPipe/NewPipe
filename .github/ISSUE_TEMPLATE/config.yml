@@ -1,11 +1,11 @@
 blank_issues_enabled: false
 contact_links:
-  - name: ❓ Question
+  - name: ❓ Question (upstream project)
     url: https://github.com/TeamNewPipe/NewPipe/discussions/new?category=questions
-    about: Ask about anything NewPipe-related
+    about: Ask about anything NewPipe-related (upstream project, not this fork)
   - name: 💬 Matrix
     url: https://matrix.to/#/#newpipe:matrix.newpipe-ev.de
-    about: Chat with us via Matrix for quick Q/A
+    about: Chat with the upstream community via Matrix for quick Q/A
   - name: 💬 IRC
     url: https://web.libera.chat/#newpipe
-    about: Chat with us via IRC for quick Q/A
+    about: Chat with the upstream community via IRC for quick Q/A
