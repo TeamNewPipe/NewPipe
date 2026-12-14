@@ -8,6 +8,7 @@ import android.view.View;
 import android.widget.LinearLayout;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 
 import com.evernote.android.state.State;
@@ -38,6 +39,18 @@ public class DescriptionFragment extends BaseDescriptionFragment {
     protected Description getDescription() {
         return streamInfo.getDescription() != null ? streamInfo.getDescription()
                 : Description.EMPTY_DESCRIPTION;
+    }
+
+    @Nullable
+    @Override
+    protected Runnable getTimestampClickAction() {
+        return () -> {
+            final VideoDetailFragment parent =
+                    (VideoDetailFragment) getParentFragment();
+            if (parent != null) {
+                parent.scrollToTop();
+            }
+        };
     }
 
     @NonNull

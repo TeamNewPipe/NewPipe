@@ -2,7 +2,6 @@ package org.schabi.newpipe.ui.components.video.comment
 
 import android.content.res.Configuration
 import androidx.compose.animation.animateContentSize
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -53,13 +52,16 @@ import org.schabi.newpipe.util.NavigationHelper
 import org.schabi.newpipe.util.external_communication.copyToClipboardCallback
 import org.schabi.newpipe.util.image.ImageStrategy
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
-fun Comment(comment: CommentsInfoItem, onCommentAuthorOpened: () -> Unit) {
+fun Comment(
+    comment: CommentsInfoItem,
+    onCommentAuthorOpened: () -> Unit = {},
+    onTimestampClick: ((Int) -> Unit)? = null
+) {
     val context = LocalContext.current
     var isExpanded by rememberSaveable { mutableStateOf(false) }
     var showReplies by rememberSaveable { mutableStateOf(false) }
-    val parsedDescription = rememberParsedDescription(comment.commentText)
+    val parsedDescription = rememberParsedDescription(comment.commentText, onTimestampClick)
 
     Row(
         modifier = Modifier
@@ -197,7 +199,8 @@ fun Comment(comment: CommentsInfoItem, onCommentAuthorOpened: () -> Unit) {
         CommentRepliesDialog(
             parentComment = comment,
             onDismissRequest = { showReplies = false },
-            onCommentAuthorOpened = onCommentAuthorOpened
+            onCommentAuthorOpened = onCommentAuthorOpened,
+            onTimestampClick = onTimestampClick
         )
     }
 }

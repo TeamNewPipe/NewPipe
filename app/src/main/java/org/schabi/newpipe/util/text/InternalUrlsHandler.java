@@ -2,9 +2,10 @@ package org.schabi.newpipe.util.text;
 
 import android.content.Context;
 import android.content.Intent;
-import androidx.core.content.ContextCompat;
 
 import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
+
 import org.schabi.newpipe.extractor.NewPipe;
 import org.schabi.newpipe.extractor.StreamingService;
 import org.schabi.newpipe.extractor.exceptions.ExtractionException;
@@ -26,9 +27,9 @@ public final class InternalUrlsHandler {
      * Handle a YouTube timestamp description URL in NewPipe.
      * <p>
      * This method will check if the provided url is a YouTube timestamp description URL ({@code
-     * https://www.youtube.com/watch?v=}video_id{@code &t=}time_in_seconds). If yes, the popup
-     * player will be opened when the user will click on the timestamp in the video description,
-     * at the time and for the video indicated in the timestamp.
+     * https://www.youtube.com/watch?v=}video_id{@code &t=}time_in_seconds). If yes, the content
+     * will be played in the main player when the user will click on the timestamp in the video
+     * description, at the time and for the video indicated in the timestamp.
      *
      * @param context     the context to use
      * @param url         the URL to check if it can be handled
@@ -61,7 +62,7 @@ public final class InternalUrlsHandler {
         }
 
         if (linkType == StreamingService.LinkType.STREAM && seconds != -1) {
-            return playOnPopup(context, matchedUrl, service, seconds);
+            return playAtTimestamp(context, matchedUrl, service, seconds);
         } else {
             NavigationHelper.openRouterActivity(context, matchedUrl);
             return true;
@@ -69,18 +70,23 @@ public final class InternalUrlsHandler {
     }
 
     /**
-     * Play a content in the floating player.
+     * Starts playing a content in the main player, beginning at the given position.
+     * <p>
+     * A {@link NavigationHelper#getPlayerTimestampIntent} is sent to the player service, which
+     * will seek to the given position once the content is loaded.
      *
-     * @param context     the context to be used
-     * @param url         the URL of the content
-     * @param service     the service of the content
-     * @param seconds     the position in seconds at which the floating player will start
-     * @return true if the playback of the content has successfully started or false if not
+     * @param context the context used to start the player service
+     * @param url     the URL of the content
+     * @param service the streaming service the content belongs to
+     * @param seconds the position, in seconds, at which playback will start
+     * @return true if the URL was valid and the player service was started,
+     *         false if the URL could not be parsed. This does not guarantee
+     *         that playback actually begins.
      */
-    public static boolean playOnPopup(final Context context,
-                                      final String url,
-                                      @NonNull final StreamingService service,
-                                      final int seconds) {
+    public static boolean playAtTimestamp(final Context context,
+                                          final String url,
+                                          @NonNull final StreamingService service,
+                                          final int seconds) {
         final LinkHandlerFactory factory = service.getStreamLHFactory();
         final String cleanUrl;
 
