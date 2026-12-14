@@ -1525,4 +1525,20 @@
         <item>@string/image_quality_medium_key</item>
         <item>@string/image_quality_high_key</item>
     </string-array>
+    <!-- SponsorBlock -->
+    <string name="sponsorblock_enabled_key">sponsorblock_enabled</string>
+    <string name="sponsorblock_server_address_key">sponsorblock_server_address</string>
+    <string name="sponsorblock_server_address_default_value">https://sponsor.ajay.app</string>
+    <string name="sponsorblock_show_markers_key">sponsorblock_show_markers</string>
+    <string name="sponsorblock_privacy_acknowledged_key">sponsorblock_privacy_acknowledged</string>
+    <string name="sponsorblock_category_sponsor_key">sponsorblock_category_sponsor</string>
+    <string name="sponsorblock_category_selfpromo_key">sponsorblock_category_selfpromo</string>
+    <string name="sponsorblock_category_interaction_key">sponsorblock_category_interaction</string>
+    <string name="sponsorblock_category_intro_key">sponsorblock_category_intro</string>
+    <string name="sponsorblock_category_outro_key">sponsorblock_category_outro</string>
+    <string name="sponsorblock_category_music_offtopic_key">sponsorblock_category_music_offtopic</string>
+    <string name="sponsorblock_category_preview_key">sponsorblock_category_preview</string>
+    <string name="sponsorblock_category_upcoming_key">sponsorblock_category_upcoming</string>
+    <string name="sponsorblock_category_exclusive_access_key">sponsorblock_category_exclusive_access</string>
+    <string name="sponsorblock_category_poi_highlight_key">sponsorblock_category_poi_highlight</string>
 </resources>
