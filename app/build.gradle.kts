@@ -18,6 +18,8 @@ plugins {
     checkstyle
 }
 
+import java.util.Properties
+
 val gitWorkingBranch = providers.exec {
     commandLine("git", "rev-parse", "--abbrev-ref", "HEAD")
 }.standardOutput.asText.map { it.trim() }
@@ -30,6 +32,29 @@ val normalizedWorkingBranch = workingBranch
 kotlin {
     jvmToolchain(21)
 }
+
+// Personal-fork release signing: active only when a keystore is configured
+// via keystore.properties (gitignored) or the KEYSTORE_PATH / KEYSTORE_PASSWORD /
+// KEY_ALIAS / KEY_PASSWORD environment variables (used by CI secrets).
+// Without them, release builds stay unsigned and CI falls back to the
+// debug-signed continuous build type.
+val personalKeystoreProperties = Properties().apply {
+    val propertiesFile = rootProject.file("keystore.properties")
+    if (propertiesFile.exists()) {
+        propertiesFile.inputStream().use { load(it) }
+    }
+}
+
+fun personalSigningValue(propertyName: String, envName: String): String? =
+    providers.environmentVariable(envName).orNull?.takeIf { it.isNotBlank() }
+        ?: personalKeystoreProperties.getProperty(propertyName)?.takeIf { it.isNotBlank() }
+
+val personalStoreFilePath = personalSigningValue("store.file", "KEYSTORE_PATH")
+val personalStorePassword = personalSigningValue("store.password", "KEYSTORE_PASSWORD")
+val personalKeyAlias = personalSigningValue("key.alias", "KEY_ALIAS")
+val personalKeyPassword = personalSigningValue("key.password", "KEY_PASSWORD")
+val hasPersonalReleaseSigning = personalStoreFilePath != null && personalStorePassword != null &&
+    personalKeyAlias != null
 
 configure<ApplicationExtension> {
     compileSdk {
@@ -57,6 +82,17 @@ configure<ApplicationExtension> {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        if (hasPersonalReleaseSigning) {
+            create("personalRelease") {
+                storeFile = rootProject.file(personalStoreFilePath!!)
+                storePassword = personalStorePassword
+                keyAlias = personalKeyAlias
+                keyPassword = personalKeyPassword ?: personalStorePassword
+            }
+        }
+    }
+
     buildTypes {
         debug {
             isDebuggable = true
@@ -72,6 +108,9 @@ configure<ApplicationExtension> {
         }
 
         release {
+            if (hasPersonalReleaseSigning) {
+                signingConfig = signingConfigs.getByName("personalRelease")
+            }
             System.getProperty("packageSuffix")?.let { suffix ->
                 applicationIdSuffix = suffix
                 resValue("string", "app_name", "NewPipe $suffix")

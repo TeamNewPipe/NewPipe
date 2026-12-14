@@ -1,15 +1,29 @@
-name: "Build unsigned release APK on master"
+name: "Build personal APK"
+
+# Builds an installable APK from the selected branch (manual dispatch) or
+# from a `v*`/* tag push, and publishes it as a GitHub Release for tag pushes.
+#
+# Signing: if the KEYSTORE_BASE64 / KEY_ALIAS / KEYSTORE_PASSWORD secrets are
+# configured, the release build is signed with that stable keystore, so new
+# builds can be installed as updates. Without them it falls back to the
+# debug-signed "continuous" build (installable, but the signature changes
+# between CI runs, so updates require uninstalling first). See the secrets
+# list in the fork notes. No secrets are required to run this workflow.
 
 on:
   workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write # creating a GitHub Release on tag pushes
 
 jobs:
   release:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-        with:
-          ref: 'master'
 
       - uses: actions/setup-java@v5
         with:
@@ -17,22 +31,64 @@ jobs:
           java-version: '21'
           cache: 'gradle'
 
-      - name: "Build release APK"
-        run: ./gradlew assembleRelease --stacktrace
-
-      - name: "Rename APK"
+      - name: Decode signing keystore (if configured)
+        id: signing
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
-          VERSION_NAME="$(jq -r ".elements[0].versionName" "app/build/outputs/apk/release/output-metadata.json")"
-          echo "Version name: $VERSION_NAME" >> "$GITHUB_STEP_SUMMARY"
-          echo '```json' >> "$GITHUB_STEP_SUMMARY"
-          cat "app/build/outputs/apk/release/output-metadata.json" >> "$GITHUB_STEP_SUMMARY"
-          echo >> "$GITHUB_STEP_SUMMARY"
-          echo '```' >> "$GITHUB_STEP_SUMMARY"
-          # assume there is only one APK in that folder
-          mv app/build/outputs/apk/release/*.apk "app/build/outputs/apk/release/NewPipe_v$VERSION_NAME.apk"
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEY_ALIAS" ] || [ -z "$KEYSTORE_PASSWORD" ]; then
+            echo "No signing secrets configured - falling back to debug-signed continuous build."
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/personal-release.keystore"
+          {
+            echo "KEYSTORE_PATH=$RUNNER_TEMP/personal-release.keystore"
+            echo "KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD"
+            echo "KEY_ALIAS=$KEY_ALIAS"
+            echo "KEY_PASSWORD=${KEY_PASSWORD:-$KEYSTORE_PASSWORD}"
+          } >> "$GITHUB_ENV"
+          echo "configured=true" >> "$GITHUB_OUTPUT"
 
-      - name: "Upload APK"
+      - name: Build APK
+        env:
+          SIGNING_CONFIGURED: ${{ steps.signing.outputs.configured }}
+        run: |
+          if [ "$SIGNING_CONFIGURED" = "true" ]; then
+            ./gradlew assembleRelease --stacktrace
+          else
+            ./gradlew assembleContinuous --stacktrace
+          fi
+
+      - name: Prepare APK artifact
+        id: apk
+        run: |
+          APK_PATH="$(find app/build/outputs/apk -name '*.apk' | head -n 1)"
+          APK_DIR="$(dirname "$APK_PATH")"
+          VERSION_NAME="$(jq -r ".elements[0].versionName" "$APK_DIR/output-metadata.json")"
+          ARTIFACT="NewPipe-personal_v$VERSION_NAME.apk"
+          cp "$APK_PATH" "$ARTIFACT"
+          {
+            echo "Version name: $VERSION_NAME"
+            echo "Built from: ${{ github.ref_name }}"
+            echo "Signed: ${{ steps.signing.outputs.configured }}"
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "name=$ARTIFACT" >> "$GITHUB_OUTPUT"
+
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v7
         with:
           name: app
-          path: app/build/outputs/apk/release/*.apk
+          path: ${{ steps.apk.outputs.name }}
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "${{ steps.apk.outputs.name }}" \
+            --title "NewPipe personal $GITHUB_REF_NAME" \
+            --generate-notes

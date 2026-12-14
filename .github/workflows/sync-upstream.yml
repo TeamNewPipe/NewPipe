@@ -1,0 +1,55 @@
+name: "Sync with upstream"
+
+# Manual-only sync of this personal fork with TeamNewPipe/NewPipe.
+# Run it from the Actions tab with the "dev" branch selected: it merges
+# upstream/dev into this fork's dev branch and pushes. If the merge
+# conflicts (e.g. with fork-only changes), the job fails and leaves the
+# conflict state in the runner only - resolve it locally with:
+#   git remote add upstream https://github.com/TeamNewPipe/NewPipe.git
+#   git fetch upstream && git checkout dev && git merge upstream/dev
+# No schedule on purpose: upstream changes should be picked up deliberately,
+# after checking that the fork's own changes still build (CI runs right
+# after a successful sync push).
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write # push the sync merge to dev
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require the dev branch
+        if: github.ref_name != 'dev'
+        run: |
+          echo "::error::Run this workflow from the 'dev' branch (got: ${{ github.ref_name }})."
+          exit 1
+
+      - uses: actions/checkout@v6
+        with:
+          ref: dev
+          fetch-depth: 0
+
+      - name: Merge upstream/dev into dev
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add upstream https://github.com/TeamNewPipe/NewPipe.git
+          git fetch --no-tags upstream dev
+          if git merge --no-ff upstream/dev -m "Sync with upstream TeamNewPipe/NewPipe dev"; then
+            git push origin dev
+          else
+            echo "::error::Merge of upstream/dev into dev produced conflicts."
+            echo "Resolve locally: git fetch upstream && git checkout dev && git merge upstream/dev"
+            exit 1
+          fi
+
+      - name: Trigger CI on the synced dev
+        # Pushes made with GITHUB_TOKEN do not trigger workflows, but
+        # workflow_dispatch events created via the API do.
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run ci.yml --ref dev

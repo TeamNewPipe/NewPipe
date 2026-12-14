@@ -1,5 +1,8 @@
 .gradle/
 local.properties
+keystore.properties
+*.keystore
+*.jks
 .DS_Store
 **/build/
 !src/**/build/
