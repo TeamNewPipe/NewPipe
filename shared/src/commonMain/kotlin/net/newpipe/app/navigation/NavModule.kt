@@ -22,6 +22,7 @@ import net.newpipe.app.screen.settings.PeertubeInstanceSettingsScreen
 import net.newpipe.app.screen.settings.PlayerNotificationSettingsScreen
 import net.newpipe.app.screen.settings.PlayerSettingsScreen
 import net.newpipe.app.screen.settings.SettingsHomeScreen
+import net.newpipe.app.screen.settings.SettingsSearchScreen
 import net.newpipe.app.screen.settings.UpdateSettingsScreen
 import net.newpipe.app.screen.settings.VideoAudioSettingsScreen
 import org.koin.core.annotation.KoinExperimentalAPI
@@ -98,6 +99,10 @@ fun navModule() = module {
     navigation<Destination.MainPageContentSettings> {
         MainPageContentSettingsScreen()
     }
+
+    navigation<Destination.SettingsSearch> {
+        SettingsSearchScreen()
+    }
 }
 
 /**
@@ -114,6 +119,13 @@ class Navigator(
      * Navigates to the given destination
      */
     fun navigateTo(destination: Destination) = backstack.add(destination)
+
+    /**
+     * Navigates to the given destination, which takes the place of the current one in the backstack
+     */
+    fun replaceCurrent(destination: Destination) {
+        backstack[backstack.lastIndex] = destination
+    }
 
     /**
      * Navigates to the previous entry in the backstack

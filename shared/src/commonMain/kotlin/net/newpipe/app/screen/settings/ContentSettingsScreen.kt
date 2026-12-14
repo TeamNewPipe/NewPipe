@@ -26,14 +26,20 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.launch
 import net.newpipe.app.composable.ListPreference
 import net.newpipe.app.composable.ListPreferenceEntry
 import net.newpipe.app.composable.MultiSelectListPreference
+import net.newpipe.app.composable.OptionLabel
 import net.newpipe.app.composable.PreferenceCategoryTitle
 import net.newpipe.app.composable.PreferenceRow
+import net.newpipe.app.composable.SettingOption
 import net.newpipe.app.composable.SwitchPreference
 import net.newpipe.app.composable.TopAppBar
+import net.newpipe.app.composable.durationLabel
+import net.newpipe.app.composable.toEntries
 import net.newpipe.app.navigation.Destination
 import net.newpipe.app.navigation.LocalNavigator
 import net.newpipe.app.navigation.Navigator
@@ -118,9 +124,31 @@ import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 
-private const val SECONDS_PER_MINUTE = 60
-private const val SECONDS_PER_HOUR = 3_600
-private const val SECONDS_PER_DAY = 86_400
+internal val CHANNEL_TAB_OPTIONS = ChannelTab.entries.map { tab -> SettingOption(tab.showKey, tab.title) }
+
+internal val FEED_FETCH_CHANNEL_TAB_OPTIONS = ChannelTab.entries.mapNotNull { tab ->
+    tab.fetchKey?.let { key -> SettingOption(key, tab.title) }
+}
+
+internal val SEARCH_SUGGESTION_OPTIONS = listOf(
+    SettingOption(SEARCH_SUGGESTIONS_LOCAL, Res.string.local_search_suggestions),
+    SettingOption(SEARCH_SUGGESTIONS_REMOTE, Res.string.remote_search_suggestions)
+)
+
+internal val IMAGE_QUALITY_OPTIONS = listOf(
+    SettingOption(IMAGE_QUALITY_NONE, Res.string.image_quality_none),
+    SettingOption(IMAGE_QUALITY_LOW, Res.string.image_quality_low),
+    SettingOption(IMAGE_QUALITY_MEDIUM, Res.string.image_quality_medium),
+    SettingOption(IMAGE_QUALITY_HIGH, Res.string.image_quality_high)
+)
+
+internal val FEED_UPDATE_THRESHOLD_OPTIONS = FEED_UPDATE_THRESHOLDS.map { value ->
+    val label = when (val duration = value.toInt().seconds) {
+        Duration.ZERO -> OptionLabel.Resource(Res.string.feed_update_threshold_option_always_update)
+        else -> durationLabel(duration)
+    }
+    SettingOption(value, label)
+}
 
 @Composable
 fun ContentSettingsScreen(
@@ -262,31 +290,11 @@ fun ContentSettingsScreenContent(
         Res.array.country_codes,
         Res.array.country_names
     )
-    val channelTabEntries = ChannelTab.entries.map { tab ->
-        ListPreferenceEntry(tab.showKey, stringResource(tab.title))
-    }
-    val feedFetchChannelTabEntries = ChannelTab.entries.mapNotNull { tab ->
-        tab.fetchKey?.let { key -> ListPreferenceEntry(key, stringResource(tab.title)) }
-    }
-    val searchSuggestionEntries = listOf(
-        ListPreferenceEntry(
-            SEARCH_SUGGESTIONS_LOCAL,
-            stringResource(Res.string.local_search_suggestions)
-        ),
-        ListPreferenceEntry(
-            SEARCH_SUGGESTIONS_REMOTE,
-            stringResource(Res.string.remote_search_suggestions)
-        )
-    )
-    val imageQualityEntries = listOf(
-        ListPreferenceEntry(IMAGE_QUALITY_NONE, stringResource(Res.string.image_quality_none)),
-        ListPreferenceEntry(IMAGE_QUALITY_LOW, stringResource(Res.string.image_quality_low)),
-        ListPreferenceEntry(IMAGE_QUALITY_MEDIUM, stringResource(Res.string.image_quality_medium)),
-        ListPreferenceEntry(IMAGE_QUALITY_HIGH, stringResource(Res.string.image_quality_high))
-    )
-    val feedUpdateThresholdEntries = FEED_UPDATE_THRESHOLDS.map { seconds ->
-        ListPreferenceEntry(seconds, feedUpdateThresholdLabel(seconds.toInt()))
-    }
+    val channelTabEntries = CHANNEL_TAB_OPTIONS.toEntries()
+    val feedFetchChannelTabEntries = FEED_FETCH_CHANNEL_TAB_OPTIONS.toEntries()
+    val searchSuggestionEntries = SEARCH_SUGGESTION_OPTIONS.toEntries()
+    val imageQualityEntries = IMAGE_QUALITY_OPTIONS.toEntries()
+    val feedUpdateThresholdEntries = FEED_UPDATE_THRESHOLD_OPTIONS.toEntries()
 
     fun selectedTitle(entries: List<ListPreferenceEntry>, value: String) = entries.firstOrNull { it.value == value }?.title.orEmpty()
 
@@ -444,30 +452,6 @@ private fun localeEntries(
 ): List<ListPreferenceEntry> = listOf(ListPreferenceEntry(DEFAULT_LOCALIZATION, systemDefault)) +
     stringArrayResource(codes).zip(stringArrayResource(names), ::ListPreferenceEntry)
 
-/**
- * Names a feed update threshold by its largest whole unit, as the old DurationListPreference did.
- */
-@Composable
-private fun feedUpdateThresholdLabel(seconds: Int): String = when {
-    seconds <= 0 -> stringResource(Res.string.feed_update_threshold_option_always_update)
-
-    seconds >= SECONDS_PER_DAY -> {
-        val days = seconds / SECONDS_PER_DAY
-        pluralStringResource(Res.plurals.days, days, days)
-    }
-
-    seconds >= SECONDS_PER_HOUR -> {
-        val hours = seconds / SECONDS_PER_HOUR
-        pluralStringResource(Res.plurals.hours, hours, hours)
-    }
-
-    seconds >= SECONDS_PER_MINUTE -> {
-        val minutes = seconds / SECONDS_PER_MINUTE
-        pluralStringResource(Res.plurals.minutes, minutes, minutes)
-    }
-
-    else -> pluralStringResource(Res.plurals.seconds, seconds, seconds)
-}
 
 @PreviewWrapper(ThemePreviewProvider::class)
 @PreviewLightDark

@@ -12,15 +12,20 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import net.newpipe.app.composable.ListPreference
-import net.newpipe.app.composable.ListPreferenceEntry
+import net.newpipe.app.composable.OptionLabel
+import net.newpipe.app.composable.SettingOption
 import net.newpipe.app.composable.SwitchPreference
+import net.newpipe.app.composable.toEntries
+import net.newpipe.app.navigation.Destination
 import net.newpipe.app.preferences.ExoPlayerPreferences.DEFAULT_ALWAYS_USE_SET_OUTPUT_SURFACE_WORKAROUND
 import net.newpipe.app.preferences.ExoPlayerPreferences.DEFAULT_DISABLE_MEDIA_TUNNELING
 import net.newpipe.app.preferences.ExoPlayerPreferences.DEFAULT_PROGRESSIVE_LOAD_INTERVAL
 import net.newpipe.app.preferences.ExoPlayerPreferences.DEFAULT_USE_EXOPLAYER_DECODER_FALLBACK
+import net.newpipe.app.preferences.ExoPlayerPreferences.KEY_PROGRESSIVE_LOAD_INTERVAL
 import net.newpipe.app.preferences.ExoPlayerPreferences.PROGRESSIVE_LOAD_INTERVALS
 import net.newpipe.app.preferences.ExoPlayerPreferences.PROGRESSIVE_LOAD_INTERVAL_EXOPLAYER_DEFAULT
 import net.newpipe.app.preview.ThemePreviewProvider
+import net.newpipe.app.screen.settings.model.SearchableSetting
 import net.newpipe.app.viewmodel.settings.PlayerSettingsViewModel
 import newpipe.shared.generated.resources.Res
 import newpipe.shared.generated.resources.always_use_exoplayer_set_output_surface_workaround_summary
@@ -31,10 +36,61 @@ import newpipe.shared.generated.resources.disable_media_tunneling_title
 import newpipe.shared.generated.resources.progressive_load_interval_exoplayer_default
 import newpipe.shared.generated.resources.progressive_load_interval_summary
 import newpipe.shared.generated.resources.progressive_load_interval_title
+import newpipe.shared.generated.resources.settings_category_exoplayer_summary
+import newpipe.shared.generated.resources.settings_category_exoplayer_title
+import newpipe.shared.generated.resources.settings_category_video_audio_title
 import newpipe.shared.generated.resources.use_exoplayer_decoder_fallback_summary
 import newpipe.shared.generated.resources.use_exoplayer_decoder_fallback_title
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
+
+private val PROGRESSIVE_LOAD_INTERVAL_OPTIONS = PROGRESSIVE_LOAD_INTERVALS.map { value ->
+    when (value) {
+        PROGRESSIVE_LOAD_INTERVAL_EXOPLAYER_DEFAULT -> {
+            SettingOption(value, Res.string.progressive_load_interval_exoplayer_default)
+        }
+
+        else -> SettingOption(value, OptionLabel.Text("$value KiB"))
+    }
+}
+
+private val EXOPLAYER_BREADCRUMBS = listOf(Res.string.settings_category_exoplayer_title)
+
+internal val EXOPLAYER_SEARCHABLE_SETTINGS = listOf(
+    SearchableSetting(
+        title = Res.string.settings_category_exoplayer_title,
+        destination = Destination.VideoAudioSettings,
+        breadcrumbs = listOf(Res.string.settings_category_video_audio_title),
+        summary = Res.string.settings_category_exoplayer_summary
+    ),
+    SearchableSetting(
+        title = Res.string.progressive_load_interval_title,
+        destination = Destination.PlayerSettings,
+        breadcrumbs = EXOPLAYER_BREADCRUMBS,
+        summary = Res.string.progressive_load_interval_summary,
+        options = PROGRESSIVE_LOAD_INTERVAL_OPTIONS,
+        valueKey = KEY_PROGRESSIVE_LOAD_INTERVAL,
+        defaultValue = DEFAULT_PROGRESSIVE_LOAD_INTERVAL
+    ),
+    SearchableSetting(
+        title = Res.string.use_exoplayer_decoder_fallback_title,
+        destination = Destination.PlayerSettings,
+        breadcrumbs = EXOPLAYER_BREADCRUMBS,
+        summary = Res.string.use_exoplayer_decoder_fallback_summary
+    ),
+    SearchableSetting(
+        title = Res.string.disable_media_tunneling_title,
+        destination = Destination.PlayerSettings,
+        breadcrumbs = EXOPLAYER_BREADCRUMBS,
+        summary = Res.string.disable_media_tunneling_summary
+    ),
+    SearchableSetting(
+        title = Res.string.always_use_exoplayer_set_output_surface_workaround_title,
+        destination = Destination.PlayerSettings,
+        breadcrumbs = EXOPLAYER_BREADCRUMBS,
+        summary = Res.string.always_use_exoplayer_set_output_surface_workaround_summary
+    )
+)
 
 @Composable
 fun ExoPlayerSettingsSections(viewModel: PlayerSettingsViewModel = koinViewModel()) {
@@ -73,18 +129,7 @@ fun ExoPlayerSettingsSectionsContent(
     onDisableMediaTunnelingChange: (Boolean) -> Unit = {},
     onAlwaysUseSetOutputSurfaceWorkaroundChange: (Boolean) -> Unit = {}
 ) {
-    val exoPlayerDefaultLabel =
-        stringResource(Res.string.progressive_load_interval_exoplayer_default)
-
-    val loadIntervalEntries = PROGRESSIVE_LOAD_INTERVALS.map { value ->
-        ListPreferenceEntry(
-            value = value,
-            title = when (value) {
-                PROGRESSIVE_LOAD_INTERVAL_EXOPLAYER_DEFAULT -> exoPlayerDefaultLabel
-                else -> "$value KiB"
-            }
-        )
-    }
+    val loadIntervalEntries = PROGRESSIVE_LOAD_INTERVAL_OPTIONS.toEntries()
     val selectedLoadIntervalTitle = loadIntervalEntries
         .firstOrNull { it.value == progressiveLoadInterval }
         ?.title

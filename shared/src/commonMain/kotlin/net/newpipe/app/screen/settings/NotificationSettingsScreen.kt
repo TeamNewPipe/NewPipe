@@ -31,11 +31,12 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlin.time.Duration.Companion.seconds
 import net.newpipe.app.composable.ListPreference
-import net.newpipe.app.composable.ListPreferenceEntry
 import net.newpipe.app.composable.PreferenceRow
+import net.newpipe.app.composable.SettingOption
 import net.newpipe.app.composable.SwitchPreference
 import net.newpipe.app.composable.TopAppBar
-import net.newpipe.app.composable.localizedDuration
+import net.newpipe.app.composable.durationLabel
+import net.newpipe.app.composable.toEntries
 import net.newpipe.app.model.ChannelNotificationCount
 import net.newpipe.app.navigation.Destination
 import net.newpipe.app.navigation.LocalNavigator
@@ -65,6 +66,15 @@ import newpipe.shared.generated.resources.wifi_only
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
+
+internal val STREAMS_NOTIFICATIONS_INTERVAL_OPTIONS = STREAMS_NOTIFICATIONS_INTERVALS.map { value ->
+    SettingOption(value, durationLabel(value.toInt().seconds))
+}
+
+internal val STREAMS_NOTIFICATIONS_NETWORK_OPTIONS = listOf(
+    SettingOption(NETWORK_ANY, Res.string.any_network),
+    SettingOption(NETWORK_WIFI, Res.string.wifi_only)
+)
 
 @Composable
 fun NotificationSettingsScreen(
@@ -140,13 +150,8 @@ fun NotificationSettingsScreenContent(
         }
     }
 
-    val intervalEntries = STREAMS_NOTIFICATIONS_INTERVALS.map { seconds ->
-        ListPreferenceEntry(seconds, localizedDuration(seconds.toInt().seconds))
-    }
-    val networkEntries = listOf(
-        ListPreferenceEntry(NETWORK_ANY, stringResource(Res.string.any_network)),
-        ListPreferenceEntry(NETWORK_WIFI, stringResource(Res.string.wifi_only))
-    )
+    val intervalEntries = STREAMS_NOTIFICATIONS_INTERVAL_OPTIONS.toEntries()
+    val networkEntries = STREAMS_NOTIFICATIONS_NETWORK_OPTIONS.toEntries()
 
     // Before Android 13 the player notification is blocked together with all other notifications
     val playerNotificationEnabled = deviceNotificationsEnabled || isPlayerNotificationExempt
