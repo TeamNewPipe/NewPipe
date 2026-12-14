@@ -414,6 +414,9 @@ public abstract class VideoPlayerUi extends PlayerUi implements SeekBar.OnSeekBa
         // Set repeat button to the correct UI state
         setRepeatButton(player.getExoPlayer().getRepeatMode());
 
+        // A newly created UI (e.g. after switching main/popup mid-playback)
+        // does not get onMetadataChanged(), so push the segments directly.
+        onSponsorBlockSegmentsChanged(player.getSponsorBlockSegments());
     }
 
     public abstract void removeViewFromParent();

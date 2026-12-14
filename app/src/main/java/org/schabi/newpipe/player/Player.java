@@ -2013,6 +2013,15 @@ public final class Player implements PlaybackListener, Listener {
                 }, error -> Log.w(TAG, "Failed to load SponsorBlock segments", error)));
     }
 
+    /**
+     * @return the SponsorBlock segments loaded for the current stream, sorted
+     *         by start time; empty if none are loaded
+     */
+    @NonNull
+    public List<SponsorSegment> getSponsorBlockSegments() {
+        return sponsorBlockController.getCurrentSegments();
+    }
+
     private void maybeSkipSponsorBlockSegment() {
         if (exoPlayerIsNull() || !SponsorBlockPreferences.isEnabled(context)
                 || sponsorBlockController.getCurrentSegments().isEmpty()) {
