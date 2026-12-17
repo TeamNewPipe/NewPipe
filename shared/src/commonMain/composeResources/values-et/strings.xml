@@ -48,4 +48,12 @@
     <string name="night_theme_available">See valik on kasutusel vaid siis, kui kujunduseks on %1$s</string>
     <string name="select_night_theme_toast">Võid alljärgnevast valida sulle sobivaima öise kujunduse</string>
     <string name="show_hold_to_append_title">Näita „Lisamiseks hoia“ soovitust</string>
+    <string name="list_view_mode">Loendivaate režiim</string>
+    <string name="tablet_mode_title">Tahvelarvuti režiim</string>
+    <string name="default_video_format_title">Vaikimisi videovorming</string>
+    <string name="default_audio_format_title">Vaikimisi helivorming</string>
+    <string name="prefer_original_audio_title">Eelista algset helivormingut</string>
+    <string name="prefer_original_audio_summary">Sõltumata keelest eelista algset heliriba</string>
+    <string name="image_quality_title">Pildikvaliteet</string>
+    <string name="notification_action_1_title">Teine tegevusnupp</string>
 </resources>
