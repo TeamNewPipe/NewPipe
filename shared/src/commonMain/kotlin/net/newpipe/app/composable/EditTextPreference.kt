@@ -11,6 +11,7 @@ import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ListItem
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
@@ -57,6 +58,7 @@ fun EditTextPreference(
 
     ListItem(
         modifier = modifier
+            .preferenceHighlight(title, MaterialTheme.colorScheme.primary)
             .alpha(if (enabled) 1f else DISABLED_ALPHA)
             .clickable(enabled = enabled) { showDialog = true },
         headlineContent = { Text(text = title) },

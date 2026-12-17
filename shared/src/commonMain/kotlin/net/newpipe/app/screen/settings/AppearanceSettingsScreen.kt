@@ -5,6 +5,7 @@
 
 package net.newpipe.app.screen.settings
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -15,7 +16,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -26,15 +26,16 @@ import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
 import net.newpipe.app.composable.ListPreference
-import net.newpipe.app.composable.ListPreferenceEntry
 import net.newpipe.app.composable.PreferenceRow
+import net.newpipe.app.composable.SettingOption
 import net.newpipe.app.composable.SwitchPreference
 import net.newpipe.app.composable.TopAppBar
+import net.newpipe.app.composable.toEntries
 import net.newpipe.app.navigation.LocalNavigator
 import net.newpipe.app.navigation.Navigator
 import net.newpipe.app.platform.AppearanceActions
-import net.newpipe.app.preview.ThemePreviewProvider
 import net.newpipe.app.preferences.AppearancePreferences
+import net.newpipe.app.preview.ThemePreviewProvider
 import net.newpipe.app.viewmodel.settings.AppearanceSettingsViewModel
 import newpipe.shared.generated.resources.Res
 import newpipe.shared.generated.resources.auto
@@ -64,6 +65,31 @@ import newpipe.shared.generated.resources.theme_title
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
+
+internal val THEME_OPTIONS = listOf(
+    SettingOption(AppearancePreferences.THEME_LIGHT, Res.string.light_theme_title),
+    SettingOption(AppearancePreferences.THEME_DARK, Res.string.dark_theme_title),
+    SettingOption(AppearancePreferences.THEME_BLACK, Res.string.black_theme_title),
+    SettingOption(AppearancePreferences.THEME_AUTO_DEVICE, Res.string.auto_device_theme_title)
+)
+
+internal val NIGHT_THEME_OPTIONS = listOf(
+    SettingOption(AppearancePreferences.THEME_DARK, Res.string.dark_theme_title),
+    SettingOption(AppearancePreferences.THEME_BLACK, Res.string.black_theme_title)
+)
+
+internal val TABLET_MODE_OPTIONS = listOf(
+    SettingOption(AppearancePreferences.TABLET_MODE_AUTO, Res.string.auto),
+    SettingOption(AppearancePreferences.TABLET_MODE_ON, Res.string.on),
+    SettingOption(AppearancePreferences.TABLET_MODE_OFF, Res.string.off)
+)
+
+internal val LIST_VIEW_MODE_OPTIONS = listOf(
+    SettingOption(AppearancePreferences.LIST_VIEW_AUTO, Res.string.auto),
+    SettingOption(AppearancePreferences.LIST_VIEW_LIST, Res.string.list),
+    SettingOption(AppearancePreferences.LIST_VIEW_GRID, Res.string.grid),
+    SettingOption(AppearancePreferences.LIST_VIEW_CARD, Res.string.card)
+)
 
 @Composable
 fun AppearanceSettingsScreen(
@@ -120,27 +146,10 @@ fun AppearanceSettingsScreenContent(
     val snackbarHostState = remember { SnackbarHostState() }
     val selectNightThemeMessage = stringResource(Res.string.select_night_theme_toast)
 
-    val themeEntries = listOf(
-        ListPreferenceEntry(AppearancePreferences.THEME_LIGHT, stringResource(Res.string.light_theme_title)),
-        ListPreferenceEntry(AppearancePreferences.THEME_DARK, stringResource(Res.string.dark_theme_title)),
-        ListPreferenceEntry(AppearancePreferences.THEME_BLACK, stringResource(Res.string.black_theme_title)),
-        ListPreferenceEntry(AppearancePreferences.THEME_AUTO_DEVICE, stringResource(Res.string.auto_device_theme_title))
-    )
-    val nightThemeEntries = listOf(
-        ListPreferenceEntry(AppearancePreferences.THEME_DARK, stringResource(Res.string.dark_theme_title)),
-        ListPreferenceEntry(AppearancePreferences.THEME_BLACK, stringResource(Res.string.black_theme_title))
-    )
-    val tabletModeEntries = listOf(
-        ListPreferenceEntry(AppearancePreferences.TABLET_MODE_AUTO, stringResource(Res.string.auto)),
-        ListPreferenceEntry(AppearancePreferences.TABLET_MODE_ON, stringResource(Res.string.on)),
-        ListPreferenceEntry(AppearancePreferences.TABLET_MODE_OFF, stringResource(Res.string.off))
-    )
-    val listViewModeEntries = listOf(
-        ListPreferenceEntry(AppearancePreferences.LIST_VIEW_AUTO, stringResource(Res.string.auto)),
-        ListPreferenceEntry(AppearancePreferences.LIST_VIEW_LIST, stringResource(Res.string.list)),
-        ListPreferenceEntry(AppearancePreferences.LIST_VIEW_GRID, stringResource(Res.string.grid)),
-        ListPreferenceEntry(AppearancePreferences.LIST_VIEW_CARD, stringResource(Res.string.card))
-    )
+    val themeEntries = THEME_OPTIONS.toEntries()
+    val nightThemeEntries = NIGHT_THEME_OPTIONS.toEntries()
+    val tabletModeEntries = TABLET_MODE_OPTIONS.toEntries()
+    val listViewModeEntries = LIST_VIEW_MODE_OPTIONS.toEntries()
 
     val nightThemeEnabled = theme == AppearancePreferences.THEME_AUTO_DEVICE
     val nightThemeSummary = if (nightThemeEnabled) {

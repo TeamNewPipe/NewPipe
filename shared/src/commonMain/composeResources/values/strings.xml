@@ -38,6 +38,8 @@
     <!-- SettingsHomeScreen -->
     <string name="settings">Settings</string>
     <string name="search">Search</string>
+    <string name="clear">Clear</string>
+    <string name="search_no_results">No results</string>
     <string name="content">Content</string>
     <string name="notifications">Notifications</string>
     <string name="settings_category_video_audio_title">Video and audio</string>
