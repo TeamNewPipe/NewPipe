@@ -122,8 +122,8 @@
     <string name="channel_unsubscribed">Inscrição cancelada</string>
     <string name="subscription_change_failed">Não foi possível alterar a inscrição</string>
     <string name="subscription_update_failed">Não foi possível atualizar a inscrição</string>
-    <string name="tab_subscriptions">Inscrições</string>
-    <string name="fragment_feed_title">Novidades</string>
+    <string name="tab_subscriptions">Assinaturas</string>
+    <string name="fragment_feed_title">O que há de novo</string>
     <string name="resume_on_audio_focus_gain_title">Retomar reprodução</string>
     <string name="resume_on_audio_focus_gain_summary">Continuar reproduzindo após interrupções (por exemplo, ligações)</string>
     <string name="enable_search_history_title">Histórico de buscas</string>
@@ -161,14 +161,14 @@
     <string name="delete_item_search_history">Deseja excluir este item do histórico de busca?</string>
     <string name="main_page_content">Conteúdo da página principal</string>
     <string name="blank_page_summary">Página em branco</string>
-    <string name="kiosk_page_summary">Página do Kiosk</string>
+    <string name="kiosk_page_summary">Página do quiosque</string>
     <string name="channel_page_summary">Página do canal</string>
     <string name="select_a_channel">Selecione um canal</string>
-    <string name="no_channel_subscribed_yet">Nenhuma inscrição ainda</string>
-    <string name="select_a_kiosk">Selecione um Kiosk</string>
-    <string name="trending">Em Alta</string>
+    <string name="no_channel_subscribed_yet">Ainda não há inscrições no canal</string>
+    <string name="select_a_kiosk">Selecione um quiosque</string>
+    <string name="trending">Tendências</string>
     <string name="top_50">Top 50</string>
-    <string name="new_and_hot">Novos e tendências</string>
+    <string name="new_and_hot">Novo e em alta</string>
     <string name="show_hold_to_append_title">Mostrar dica \"Segure para pôr na fila\"</string>
     <string name="show_hold_to_append_summary">Mostra dica ao tocar no botão segundo plano ou popup em \"Detalhes:\" do vídeo</string>
     <string name="play_all">Reproduzir tudo</string>
@@ -213,7 +213,7 @@
     <string name="override_current_data">Isso substituirá sua configuração atual.</string>
     <string name="controls_download_desc">Salvar arquivo para reprodução sem internet</string>
     <string name="show_info">Mostrar informações</string>
-    <string name="tab_bookmarks">Playlists favoritas</string>
+    <string name="tab_bookmarks">Listas de reprodução marcadas</string>
     <string name="controls_add_to_playlist_title">Adicionar a</string>
     <string name="detail_drag_description">Arraste para ordenar</string>
     <string name="create">Criar</string>
@@ -320,7 +320,7 @@
     <string name="app_update_notification_channel_description">Notificações para novas versões do NewPipe</string>
     <string name="download_to_sdcard_error_title">Armazenamento externo indisponível</string>
     <string name="download_to_sdcard_error_message">Não é possível fazer download para um cartão SD externo. Redefinir o local da pasta de download?</string>
-    <string name="saved_tabs_invalid_json">Não foi possível carregar as guias salvas, portanto, usamos as guias padrão</string>
+    <string name="saved_tabs_invalid_json">Não foi possível ler as guias salvas, portanto, use as guias padrão</string>
     <string name="restore_defaults">Restaurar padrões</string>
     <string name="restore_defaults_confirmation">Você deseja restaurar os padrões?</string>
     <string name="subscribers_count_not_available">Número de inscritos indisponível</string>
@@ -393,7 +393,7 @@
     <string name="clear_playback_states_summary">Exclui todas as posições de reprodução</string>
     <string name="delete_playback_states_alert">Excluir todas as posições de reprodução?</string>
     <string name="drawer_header_description">Alternar serviço, atualmente selecionado:</string>
-    <string name="default_kiosk_page_summary">Kiosk padrão</string>
+    <string name="default_kiosk_page_summary">Quiosque padrão</string>
     <string name="no_one_watching">Ninguém está assistindo</string>
     <plurals name="watching">
         <item quantity="one">%s assistindo</item>
@@ -417,7 +417,7 @@
     <string name="peertube_instance_add_exists">A instância já existe</string>
     <string name="local">Local</string>
     <string name="recently_added">Adicionado recentemente</string>
-    <string name="most_liked">Mais curtidos</string>
+    <string name="most_liked">Mais curtido</string>
     <string name="playlist_no_uploader">Gerado automaticamente (nenhum carregador encontrado)</string>
     <string name="recovering">recuperando</string>
     <string name="error_download_resource_gone">O download não pôde ser recuperado</string>
@@ -453,7 +453,7 @@
         <item quantity="many">%d dias</item>
         <item quantity="other">%d dias</item>
     </plurals>
-    <string name="feed_groups_header_title">Grupo de canais</string>
+    <string name="feed_groups_header_title">Grupos de canais</string>
     <string name="feed_oldest_subscription_update">Última atualização do feed: %s</string>
     <string name="feed_subscription_not_loaded_count">Não carregado: %d</string>
     <string name="feed_notification_loading">Carregando feed…</string>
@@ -496,9 +496,9 @@
     <string name="detail_sub_channel_thumbnail_view_description">Foto de perfil do canal</string>
     <string name="feed_group_show_only_ungrouped_subscriptions">Mostrar apenas inscrições não agrupadas</string>
     <string name="search_showing_result_for">Mostrando resultados para: %s</string>
-    <string name="no_playlist_bookmarked_yet">Ainda não há playlist favoritas</string>
-    <string name="playlist_page_summary">Página da playlist</string>
-    <string name="select_a_playlist">Selecione uma playlist</string>
+    <string name="no_playlist_bookmarked_yet">Ainda não há marcadores de playlist</string>
+    <string name="playlist_page_summary">Página da lista de reprodução</string>
+    <string name="select_a_playlist">Selecione uma lista de reprodução</string>
     <string name="error_report_open_github_notice">Verifique se o erro já foi informado. Ao informar erros duplicados, você nos toma o tempo que poderíamos dedicar a outras correções de erros.</string>
     <string name="error_report_open_issue_button_text">Reporte no GitHub</string>
     <string name="copy_for_github">Copiar relatório formatado</string>
@@ -558,7 +558,7 @@
     <string name="georestricted_content">Este conteúdo não está disponível em seu país.</string>
     <string name="restricted_video_no_stream">Este vídeo tem restrição de idade. \nDevido às novas políticas do YouTube sobre vídeos com restrição de idade, o NewPipe não pode acessar qualquer de suas transmissões de vídeo e assim ela não pode ser exibida.</string>
     <string name="radio">Rádio</string>
-    <string name="featured">Destaque</string>
+    <string name="featured">Com participação</string>
     <string name="recaptcha_solve">Resolvido</string>
     <string name="download_has_started">O download foi iniciado</string>
     <string name="select_night_theme_toast">Você pode selecionar seu tema noturno favorito abaixo</string>
@@ -614,7 +614,7 @@
     </plurals>
     <string name="enqueued_next">Adicionado na próxima posição da fila</string>
     <string name="enqueue_next_stream">Enfileira a próxima</string>
-    <string name="main_page_content_swipe_remove">Deslize os itens para remove-los</string>
+    <string name="main_page_content_swipe_remove">Deslize os itens para removê-los</string>
     <string name="start_main_player_fullscreen_summary">Não iniciar vídeos no miniplayer, mas mude diretamente para o modo de tela inteira, se a rotação automática estiver bloqueada. Você ainda pode acessar o miniplayer saindo da tela inteira</string>
     <string name="start_main_player_fullscreen_title">Iniciar player principal em tela cheia</string>
     <string name="remote_search_suggestions">Sugestões de busca remotas</string>
@@ -790,8 +790,8 @@
     <string name="audio_track_type_secondary">secundário</string>
     <string name="tab_bookmarks_short">Playlists</string>
     <string name="select_a_feed_group">Selecione um grupo de feeds</string>
-    <string name="no_feed_group_created_yet">Nenhum grupo de feeds criado ainda</string>
-    <string name="feed_group_page_summary">Página do grupo do canal</string>
+    <string name="no_feed_group_created_yet">Nenhum grupo de feeds foi criado ainda</string>
+    <string name="feed_group_page_summary">Página do grupo de canais</string>
     <string name="search_with_service_name">Buscar %1$s</string>
     <string name="search_with_service_name_and_filter">Buscar %1$s (%2$s)</string>
     <string name="channel_tab_likes">Curtidas</string>
@@ -806,10 +806,10 @@
     <string name="delete_entry">Excluir entrada</string>
     <string name="migration_info_7_8_title">Tendências combinadas do YouTube removidas</string>
     <string name="migration_info_7_8_message">O YouTube descontinuou a página de tendências combinadas em 21 de julho de 2025. O NewPipe substituiu a página de tendências padrão pelas transmissões ao vivo em alta.\n\nVocê também pode selecionar páginas de tendências diferentes em \"Configurações &gt; Conteúdo &gt; Conteúdo da página principal\".</string>
-    <string name="trending_gaming">Jogos em alta</string>
-    <string name="trending_podcasts">Podcasts em alta</string>
-    <string name="trending_movies">Filmes e programas em alta</string>
-    <string name="trending_music">Músicas em alta</string>
+    <string name="trending_gaming">Tendências de jogos</string>
+    <string name="trending_podcasts">Podcasts populares</string>
+    <string name="trending_movies">Filmes e programas populares</string>
+    <string name="trending_music">Música em alta</string>
     <string name="entry_deleted">Entrada excluída</string>
     <string name="account_terminated_service_provides_reason">Conta encerrada\n\n%1$s informa este motivo: %2$s</string>
     <string name="player_http_403">Erro HTTP 403 recebido do servidor durante a reprodução, provavelmente causado por URL de streaming expirado ou IP banido</string>

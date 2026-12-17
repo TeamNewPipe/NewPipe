@@ -82,7 +82,7 @@
     <string name="subscription_update_failed">Nem sikerült frissíteni a feliratkozást</string>
     <string name="tab_subscriptions">Feliratkozások</string>
     <string name="tab_bookmarks">Könyvjelzőzött lejátszási listák</string>
-    <string name="fragment_feed_title">Újdonságok</string>
+    <string name="fragment_feed_title">Újdonság</string>
     <string name="controls_background_title">Háttér</string>
     <string name="controls_popup_title">Felugró ablak</string>
     <string name="no_player_found_toast">Nem található lejátszó a közvetítéshez (a lejátszásához telepítheti a VLC-t).</string>
@@ -217,11 +217,11 @@
     <string name="title_most_played">Legtöbbet lejátszott</string>
     <string name="main_page_content">Főoldal tartalma</string>
     <string name="blank_page_summary">Üres oldal</string>
-    <string name="kiosk_page_summary">Témagyűjtemények</string>
-    <string name="channel_page_summary">Csatornaoldal</string>
+    <string name="kiosk_page_summary">Témagyűjtemény</string>
+    <string name="channel_page_summary">Csatornalap</string>
     <string name="select_a_channel">Válasszon egy csatornát</string>
-    <string name="no_channel_subscribed_yet">Még nincs csatornafeliratkozás</string>
-    <string name="select_a_kiosk">Válasszon egy témagyűjteményt</string>
+    <string name="no_channel_subscribed_yet">Még nincsenek csatornafeliratkozások</string>
+    <string name="select_a_kiosk">Válasszon témagyűjteményt</string>
     <string name="export_complete_toast">Exportálva</string>
     <string name="import_complete_toast">Importálva</string>
     <string name="no_valid_zip_file">Nincs érvényes ZIP-fájl</string>
@@ -230,7 +230,7 @@
     <string name="import_settings">Szeretné a beállításokat is importálni?</string>
     <string name="trending">Felkapott</string>
     <string name="top_50">Top 50</string>
-    <string name="new_and_hot">Új és népszerű</string>
+    <string name="new_and_hot">Új és felkapott</string>
     <string name="play_queue_remove">Eltávolítás</string>
     <string name="play_queue_stream_detail">Részletek</string>
     <string name="play_queue_audio_settings">Hangbeállítások</string>
@@ -287,7 +287,7 @@
     <string name="resume_on_audio_focus_gain_title">Lejátszás folytatása</string>
     <string name="show_hold_to_append_title">A „Tartsa lenyomva a sorba állításhoz” tipp megjelenítése</string>
     <string name="unsubscribe">Leiratkozás</string>
-    <string name="tab_choose">Válasszon lapot</string>
+    <string name="tab_choose">Lap kiválasztása</string>
     <string name="show_comments_title">Hozzászólások megjelenítése</string>
     <string name="show_comments_summary">Hozzászólások be/kikapcsolása</string>
     <string name="default_content_country_title">Alapértelmezett tartalom országa</string>
@@ -382,7 +382,7 @@
     <string name="comments_tab_description">Hozzászólások</string>
     <string name="copy_for_github">Formázott jelentés másolása</string>
     <string name="permission_display_over_apps">Engedélyezze a más alkalmazások feletti megjelenítést</string>
-    <string name="no_playlist_bookmarked_yet">Még nincs könyvjelző lejátszási listához</string>
+    <string name="no_playlist_bookmarked_yet">Még nincsenek elmentett lejátszási listák</string>
     <string name="unmute">Némítás megszüntetése</string>
     <string name="mute">Némítás</string>
     <string name="feed_subscription_not_loaded_count">Nincs betöltve: %d</string>
@@ -390,7 +390,7 @@
     <string name="feed_group_dialog_delete_message">Törli ezt a csoportot?</string>
     <string name="feed_update_threshold_option_always_update">Mindig frissítsen</string>
     <string name="channel_created_by">Készítette: %s</string>
-    <string name="playlist_page_summary">Lejátszási lista oldal</string>
+    <string name="playlist_page_summary">Lejátszási lista</string>
     <string name="show_thumbnail_summary">A bélyegkép használata a zárolási képernyő háttereként és az értesítésekben</string>
     <string name="radio">Rádió</string>
     <string name="night_theme_summary">Válassza ki a kedvenc éjszakai témáját — %s</string>
@@ -406,7 +406,7 @@
     <string name="playlist_no_uploader">Automatikusan létrehozott (feltöltő nem található)</string>
     <string name="title_activity_play_queue">Lejátszási sor</string>
     <string name="conferences">Konferenciák</string>
-    <string name="most_liked">Legkedveltebb</string>
+    <string name="most_liked">Legtöbbet kedvelt</string>
     <string name="main_page_content_summary">Milyen lapok jelennek meg a főoldalon</string>
     <plurals name="listening">
         <item quantity="one">%s hallgató</item>
@@ -421,7 +421,7 @@
     <string name="subscribers_count_not_available">A feliratkozók száma nem érhető el</string>
     <string name="local">Helyi</string>
     <string name="error_unable_to_load_comments">A megjegyzések betöltése sikertelen</string>
-    <string name="select_a_playlist">Válasszon egy lejátszási listát</string>
+    <string name="select_a_playlist">Válasszon lejátszási listát</string>
     <string name="autoplay_summary">Lejátszás automatikus indítása — %s</string>
     <string name="playback_speed_control">Lejátszás sebességének beállítása</string>
     <string name="clear_queue_confirmation_summary">A lejátszóváltás lecserélheti a lejátszási sort</string>
@@ -502,7 +502,7 @@
     <string name="start_here_on_background">Lejátszás indítása a háttérben</string>
     <string name="enqueued">Sorba állítva</string>
     <string name="enqueue_stream">Sorba állítás</string>
-    <string name="saved_tabs_invalid_json">Nem sikerült a mentett lapok olvasása, alapértelmezettek használata</string>
+    <string name="saved_tabs_invalid_json">Nem sikerült beolvasni az elmentett lapokat, ezért az alapértelmezett lapok használata következik</string>
     <string name="hash_channel_description">Értesítések a videók ujjlenyomatkészítési folyamatához</string>
     <string name="hash_channel_name">Videó ujjlenyomat-készítési értesítése</string>
     <string name="youtube_restricted_mode_enabled_summary">A YouTube biztosít egy „Korlátozott módot”, amely elrejti a lehetséges felnőtteknek szóló tartalmat</string>
@@ -534,7 +534,7 @@
     <string name="start_main_player_fullscreen_summary">Ha az automatikus elforgatás zárolva van, a videók ne a minilejátszóban induljanak el, hanem közvetlenül teljes képernyős módban. A teljes képernyős módból kilépve továbbra is elérhető a minilejátszó</string>
     <string name="drawer_header_description">Szolgáltatás be/ki, jelenleg kiválasztott:</string>
     <string name="comments_are_disabled">A hozzászólások ki vannak kapcsolva</string>
-    <string name="main_page_content_swipe_remove">Húzza oldalra az elemeket az eltávolításukhoz</string>
+    <string name="main_page_content_swipe_remove">Húzza el az elemeket az eltávolításukhoz</string>
     <string name="enqueue_next_stream">A következő sorba állítása</string>
     <string name="enqueued_next">A következő sorba állítva</string>
     <string name="processing_may_take_a_moment">Feldolgozás… Ez eltarthat egy ideig</string>
@@ -716,7 +716,7 @@
     <string name="no_streams">Nincs adatfolyam</string>
     <string name="notification_actions_summary_android13">Az alábbi értesítési műveleteket az egyes elemekre koppintva szerkesztheti. Az első három műveletet (lejátszás/szüneteltetés, előző és következő) a rendszer állítja be, ezért ezek nem módosíthatók.</string>
     <string name="feed_fetch_channel_tabs">Csatornafülek lekérése</string>
-    <string name="feed_fetch_channel_tabs_summary">A hírfolyam frissítésekor lekérendő fülek. Ez a beállítás nincs hatással a csatornák gyors módban történő frissítésére.</string>
+    <string name="feed_fetch_channel_tabs_summary">A hírfolyam frissítésekor lekérendő lapok. Ez a beállítás nincs hatással a csatornák gyors módban történő frissítésére.</string>
     <string name="metadata_thumbnails">Miniatűrök</string>
     <string name="metadata_uploader_avatars">Feltöltő profilképei</string>
     <string name="metadata_subchannel_avatars">Alcsatorna profilképei</string>
@@ -727,7 +727,7 @@
     <string name="channel_tab_playlists">Lejátszási listák</string>
     <string name="channel_tab_albums">Albumok</string>
     <string name="channel_tab_about">Névjegy</string>
-    <string name="show_channel_tabs">Csatornafülek</string>
+    <string name="show_channel_tabs">Csatornalapok</string>
     <string name="show_channel_tabs_summary">Milyen lapok jelennek meg a csatornaoldalakon</string>
     <string name="open_play_queue">Lejátszási sor megnyitása</string>
     <string name="toggle_screen_orientation">Képernyő tájolás be/ki</string>
@@ -775,9 +775,9 @@
     <string name="audio_track_type_secondary">másodlagos</string>
     <string name="share_playlist_as_youtube_temporary_playlist">Megosztás YouTube ideiglenes lejátszási listaként</string>
     <string name="tab_bookmarks_short">Lejátszási listák</string>
-    <string name="select_a_feed_group">Válasszon ki egy hírfolyamcsoportot</string>
-    <string name="no_feed_group_created_yet">Még nincs létrehozott hírfolyamcsoport</string>
-    <string name="feed_group_page_summary">Csatornacsoport-oldal</string>
+    <string name="select_a_feed_group">Válasszon hírfolyamcsoportot</string>
+    <string name="no_feed_group_created_yet">Még nem hozott létre hírfolyamcsoportot</string>
+    <string name="feed_group_page_summary">Csatornacsoport</string>
     <string name="search_with_service_name">Keresés %1$s</string>
     <string name="search_with_service_name_and_filter">Keresés %1$s (%2$s)</string>
     <string name="channel_tab_likes">Kedvelések</string>
@@ -785,7 +785,7 @@
     <string name="migration_info_6_7_message">A SoundCloud megszüntette az eredeti Top 50-es listákat. A megfelelő lap el lett távolítva a főoldalról.</string>
     <string name="migration_info_7_8_title">YouTube „felkapott lapok” eltávolítva</string>
     <string name="migration_info_7_8_message">A YouTube 2025. július 21-től megszüntette a „felkapott” oldalt. A NewPipe a korábbi alapértelmezett „felkapott” oldalt felkapott élő közvetítésekkel helyettesítette.\n\nA „Beállítások &gt; Tartalom &gt; Főoldal tartalma” menüpontban különböző felkapott lapokat is kiválaszthat.</string>
-    <string name="trending_gaming">Felkapott játékok</string>
+    <string name="trending_gaming">Játéktrendek</string>
     <string name="trending_podcasts">Felkapott podcastok</string>
     <string name="trending_movies">Felkapott filmek és sorozatok</string>
     <string name="trending_music">Felkapott zenék</string>
