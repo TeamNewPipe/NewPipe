@@ -12,10 +12,10 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
 import com.russhwolf.settings.MapSettings
 import com.russhwolf.settings.Settings
-import net.newpipe.app.extensions.withKoin
-import net.newpipe.app.screen.settings.model.SettingsCategory
 import kotlin.test.Test
 import kotlin.test.assertTrue
+import net.newpipe.app.extensions.withKoin
+import net.newpipe.app.screen.settings.model.SettingsCategory
 import newpipe.shared.generated.resources.Res
 import newpipe.shared.generated.resources.ic_headset
 import newpipe.shared.generated.resources.settings

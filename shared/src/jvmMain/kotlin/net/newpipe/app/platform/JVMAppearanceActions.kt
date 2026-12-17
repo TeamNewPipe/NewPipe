@@ -6,8 +6,8 @@
 package net.newpipe.app.platform
 
 import co.touchlab.kermit.Logger
-import org.koin.core.annotation.Singleton
 import java.io.IOException
+import org.koin.core.annotation.Singleton
 
 @Singleton(binds = [AppearanceActions::class])
 class JVMAppearanceActions : AppearanceActions {

@@ -2,7 +2,7 @@ package org.schabi.newpipe.local.feed.service
 
 class FeedResultsHolder {
     /**
-     * List of errors that may have happen during loading.
+     * List of errors that may have happened during loading.
      */
     val itemsErrors: List<Throwable>
         get() = itemsErrorsHolder
