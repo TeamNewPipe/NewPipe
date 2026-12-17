@@ -160,7 +160,7 @@
     <string name="delete_item_search_history">Möchtest du dieses Element aus dem Suchverlauf löschen?</string>
     <string name="blank_page_summary">Leere Seite</string>
     <string name="select_a_channel">Einen Kanal auswählen</string>
-    <string name="no_channel_subscribed_yet">Noch keine Kanalabonnements vorhanden</string>
+    <string name="no_channel_subscribed_yet">Noch keine Kanalabonnements</string>
     <string name="trending">Trends</string>
     <string name="play_all">Alles abspielen</string>
     <string name="play_queue_remove">Entfernen</string>
@@ -173,9 +173,9 @@
     <string name="player_unrecoverable_failure">Nicht behebbarer Wiedergabefehler aufgetreten</string>
     <string name="player_recoverable_failure">Wiederherstellen nach einem Wiedergabefehler</string>
     <string name="kiosk_page_summary">Kiosk-Seite</string>
-    <string name="select_a_kiosk">Kiosk auswählen</string>
+    <string name="select_a_kiosk">Einen Kiosk auswählen</string>
     <string name="show_hold_to_append_summary">Tipp anzeigen, wenn die Hintergrundwiedergabe- oder Pop-up-Schaltfläche „Details:“ im Video gedrückt wird</string>
-    <string name="new_and_hot">Neu und Heiß</string>
+    <string name="new_and_hot">Neu und heiß</string>
     <string name="hold_to_append">Halten, um zur Wiedergabeliste hinzuzufügen</string>
     <string name="show_hold_to_append_title">„Halten zum Einreihen“-Tipp anzeigen</string>
     <string name="unknown_content">[Unbekannt]</string>
@@ -311,7 +311,7 @@
     <string name="tracks">Titel</string>
     <string name="users">Benutzer</string>
     <string name="unsubscribe">Deabonnieren</string>
-    <string name="tab_choose">Tab wählen</string>
+    <string name="tab_choose">Tab auswählen</string>
     <string name="settings_category_updates_title">Aktualisierungen</string>
     <string name="settings_category_player_notification_title">Wiedergabebenachrichtigung</string>
     <string name="settings_category_player_notification_summary">Benachrichtigung zum aktuell abgespielten Stream konfigurieren</string>
@@ -495,8 +495,8 @@
     <string name="video_detail_by">Von %s</string>
     <string name="feed_group_show_only_ungrouped_subscriptions">Nur nicht gruppierte Abonnements anzeigen</string>
     <string name="playlist_page_summary">Wiedergabelisten-Seite</string>
-    <string name="no_playlist_bookmarked_yet">Bisher keine Lesezeichen für Wiedergabelisten</string>
-    <string name="select_a_playlist">Wiedergabeliste auswählen</string>
+    <string name="no_playlist_bookmarked_yet">Noch keine Lesezeichen für Wiedergabelisten</string>
+    <string name="select_a_playlist">Eine Wiedergabeliste auswählen</string>
     <string name="error_report_open_github_notice">Bitte prüfe, ob nicht bereits ein Issue existiert, das deinen Absturz behandelt. Doppelt erstellte Tickets kosten uns Zeit, die wir nutzen könnten, um diesen Fehler zu beheben.</string>
     <string name="search_showing_result_for">Zeige Ergebnisse für: %s</string>
     <string name="autoplay_summary">Wiedergabe automatisch starten — %s</string>
@@ -536,7 +536,7 @@
     <string name="msg_calculating_hash">Hash wird berechnet</string>
     <string name="hash_channel_description">Benachrichtigungen über den Hashing-Fortschritt von Videos</string>
     <string name="hash_channel_name">Video-Hash-Benachrichtigung</string>
-    <string name="recent">Letzte</string>
+    <string name="recent">Neueste</string>
     <string name="show_meta_info_title">Metadaten anzeigen</string>
     <string name="show_meta_info_summary">Ausschalten, um Metadaten-Felder mit zusätzlichen Informationen zu Stream-Ersteller, -Inhalten oder einer Suchanfrage auszublenden</string>
     <string name="chapters">Kapitel</string>
@@ -777,7 +777,7 @@
     <string name="tab_bookmarks_short">Wiedergabelisten</string>
     <string name="select_a_feed_group">Eine Feed-Gruppe auswählen</string>
     <string name="feed_group_page_summary">Kanalgruppen-Seite</string>
-    <string name="no_feed_group_created_yet">Es wurde noch keine Feed-Gruppe erstellt</string>
+    <string name="no_feed_group_created_yet">Noch keine Feed-Gruppe erstellt</string>
     <string name="search_with_service_name">Suche %1$s</string>
     <string name="search_with_service_name_and_filter">Suche %1$s (%2$s)</string>
     <string name="channel_tab_likes">Gefällt mir</string>
