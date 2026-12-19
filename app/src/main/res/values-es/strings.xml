@@ -128,7 +128,7 @@
     <string name="charset_most_special_characters">La mayoría de los caracteres especiales</string>
     <string name="enable_search_history_title">Historial de búsqueda</string>
     <string name="enable_search_history_summary">Almacenar búsquedas localmente</string>
-    <string name="enable_watch_history_title">Historial de vistas</string>
+    <string name="enable_watch_history_title">Historial de visualizaciones</string>
     <string name="enable_watch_history_summary">Almacenar historial de vídeos vistos</string>
     <string name="title_activity_history">Historial</string>
     <string name="action_history">Historial</string>
@@ -148,9 +148,9 @@
     </plurals>
     <string name="no_views">Sin reproducciones</string>
     <plurals name="views">
-        <item quantity="one">%s vista</item>
-        <item quantity="many">%s vistas</item>
-        <item quantity="other">%s vistas</item>
+        <item quantity="one">%s visualización</item>
+        <item quantity="many">%s visualizaciones</item>
+        <item quantity="other">%s visualizaciones</item>
     </plurals>
     <string name="no_videos">Sin vídeos</string>
     <plurals name="videos">
@@ -185,7 +185,7 @@
     <string name="donation_title">Donar</string>
     <string name="donation_encouragement">NewPipe es desarrollado por voluntarios que dedican su tiempo libre a ofrecerle la mejor experiencia de usuario. Puedes hacer una donación para ayudar a los desarrolladores y hacer que NewPipe sea aún mejor mientras disfrutan de una taza de café.</string>
     <string name="give_back">Colaborar</string>
-    <string name="website_title">Sito web</string>
+    <string name="website_title">Sitio web</string>
     <string name="website_encouragement">Visita el nuevo sitio web de NewPipe para más detalles y noticias.</string>
     <string name="default_content_country_title">País predefinido del contenido</string>
     <string name="switch_to_background">Cambiar a segundo plano</string>
@@ -401,9 +401,9 @@
     <string name="default_kiosk_page_summary">Quiosco predeterminado</string>
     <string name="no_one_watching">Nadie está viendo</string>
     <plurals name="watching">
-        <item quantity="one">Visualización %s</item>
-        <item quantity="many">Visualizaciones %s</item>
-        <item quantity="other">Visualizaciones %s</item>
+        <item quantity="one">%s persona viendo</item>
+        <item quantity="many">%s personas viendo</item>
+        <item quantity="other">%s personas viendo</item>
     </plurals>
     <string name="no_one_listening">Nadie está escuchando</string>
     <plurals name="listening">
@@ -808,7 +808,7 @@
     <string name="trending_music">Tendencias música</string>
     <string name="permission_display_over_apps_permission_name">\"Permitir la visualización sobre otras aplicaciones\"</string>
     <string name="delete_file">Eliminar el archivo</string>
-    <string name="short_thousand">%s K</string>
+    <string name="short_thousand">%s mil</string>
     <string name="short_million">%s M</string>
     <string name="delete_entry">Eliminar la entrada</string>
     <string name="account_terminated_service_provides_reason">Cuenta cerrada\n\n%1$s proporciona este motivo: %2$s</string>
@@ -820,7 +820,6 @@
     <string name="short_billion">%s bill.</string>
     <string name="unsupported_content_in_country">Este contenido no está disponible para el país actualmente seleccionado.\n\nPuedes cambiarlo en: «Configuración &gt; Contenido &gt; País predeterminado para el contenido».</string>
     <string name="permission_display_over_apps_message">Para usar el reproductor emergente, selecciona %1$s en el siguiente menú de la configuración de Android y habilita %2$s.</string>
-
     <string name="kao_dialog_more_info">Detalles</string>
     <string name="kao_solution">Solución</string>
     <plurals name="export_subscriptions">
@@ -848,4 +847,5 @@
     <string name="api23_requirement_dialog_blogpost">Artículo</string>
     <string name="channel_tab_podcasts">Podcasts</string>
     <string name="channel_tab_courses">Cursos</string>
+    <string name="kao_dialog_warning">Google ha empezado a imponer un nuevo requisito de verificación para desarrolladores de Android que hace la instalación de NewPipe más difícil en Brasil, Indonesia, Singapur y Tailandia, con un despliegue global planeado para 2027.\n\nA menos que los requisitos sean cambiados, La instalación NewPipe podrá volverse más dificil o imposible en dispositivos Android certificados en el futuro.</string>
 </resources>
