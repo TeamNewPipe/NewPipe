@@ -1,0 +1,10 @@
+Korrekturen
+- Wiedergabefortschritt jede Sekunde speichern
+- Nach Videoende im Vollbild zum Hochformat zurückkehren
+- Zeitstempel in Kapitelzeilen nicht abschneiden
+- Doppelte Anzeige autom. generierter Bezeichnungen bei UT
+- Datenbank öffnen, vor Setzen eines Checkpoints beim Export
+- NewPipe bei Reaktion auf Panic-Intent nicht in Vordergrund holen
+- [Bandcamp] Zufälliges cart_client_id-Cookie im BandcampFeaturedExtractor setzen
+- [YouTube] Parsen der Aufrufe von Shorts in Kanälen korrigiert
+…
