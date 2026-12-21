@@ -15,6 +15,7 @@ plugins {
     alias(libs.plugins.sonarqube)
     alias(libs.plugins.about.libraries)
     alias(libs.plugins.androidx.room)
+    alias(libs.plugins.protobuf)
     checkstyle
 }
 
@@ -215,6 +216,21 @@ sonar {
     }
 }
 
+protobuf {
+    protoc {
+        artifact = libs.protobuf.protoc.get().let { "${it.module}:${it.version}" }
+    }
+    generateProtoTasks {
+        all().forEach { task ->
+            task.builtins {
+                create("java") {
+                    option("lite")
+                }
+            }
+        }
+    }
+}
+
 dependencies {
     // Desugaring
     coreLibraryDesugaring(libs.android.desugar)
@@ -310,6 +326,9 @@ dependencies {
 
     // Date and time formatting
     implementation(libs.ocpsoft.prettytime)
+
+    // Protobuf
+    implementation(libs.protobuf.java.lite)
 
     // Debugging and memory leak detection
     debugImplementation(libs.squareup.leakcanary.watcher)

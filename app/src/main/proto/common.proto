@@ -1,0 +1,28 @@
+// SPDX-FileCopyrightText: 2025 NewPipe e.V. <https://newpipe-ev.de>
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+syntax = "proto3";
+
+package sabr;
+
+option java_package = "org.schabi.newpipe.sabr.proto";
+option java_multiple_files = true;
+
+message FormatId {
+  int32 itag = 1;
+  uint64 last_modified = 2;
+  string xtags = 3;
+}
+
+message TimeRange {
+  int64 start_ticks = 1;
+  int64 duration_ticks = 2;
+  int32 timescale = 3;
+}
+
+message Range {
+  optional int64 legacy_start = 1;
+  optional int64 legacy_end = 2;
+  optional int64 start = 3;
+  optional int64 end = 4;
+}

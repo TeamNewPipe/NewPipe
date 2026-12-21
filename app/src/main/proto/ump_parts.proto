@@ -1,0 +1,99 @@
+// SPDX-FileCopyrightText: 2025 NewPipe e.V. <https://newpipe-ev.de>
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+syntax = "proto3";
+
+package sabr;
+
+import "common.proto";
+
+option java_package = "org.schabi.newpipe.sabr.proto";
+option java_multiple_files = true;
+
+message MediaHeader {
+  int32 header_id = 1;
+  string video_id = 2;
+  int32 itag = 3;
+  uint64 lmt = 4;
+  string xtags = 5;
+  int64 segment_byte_range_start = 6;
+  bool is_initialization_segment = 8;
+  int32 segment_num = 9;
+  int64 bitrate_bps = 10;
+  int64 start_ms = 11;
+  int64 duration_ms = 12;
+  int64 segment_length_bytes = 14;
+  TimeRange time_range = 15;
+}
+
+message LiveMetadata {
+  int32 head_sequence_number = 3;
+  int64 head_sequence_time_ms = 4;
+  bool field8 = 8;
+  int64 field10 = 10;
+  int64 min_seekable_time_ticks = 12;
+  int32 min_seekable_timescale = 13;
+  int64 max_seekable_time_ticks = 14;
+  int32 max_seekable_timescale = 15;
+}
+
+message NextRequestPolicy {
+  int32 target_audio_readahead_ms = 1;
+  int32 target_video_readahead_ms = 2;
+  int32 max_time_since_last_request_ms = 3;
+  int32 backoff_time_ms = 4;
+  bytes playback_cookie = 7;
+  string video_id = 8;
+}
+
+message FormatInitializationMetadata {
+  string video_id = 1;
+  FormatId format_id = 2;
+  int64 end_time_ms = 3;
+  int64 end_segment_num = 4;
+  string mime_type = 5;
+  optional Range init_segment_range = 6;
+  optional Range index_range = 7;
+  optional int64 field8 = 8;
+  optional int64 end_time_ticks = 9;
+  optional int64 end_time_timescale = 10;
+}
+
+message SabrRedirect {
+  string url = 1;
+}
+
+message SabrSeek {
+  int64 seek_media_time = 1;
+  int32 seek_media_timescale = 2;
+  int32 seek_source = 3;
+}
+
+message SabrError {
+  string type = 1;
+  int32 code = 2;
+}
+
+message SabrContextUpdate {
+  int32 type = 1;
+  int32 scope = 2;
+  bytes value = 3;
+  bool send_by_default = 4;
+}
+
+message SabrContextSendingPolicy {
+  repeated int32 start_policy = 1;
+  repeated int32 stop_policy = 2;
+  repeated int32 discard_policy = 3;
+}
+
+message StreamProtectionStatus {
+  int32 status = 1;
+  int32 max_retries = 2;
+}
+
+message SnackbarMessage {
+  int32 id = 1;
+}
+
+
