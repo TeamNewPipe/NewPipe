@@ -1,0 +1,10 @@
+Parandused
+- Esituse edenemine salvestub iga sekundi järel
+- Püstvaatede pärast video lõppu täisekraanil
+- Ei lõika ajamärke peatükkide ridadest ära
+- Ei kuva subtiitrites automaatselt loodud topeltsilte
+- Avab andmebaasi enne ekspordi kontrollpunktide loomist
+- Ei too NewPipe'i esiplaanile, kui reageeritakse paanikanupule
+- [BC] Juhuslik cart_client_id küpsis BandcampFeaturedExtractoris
+- [YT] Parem kanalite lühivideote vaatamiste arvu lugemine
+- [PT] Enam ei kasuta OneDrive’i jagamisaadresse

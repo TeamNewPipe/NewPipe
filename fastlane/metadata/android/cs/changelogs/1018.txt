@@ -1,0 +1,10 @@
+Opravy
+- Ukládání průběhu přehrávání každou sekundu
+- Návrat na výšku po konci videa na celé obrazovce
+- Časové značky v řádcích kapitol se již neořezávají
+- Nezobrazovat duplicitní automatický štítek u titulků
+- Otevření databáze před checkpointem při exportu
+- NewPipe se při panické události nepřenáší do popředí
+- [Bandcamp] Náhodná cookie cart_client_id v BandcampFeaturedExtractor
+- [YouTube] Oprava počtu zhlédnutí Shorts v kanálech
+- [PeerTube] Nepřijímání URL sdílení z OneDrive
