@@ -224,6 +224,23 @@ public final class StreamHelper {
     //////////////////////////////////////////////////////////////////////////*/
 
     /**
+     * Whether the given stream uses a streaming protocol which cannot be opened through a plain
+     * URI, i.e. a {@link StreamingProtocol#CUSTOM custom} protocol or
+     * {@link StreamingProtocol#SABR SABR}. Such streams are not playable by the legacy,
+     * URI-based playback path.
+     *
+     * @param stream the stream to check, may be {@code null}
+     * @return whether the stream uses a custom or SABR streaming protocol
+     */
+    public static boolean usesCustomProtocol(@Nullable final Stream stream) {
+        if (stream == null) {
+            return false;
+        }
+        final StreamingProtocol protocol = stream.getStreamingProtocol();
+        return protocol == StreamingProtocol.CUSTOM || protocol == StreamingProtocol.SABR;
+    }
+
+    /**
      * Whether the given stream is a demuxed video track, i.e. a video stream which does not carry
      * any audio track. Replaces the removed {@code VideoStream.isVideoOnly()}.
      *

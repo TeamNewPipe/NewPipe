@@ -25,10 +25,12 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.Set;
+import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
@@ -190,7 +192,7 @@ public final class ListHelper {
     public static <S extends Stream> List<S> getUriStreams(@Nullable final List<S> streamList) {
         return getFilteredStreamList(streamList,
                 stream -> stream.getDeliverySource() instanceof UriDeliverySource
-                        && stream.getStreamingProtocol() != StreamingProtocol.CUSTOM);
+                        && !StreamHelper.usesCustomProtocol(stream));
     }
 
     /**
@@ -213,8 +215,8 @@ public final class ListHelper {
         final int youtubeServiceId = YouTube.getServiceId();
         return getFilteredStreamList(streamList,
                 stream -> {
-                    if (stream.getStreamingProtocol() == StreamingProtocol.CUSTOM) {
-                        // Custom protocols such as YouTube's SABR are not supported by the app
+                    if (StreamHelper.usesCustomProtocol(stream)) {
+                        // Custom and SABR protocols are not playable via the legacy URI-based path
                         return false;
                     }
                     if (stream.getStreamingProtocol() == StreamingProtocol.HLS
@@ -230,6 +232,34 @@ public final class ListHelper {
                     }
                     return true;
                 });
+    }
+
+    @NonNull
+    public static List<Stream> mergeStreamsByQuality(
+            @Nullable final List<? extends Stream> legacyStreams,
+            @Nullable final List<? extends Stream> preferredStreams,
+            @NonNull final Function<Stream, String> qualityOf) {
+        final List<? extends Stream> preferred = preferredStreams == null
+                ? Collections.emptyList() : preferredStreams;
+        final List<Stream> merged = legacyStreams == null
+                ? new ArrayList<>() : new ArrayList<>(legacyStreams);
+        if (preferred.isEmpty()) {
+            return merged;
+        }
+
+        final Set<String> preferredQualities = new HashSet<>();
+        for (final Stream stream : preferred) {
+            final String quality = qualityOf.apply(stream);
+            if (quality != null) {
+                preferredQualities.add(quality);
+            }
+        }
+        merged.removeIf(stream -> {
+            final String quality = qualityOf.apply(stream);
+            return quality != null && preferredQualities.contains(quality);
+        });
+        merged.addAll(preferred);
+        return merged;
     }
 
     /**
