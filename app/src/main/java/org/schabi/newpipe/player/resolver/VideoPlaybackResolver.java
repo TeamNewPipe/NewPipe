@@ -12,12 +12,18 @@ import com.google.android.exoplayer2.MediaItem;
 import com.google.android.exoplayer2.source.MediaSource;
 import com.google.android.exoplayer2.source.MergingMediaSource;
 
+import org.schabi.newpipe.extractor.services.youtube.stream.YoutubeSabrStream;
 import org.schabi.newpipe.extractor.stream.StreamInfo;
 import org.schabi.newpipe.extractor.stream.interfaces.Stream;
 import org.schabi.newpipe.player.helper.PlayerDataSource;
 import org.schabi.newpipe.player.helper.PlayerHelper;
 import org.schabi.newpipe.player.mediaitem.MediaItemTag;
 import org.schabi.newpipe.player.mediaitem.StreamInfoTag;
+import org.schabi.newpipe.sabr.integration.SabrOfferedFormat;
+import org.schabi.newpipe.sabr.integration.SabrPlaybackSelector;
+import org.schabi.newpipe.sabr.integration.SabrResolution;
+import org.schabi.newpipe.sabr.integration.SabrStreams;
+import org.schabi.newpipe.sabr.integration.OkHttpSabrTransport;
 import org.schabi.newpipe.util.ListHelper;
 import org.schabi.newpipe.util.MediaFormat;
 import org.schabi.newpipe.util.StreamHelper;
@@ -28,7 +34,6 @@ import java.util.Optional;
 
 import static com.google.android.exoplayer2.C.TIME_UNSET;
 import static org.schabi.newpipe.util.ListHelper.getFilteredAudioStreams;
-import static org.schabi.newpipe.util.ListHelper.getPlayableStreams;
 import static org.schabi.newpipe.util.ListHelper.getUriStreams;
 
 public class VideoPlaybackResolver implements PlaybackResolver {
@@ -40,6 +45,8 @@ public class VideoPlaybackResolver implements PlaybackResolver {
     private final PlayerDataSource dataSource;
     @NonNull
     private final QualityResolver qualityResolver;
+    @NonNull
+    private final SabrPlaybackSelector sabrSelector;
     private SourceType streamSourceType;
 
     @Nullable
@@ -59,6 +66,25 @@ public class VideoPlaybackResolver implements PlaybackResolver {
         this.context = context;
         this.dataSource = dataSource;
         this.qualityResolver = qualityResolver;
+        this.sabrSelector = new SabrPlaybackSelector(
+            context,
+            this::buildLegacyMediaSource,
+            OkHttpSabrTransport::usingSharedClient
+        );
+    }
+
+    @Nullable
+    private MediaSource buildLegacyMediaSource(@NonNull final Stream stream,
+                                               @NonNull final StreamInfo info,
+                                               @NonNull final MediaItemTag metadata) {
+        try {
+            return PlaybackResolver.buildMediaSource(dataSource, stream, info,
+                    PlaybackResolver.cacheKeyOf(info, stream), metadata);
+        } catch (final PlaybackResolver.ResolverException e) {
+            Log.w(TAG, "Unable to create the legacy source of "
+                    + stream.getClass().getSimpleName(), e);
+            return null;
+        }
     }
 
     @Override
@@ -72,13 +98,16 @@ public class VideoPlaybackResolver implements PlaybackResolver {
 
         final List<MediaSource> mediaSources = new ArrayList<>();
 
+        final List<SabrOfferedFormat> sabrFormats = SabrStreams.offeredFormats(info);
+
         // Create video stream source
         final List<Stream> videoStreamsList = ListHelper.getSortedStreamVideosList(context,
-                getPlayableStreams(StreamHelper.getVideoStreams(info), info.getServiceId()),
-                getPlayableStreams(StreamHelper.getVideoOnlyStreams(info), info.getServiceId()),
+                ListHelper.getPlayableStreams(StreamHelper.getVideoStreams(info),
+                        info.getServiceId()),
+                SabrStreams.videoOnlyStreams(info, sabrFormats),
                 false, true);
         final List<Stream> audioStreamsList =
-                getFilteredAudioStreams(context, StreamHelper.getAudioStreams(info));
+                getFilteredAudioStreams(context, SabrStreams.audioStreams(info, sabrFormats));
 
         final int videoIndex;
         if (videoStreamsList.isEmpty()) {
@@ -100,6 +129,35 @@ public class VideoPlaybackResolver implements PlaybackResolver {
         @Nullable final Stream audio = tag.getMaybeAudioTrack()
                 .map(MediaItemTag.AudioTrack::getSelectedAudioStream)
                 .orElse(null);
+
+        final YoutubeSabrStream sabrStream = SabrStreams.sabrStreamOf(info);
+        if (sabrStream != null) {
+            final SabrResolution resolution =
+                    sabrSelector.select(info, sabrStream, sabrFormats, video, audio, tag);
+            if (resolution instanceof SabrResolution.Playing) {
+                final SabrResolution.Playing playing = (SabrResolution.Playing) resolution;
+                mediaSources.add(playing.getMediaSource());
+                streamSourceType = playing.getHasVideo() && playing.getHasAudio()
+                        ? SourceType.VIDEO_WITH_SEPARATED_AUDIO
+                        : SourceType.VIDEO_WITH_AUDIO_OR_AUDIO_ONLY;
+                return withSubtitles(info, mediaSources);
+            }
+            if (resolution instanceof SabrResolution.Fallback) {
+                final SabrResolution.Fallback fallback = (SabrResolution.Fallback) resolution;
+                Log.w(TAG, "Unable to play the SABR stream, falling back to the legacy streams",
+                        fallback.getCause());
+                mediaSources.addAll(fallback.getMediaSources());
+                streamSourceType = fallback.getMediaSources().size() > 1
+                        ? SourceType.VIDEO_WITH_SEPARATED_AUDIO
+                        : SourceType.VIDEO_WITH_AUDIO_OR_AUDIO_ONLY;
+                return withSubtitles(info, mediaSources);
+            }
+            if (resolution instanceof SabrResolution.Failed) {
+                Log.e(TAG, "Unable to play the SABR stream and no legacy stream can take over",
+                        ((SabrResolution.Failed) resolution).getCause());
+                return null;
+            }
+        }
 
         if (video != null) {
             try {
@@ -134,6 +192,12 @@ public class VideoPlaybackResolver implements PlaybackResolver {
             return null;
         }
 
+        return withSubtitles(info, mediaSources);
+    }
+
+    @NonNull
+    private MediaSource withSubtitles(@NonNull final StreamInfo info,
+                                      @NonNull final List<MediaSource> mediaSources) {
         // Below are auxiliary media sources
 
         // Create subtitle sources
