@@ -303,8 +303,9 @@ public final class NavigationHelper {
                 mimeType = "application/dash+xml";
                 break;
             case CUSTOM:
+            case SABR:
             default:
-                // Custom protocols (e.g. YouTube's SABR) are not exposed to external players
+                // Custom and SABR protocols are not exposed to external players
                 mimeType = "";
         }
 
