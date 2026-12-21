@@ -14,4 +14,11 @@ data class SabrStreamSpec(
     val videoFormats: List<SabrFormat> = emptyList(),
     val audioFormats: List<SabrFormat> = emptyList(),
     val transportFactory: (() -> SabrTransport)
-)
+) {
+    fun createSession(): SabrSession {
+        val session = SabrSession(this, transportFactory())
+        videoFormats.forEach { session.demandFormatInitially(it.key, 0L) }
+        audioFormats.forEach { session.demandFormatInitially(it.key, 0L) }
+        return session
+    }
+}

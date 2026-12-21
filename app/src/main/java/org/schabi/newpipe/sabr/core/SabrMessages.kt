@@ -7,7 +7,7 @@ import com.google.protobuf.InvalidProtocolBufferException
 import org.schabi.newpipe.sabr.proto.FormatId
 import org.schabi.newpipe.sabr.proto.MediaHeader
 
-private fun ticksToUs(ticks: Long, timescale: Int): Long? = if (timescale > 0) ticks * 1_000_000L / timescale else null
+internal fun ticksToUs(ticks: Long, timescale: Int): Long? = if (timescale > 0) ticks * 1_000_000L / timescale else null
 
 data class SabrMediaHeader(
     val headerId: Int,
