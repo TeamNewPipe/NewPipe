@@ -51,9 +51,9 @@ Portugal](/doc/README.pt_PT.md), [Polski](/doc/README.pl.md), [ਪੰਜਾਬ�
 [<img src="/fastlane/metadata/android/en-US/images/tenInchScreenshots/09.png" width=405>](/fastlane/metadata/android/en-US/images/tenInchScreenshots/09.png)
 [<img src="/fastlane/metadata/android/en-US/images/tenInchScreenshots/10.png" width=405>](/fastlane/metadata/android/en-US/images/tenInchScreenshots/10.png)
 
-### 支援的裝置
+### 支援的服務
 
-NewPipe 目前支援這些裝置：
+NewPipe 目前支援這些服務：
 
 <!-- We link to the service websites separately to avoid people accidentally opening a website they didn't want to. -->
 * YouTube（[網站](https://www.youtube.com/)）與 YouTube
@@ -120,7 +120,7 @@ YouTube 帳號。NewPipe 是個 copyleft 自由軟體。
 APK 完全避免了金鑰的問題。簽章金鑰能幫助使用者避免安裝惡意的更新。
 
 若你想更換安裝來源（如果 NewPipe 的核心機能壞掉而 F-Droid 又還沒有最新的更新），我們推薦以下的步驟：
-1. 移除 NewPipe
+1. 透過「設定」→「備份與還原」→「匯出資料庫」備份你的資料（以保留觀看紀錄、訂閱與播放清單）
 2. 解除安裝 NewPipe
 3. 從新來源下載 APK 並安裝
 4. 透過「設定」→「備份與還原」→「匯入資料庫」，匯入步驟 1 的資料
