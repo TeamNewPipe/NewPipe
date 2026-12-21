@@ -1,9 +1,10 @@
 // SPDX-FileCopyrightText: 2025 NewPipe e.V. <https://newpipe-ev.de>
 // SPDX-License-Identifier: GPL-3.0-or-later
+
 package org.schabi.newpipe.sabr.integration
 
 import android.util.Log
-import java.util.Base64
+import okio.ByteString.Companion.decodeBase64
 import org.schabi.newpipe.extractor.services.youtube.stream.Itag
 import org.schabi.newpipe.extractor.services.youtube.stream.YoutubeBaseAudioDemuxedStream
 import org.schabi.newpipe.extractor.services.youtube.stream.YoutubeBaseVideoDemuxedStream
@@ -16,9 +17,9 @@ import org.schabi.newpipe.sabr.core.SabrClientInfo
 import org.schabi.newpipe.sabr.core.SabrDescriptorException
 import org.schabi.newpipe.sabr.core.SabrEndpoint
 import org.schabi.newpipe.sabr.core.SabrFormat
-import org.schabi.newpipe.sabr.core.SabrFormatKey
 import org.schabi.newpipe.sabr.core.SabrRole
 import org.schabi.newpipe.sabr.core.SabrStreamSpec
+import org.schabi.newpipe.sabr.proto.FormatId
 
 sealed class SabrOfferedFormat {
     abstract val format: SabrFormat
@@ -39,18 +40,20 @@ object SabrDescriptorAdapter {
 
     fun adapt(
         stream: YoutubeSabrStream,
-        videoId: String,
         durationMs: Long = 0L,
         offered: List<SabrOfferedFormat> = offeredFormats(stream)
     ): SabrDescriptor {
         val data = stream.sabrData
-        val ustreamerConfig = decodeBase64(data.ustreamerConfig, "the ustreamer config")
-        val poToken = stream.poToken?.let { decodeBase64(it, "the PO token") }
+        val ustreamerConfig = data.ustreamerConfig.decodeBase64()?.toByteArray()
+            ?: throw SabrDescriptorException("the ustreamer config is not valid base 64")
+        val poToken = stream.poToken?.let { poToken ->
+            poToken.decodeBase64()?.toByteArray()
+                ?: throw SabrDescriptorException("the PO token is not valid base 64")
+        }
         val resolvedEndpoint = endpoint(stream)
 
         return SabrDescriptor(
             config = SabrStreamSpec(
-                videoId = videoId,
                 endpoint = resolvedEndpoint,
                 ustreamerConfig = ustreamerConfig,
                 clientInfo = SabrClientInfo(data.clientId, data.clientVersion),
@@ -60,7 +63,8 @@ object SabrDescriptorAdapter {
                 durationMs = durationMs.takeIf { it > 0 }
                     ?: offered.mapNotNull { it.format.durationMs.takeIf { d -> d > 0 } }
                         .maxOrNull()
-                    ?: 0L
+                    ?: 0L,
+                transportFactory = { OkHttpSabrTransport.usingSharedClient() }
             ),
             offered = offered
         )
@@ -77,10 +81,6 @@ object SabrDescriptorAdapter {
             return@mapNotNull null
         }
         val key = keyOf(video.itag)
-        if (key == null) {
-            dropItagless(video, "video")
-            return@mapNotNull null
-        }
         SabrOfferedFormat.Video(
             format = SabrFormat(
                 role = SabrRole.VIDEO,
@@ -93,7 +93,6 @@ object SabrDescriptorAdapter {
                 width = video.width ?: 0,
                 height = video.height ?: 0,
                 fps = video.framerate ?: 0,
-                isAutomaticallyGenerated = video.isAutomaticallyServiceGenerated == true,
                 durationMs = video.itag.approximateDuration ?: 0L
             ),
             stream = video
@@ -107,10 +106,6 @@ object SabrDescriptorAdapter {
             return@mapNotNull null
         }
         val key = keyOf(audio.itag)
-        if (key == null) {
-            dropItagless(audio, "audio")
-            return@mapNotNull null
-        }
         val language = audio.locale?.toLanguageTag()
         val trackType = audio.trackType?.name ?: AudioTrackType.ORIGINAL.name
         SabrOfferedFormat.Audio(
@@ -125,10 +120,8 @@ object SabrDescriptorAdapter {
                 audioChannels = audio.channelsCount ?: 0,
                 audioSampleRate = audio.sampleRate ?: 0,
                 language = language,
-                trackType = trackType,
                 isOriginalAudio = trackType == AudioTrackType.ORIGINAL.name,
                 isDrc = audio.isUsingDrc == true,
-                isAutomaticallyGenerated = audio.isAutomaticallyServiceGenerated == true,
                 durationMs = audio.itag.approximateDuration ?: 0L,
                 audioTrackKey = SabrAudioTrackKey(
                     language = language,
@@ -144,19 +137,9 @@ object SabrDescriptorAdapter {
         Log.w(TAG, "Dropping SABR $kind stream ${demuxed?.javaClass?.simpleName}: $reason")
     }
 
-    private fun <S : BaseStream> dropItagless(stream: S, kind: String) {
-        Log.w(TAG, "Dropping SABR $kind stream ${stream.name}: its itag has no id")
-    }
-
-    fun keyOf(itag: Itag): SabrFormatKey? {
-        @Suppress("SENSELESS_COMPARISON")
-        val id: Int? = itag.id
-        if (id == null) return null
-        return SabrFormatKey(
-            itag = id,
-            lastModified = itag.lastModifiedTimestamp ?: 0L,
-            xtags = itag.xtags ?: ""
-        )
+    fun keyOf(itag: Itag): FormatId {
+        return FormatId.newBuilder().setItag(itag.id)
+            .setLastModified(itag.lastModifiedTimestamp ?: 0L).setXtags(itag.xtags ?: "").build()
     }
 
     private fun endpoint(stream: YoutubeSabrStream): SabrEndpoint {
@@ -174,18 +157,5 @@ object SabrDescriptorAdapter {
             alternateUrls = delivery.alternateUris.map { it.uri },
             headers = delivery.httpHeaders.mapValues { (_, values) -> values.joinToString(", ") }
         )
-    }
-
-    private fun decodeBase64(value: String, what: String): ByteArray {
-        val trimmed = value.trim()
-        return try {
-            Base64.getUrlDecoder().decode(trimmed)
-        } catch (urlFailure: IllegalArgumentException) {
-            try {
-                Base64.getDecoder().decode(trimmed)
-            } catch (standardFailure: IllegalArgumentException) {
-                throw SabrDescriptorException("$what is not valid base 64", standardFailure)
-            }
-        }
     }
 }

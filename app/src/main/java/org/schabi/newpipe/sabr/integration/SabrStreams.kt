@@ -13,9 +13,6 @@ object SabrStreams {
 
     /**
      * Why a SABR stream can or cannot be used for a given [StreamInfo].
-     *
-     * It is the single decision used by both the format merge and the playback selector, so the
-     * two paths cannot disagree about live streams or unsupported stream types.
      */
     enum class Applicability { APPLICABLE, NO_SABR_STREAM, UNSUPPORTED_STREAM_TYPE, LIVE }
 

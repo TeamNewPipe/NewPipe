@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package org.schabi.newpipe.sabr.integration
 
+import java.io.Serializable
 import org.schabi.newpipe.extractor.services.youtube.stream.YoutubeBaseAudioDemuxedStream
 import org.schabi.newpipe.extractor.services.youtube.stream.YoutubeBaseVideoDemuxedStream
 import org.schabi.newpipe.extractor.stream.StreamingProtocol
@@ -15,9 +16,7 @@ interface SabrStream : Stream {
     val sabrFormat: SabrFormat
 }
 
-object SabrDeliverySource : DeliverySource {
-    private const val serialVersionUID: Long = 1L
-}
+object SabrDeliverySource : DeliverySource, Serializable
 
 class SabrVideoStream(override val sabrFormat: SabrFormat, format: YoutubeBaseVideoDemuxedStream) :
     SabrStream,
