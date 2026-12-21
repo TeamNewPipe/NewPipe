@@ -1,0 +1,10 @@
+Corrections
+- Enregistrement de la progression de la lecture toutes les secondes
+- Retour au mode portrait à la fin d'une vidéo en plein écran
+- Ne pas tronquer les horodatages dans les lignes de chapitres
+- Ne pas afficher de libellé généré automatiquement en double sur les sous-titres
+- Ouvrir la base de données avant la création d'un point de contrôle lors de l'exportation
+- Ne pas mettre NewPipe au premier plan lors de la réponse à une intention de panique
+- [Bandcamp] Définir un cookie cart_client_id aléatoire dans BandcampFeaturedExtractor
+- [YouTube] Correction de l'analyse du nombre de vues des Shorts dans les chaînes
+- [PeerTube] Ne pas accepter les URL de partage OneDrive
