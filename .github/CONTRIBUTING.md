@@ -47,7 +47,7 @@ You'll see *exactly* what is sent, be able to add **your comments**, and then se
 * Please show **intention to maintain your features** and code after you contribute a PR. Unmaintained code is a hassle for core developers. If you do not intend to maintain features you plan to contribute, please rethink your submission, or clearly state that in the PR description.
 * Create PRs that cover only **one specific issue/solution/bug**. Do not create PRs that are huge monoliths and could have been split into multiple independent contributions.
 * NewPipe uses [NewPipeExtractor](https://github.com/TeamNewPipe/NewPipeExtractor) to fetch data from services. If you need to change something there, you must test your changes in NewPipe. Telling NewPipe to use your extractor version can be accomplished by either editing the `gradle/libs.version.toml` or `settings.gradke.kts` file: use the latter for local testing and modify the `teamnewpipe-newpipe-extractor` as well as the `newpipe-extractor` definitions in `gradle/libs.version.toml` when creating a PR.
-* New code should be written in Kotlin as we are slowly transitioning to a Kotlin-only codebase.
+* New code **should be written in Kotlin** as we are planning to rewrite large chunks of the code to Kotlin and Jetpack Compose and are slowly transitioning to a Kotlin-only codebase.
 
 ### Creating a Pull Request (PR)
 
