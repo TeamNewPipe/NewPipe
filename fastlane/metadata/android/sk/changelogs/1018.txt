@@ -1,0 +1,10 @@
+Opravy
+- Ukladanie postupu prehrávania každú sekundu
+- Návrat do režimu na výšku po skončení videa v režime celej obrazovky
+- Neorezávanie časových značiek v riadkoch kapitol
+- Nezobrazovanie duplicitných automaticky generovaných označení v titulkoch
+- Otvorenie databázy pred vytvorením kontrolného bodu pri exporte
+- Nepresúvanie aplikácie NewPipe do popredia pri reakcii na udalosť „panic“
+- [Bandcamp] Nastavenie náhodného súboru cookie „cart_client_id“ v BandcampFeaturedExtractor
+- [YouTube] Oprava analýzy počtu zobrazení videí Krátke v kanáloch
+- [PeerTube] Neprijímať URL adresy zdieľaných súborov z OneDrive

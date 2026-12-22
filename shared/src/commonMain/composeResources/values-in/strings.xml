@@ -160,4 +160,7 @@
     <string name="create_error_notification">Buat notifikasi kesalahan</string>
     <string name="error_snackbar_message">Maaf, terjadi kesalahan.</string>
     <string name="error_snackbar_action">Laporkan</string>
+    <string name="general_error">Galat</string>
+    <string name="download_to_sdcard_error_title">Penyimpanan eksternal tidak tersedia</string>
+    <string name="download_to_sdcard_error_message">Tidak bisa mengunduh ke kartu SD eksternal. Atur ulang lokasi folder unduhan?</string>
 </resources>

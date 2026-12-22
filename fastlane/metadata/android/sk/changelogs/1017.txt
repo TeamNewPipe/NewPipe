@@ -1,0 +1,5 @@
+Toto je aktualizácia typu hotfix, ktorá rieši nedávne problémy so službami Bandcamp a SoundCloud.
+
+[SoundCloud] Opravená chyba, kvôli ktorej nebolo možné extrahovať streamy, pridaním podpory pre audio streamy vo formáte aac_96k
+[Bandcamp] Obídenie overovania klienta
+[Bandcamp] Opravené vyhľadávanie pri použití iného jazyka obsahu ako angličtina

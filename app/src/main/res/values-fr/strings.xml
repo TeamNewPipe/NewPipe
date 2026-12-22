@@ -90,7 +90,7 @@
     <string name="msg_popup_permission">Cette autorisation est nécessaire pour \nutiliser le mode flottant</string>
     <string name="controls_background_title">Arrière-plan</string>
     <string name="controls_popup_title">Flottant</string>
-    <string name="default_popup_resolution_title">Résolution par défaut du pop-up</string>
+    <string name="default_popup_resolution_title">Résolution par défaut en mode fenêtre flottante</string>
     <string name="show_higher_resolutions_title">Afficher les résolutions plus élevées</string>
     <string name="show_higher_resolutions_summary">Seuls certains appareils peuvent lire les vidéos 2K/4K</string>
     <string name="default_video_format_title">Format vidéo par défaut</string>
@@ -298,7 +298,7 @@
     <string name="privacy_policy_encouragement">Le projet NewPipe prend votre vie privée très à cœur. Par conséquent, l’application n’envoie aucune donnée sans votre consentement. \nLa politique de confidentialité de NewPipe explique en détail quelles données sont envoyées et stockées lorsque vous envoyez un rapport de plantage.</string>
     <string name="start_accept_privacy_policy">Afin de se conformer au Règlement Général sur la Protection des Données (RGPD), nous attirons ici votre attention sur la politique de confidentialité de NewPipe. Veuillez la lire attentivement. \nVous devez l’accepter pour nous envoyer le rapport de bogue.</string>
     <string name="limit_data_usage_none_description">Sans limite</string>
-    <string name="limit_mobile_data_usage_title">Résolution limite en utilisant les données mobiles</string>
+    <string name="limit_mobile_data_usage_title">Limiter la résolution avec les données mobiles</string>
     <string name="channels">Chaînes</string>
     <string name="playlists">Playlists</string>
     <string name="tracks">Morceaux</string>
@@ -523,7 +523,7 @@
     <string name="notification_action_4_title">Cinquième bouton d’action</string>
     <string name="notification_action_3_title">Quatrième bouton d’action</string>
     <string name="notification_action_2_title">Troisième bouton d’action</string>
-    <string name="notification_action_1_title">Deuxième bouton d’action</string>
+    <string name="notification_action_1_title">Deuxième bouton d\'action</string>
     <string name="notification_action_0_title">Premier bouton d’action</string>
     <string name="notification_scale_to_square_image_summary">Recadrer la miniature de la vidéo affichée dans la notification du format 16:9 au format 1:1</string>
     <string name="notification_scale_to_square_image_title">Recadrer la miniature au format 1:1</string>
@@ -729,7 +729,7 @@
     <string name="disable_media_tunneling_automatic_info">La tunnelisation multimédia a été désactivée par défaut sur votre appareil car votre modèle d\'appareil est connu pour ne pas la supporter.</string>
     <string name="no_streams">Aucun flux</string>
     <string name="no_live_streams">Aucun direct</string>
-    <string name="image_quality_title">Qualité de l’image</string>
+    <string name="image_quality_title">Qualité d\'image</string>
     <string name="channel_tab_videos">Vidéos</string>
     <string name="show_channel_tabs">Onglets de chaîne</string>
     <string name="loading_metadata_title">Chargement des métadonnées …</string>

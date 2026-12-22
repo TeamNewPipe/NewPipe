@@ -13,7 +13,7 @@
     <string name="donation_title">Donar</string>
     <string name="donation_encouragement">NewPipe es desarrollado por voluntarios que dedican su tiempo libre a ofrecerle la mejor experiencia de usuario. Puedes hacer una donación para ayudar a los desarrolladores y hacer que NewPipe sea aún mejor mientras disfrutan de una taza de café.</string>
     <string name="give_back">Colaborar</string>
-    <string name="website_title">Sito web</string>
+    <string name="website_title">Sitio web</string>
     <string name="website_encouragement">Visita el nuevo sitio web de NewPipe para más detalles y noticias.</string>
     <string name="privacy_policy_title">Política de privacidad de NewPipe</string>
     <string name="privacy_policy_encouragement">El proyecto NewPipe se toma muy en serio tu privacidad. Por ello, la aplicación no recopila ningún dato sin tu consentimiento. \nLa política de privacidad de NewPipe explica en detalle qué datos se envían y almacenan al enviar un informe de fallo.</string>
@@ -43,4 +43,5 @@
     <string name="dark_theme_title">Oscuro</string>
     <string name="black_theme_title">Negro</string>
     <string name="auto_device_theme_title">Automático (tema del dispositivo)</string>
+    <string name="enable_watch_history_title">Historial de visualizaciones</string>
 </resources>

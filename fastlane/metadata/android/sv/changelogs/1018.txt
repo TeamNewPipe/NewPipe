@@ -1,0 +1,10 @@
+Rättningar
+- Spara spelpositionen varje sekund
+- Återgå till stående läge efter helskärmsvideo
+- Klipp inte av tidsstämplar i kapitelrader
+- Undvik dubbla etiketter för automatiska undertexter
+- Öppna databasen före exportens kontrollpunkt
+- Visa inte NewPipe vid svar på panic-intent
+- [Bandcamp] Slumpa cart_client_id i BandcampFeaturedExtractor
+- [YouTube] Rätta tolkning av Shorts-visningar på kanaler
+- [PeerTube] Godta inte delningsadresser från OneDrive

@@ -1,3 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    </resources>
+    <string name="clear_cookie_summary">抹走 NewPipe 喺你完成 reCAPTCHA 驗證時儲存嘅 Cookies</string>
+</resources>

@@ -35,6 +35,7 @@ import net.newpipe.app.composable.PreferenceCategoryTitle
 import net.newpipe.app.composable.PreferenceRow
 import net.newpipe.app.composable.SwitchPreference
 import net.newpipe.app.composable.TopAppBar
+import net.newpipe.app.navigation.LocalNavigator
 import net.newpipe.app.navigation.Navigator
 import net.newpipe.app.preferences.HistoryPreferences.DEFAULT_ENABLE_PLAYBACK_RESUME
 import net.newpipe.app.preferences.HistoryPreferences.DEFAULT_ENABLE_PLAYBACK_STATE_LISTS
@@ -75,7 +76,6 @@ import newpipe.shared.generated.resources.settings_category_history_title
 import newpipe.shared.generated.resources.watch_history_deleted
 import newpipe.shared.generated.resources.watch_history_states_deleted
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 
 enum class HistoryClearTarget {
@@ -86,7 +86,7 @@ enum class HistoryClearTarget {
 
 @Composable
 fun HistorySettingsScreen(
-    navigator: Navigator = koinInject(),
+    navigator: Navigator = LocalNavigator.current,
     viewModel: HistorySettingsViewModel = koinViewModel()
 ) {
     val watchHistoryEnabled by viewModel.watchHistoryEnabled.collectAsStateWithLifecycle()
