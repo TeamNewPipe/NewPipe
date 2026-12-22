@@ -3,9 +3,12 @@ package org.schabi.newpipe.local.dialog;
 import static org.schabi.newpipe.database.playlist.model.PlaylistEntity.DEFAULT_THUMBNAIL_ID;
 
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -22,6 +25,8 @@ import org.schabi.newpipe.local.LocalItemListAdapter;
 import org.schabi.newpipe.local.playlist.LocalPlaylistManager;
 
 import java.util.List;
+import java.util.Locale;
+import java.util.stream.Collectors;
 
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers;
 import io.reactivex.rxjava3.disposables.CompositeDisposable;
@@ -32,6 +37,10 @@ public final class PlaylistAppendDialog extends PlaylistDialog {
     private RecyclerView playlistRecyclerView;
     private LocalItemListAdapter playlistAdapter;
     private TextView playlistDuplicateIndicator;
+    private EditText playlistSearch;
+
+    @Nullable
+    private List<PlaylistDuplicatesEntry> allPlaylists;
 
     private final CompositeDisposable playlistDisposables = new CompositeDisposable();
 
@@ -79,6 +88,26 @@ public final class PlaylistAppendDialog extends PlaylistDialog {
 
         playlistDuplicateIndicator = view.findViewById(R.id.playlist_duplicate);
 
+        playlistSearch = view.findViewById(R.id.playlist_search);
+        playlistSearch.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(final CharSequence s, final int start,
+                                          final int count, final int after) {
+                // not needed
+            }
+
+            @Override
+            public void onTextChanged(final CharSequence s, final int start,
+                                      final int before, final int count) {
+                // not needed
+            }
+
+            @Override
+            public void afterTextChanged(final Editable s) {
+                applyPlaylistFilter();
+            }
+        });
+
         final View newPlaylistButton = view.findViewById(R.id.newPlaylist);
         newPlaylistButton.setOnClickListener(ignored -> openCreatePlaylistDialog());
 
@@ -103,6 +132,8 @@ public final class PlaylistAppendDialog extends PlaylistDialog {
         playlistDisposables.clear();
         playlistRecyclerView = null;
         playlistAdapter = null;
+        playlistSearch = null;
+        allPlaylists = null;
     }
 
     /*//////////////////////////////////////////////////////////////////////////
@@ -126,15 +157,32 @@ public final class PlaylistAppendDialog extends PlaylistDialog {
     }
 
     private void onPlaylistsReceived(@NonNull final List<PlaylistDuplicatesEntry> playlists) {
-        if (playlistAdapter != null
-                && playlistRecyclerView != null
-                && playlistDuplicateIndicator != null) {
-            playlistAdapter.clearStreamItemList();
-            playlistAdapter.addItems(playlists);
-            playlistRecyclerView.setVisibility(View.VISIBLE);
-            playlistDuplicateIndicator.setVisibility(
-                    anyPlaylistContainsDuplicates(playlists) ? View.VISIBLE : View.GONE);
+        allPlaylists = playlists;
+        applyPlaylistFilter();
+    }
+
+    private void applyPlaylistFilter() {
+        if (allPlaylists == null || playlistAdapter == null
+                || playlistRecyclerView == null || playlistDuplicateIndicator == null) {
+            return;
         }
+
+        final String query = playlistSearch != null && playlistSearch.getText() != null
+                ? playlistSearch.getText().toString().trim().toLowerCase(Locale.getDefault())
+                : "";
+        final List<PlaylistDuplicatesEntry> filtered = query.isEmpty()
+                ? allPlaylists
+                : allPlaylists.stream()
+                        .filter(playlist -> playlist.getOrderingName() != null
+                                && playlist.getOrderingName().toLowerCase(Locale.getDefault())
+                                        .contains(query))
+                        .collect(Collectors.toList());
+
+        playlistAdapter.clearStreamItemList();
+        playlistAdapter.addItems(filtered);
+        playlistRecyclerView.setVisibility(View.VISIBLE);
+        playlistDuplicateIndicator.setVisibility(
+                anyPlaylistContainsDuplicates(allPlaylists) ? View.VISIBLE : View.GONE);
     }
 
     private boolean anyPlaylistContainsDuplicates(final List<PlaylistDuplicatesEntry> playlists) {
