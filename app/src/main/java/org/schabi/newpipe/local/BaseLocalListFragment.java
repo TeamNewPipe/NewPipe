@@ -33,7 +33,7 @@ import java.util.function.Supplier;
 /**
  * This fragment is design to be used with persistent data such as
  * {@link org.schabi.newpipe.database.LocalItem}, and does not cache the data contained
- * in the list adapter to avoid extra writes when the it exits or re-enters its lifecycle.
+ * in the list adapter to avoid extra writes when it exits or re-enters its lifecycle.
  * <p>
  * This fragment destroys its adapter and views when {@link Fragment#onDestroyView()} is
  * called and is memory efficient when in backstack.
