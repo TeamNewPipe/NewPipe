@@ -53,6 +53,7 @@ import androidx.appcompat.content.res.AppCompatResources;
 import androidx.appcompat.widget.Toolbar;
 import androidx.coordinatorlayout.widget.CoordinatorLayout;
 import androidx.core.content.ContextCompat;
+import androidx.core.view.SoftwareKeyboardControllerCompat;
 import androidx.fragment.app.Fragment;
 import androidx.preference.PreferenceManager;
 
@@ -2310,6 +2311,14 @@ public final class VideoDetailFragment
             mainFragment.setDescendantFocusability(blockDescendants);
             toolbar.setDescendantFocusability(blockDescendants);
             ((ViewGroup) requireView()).setDescendantFocusability(afterDescendants);
+
+            // Move focus to the player so the keyboard can't keep editing the hidden query.
+            final View focused = toolbar.findFocus();
+            if (focused != null && focused.getId() == R.id.toolbar_search_edit_text) {
+                new SoftwareKeyboardControllerCompat(focused).hide();
+                binding.getRoot().requestFocus();
+            }
+
             // Only focus the player if it not already has focus
             if (!binding.getRoot().hasFocus()) {
                 binding.detailThumbnailRootLayout.requestFocus();
