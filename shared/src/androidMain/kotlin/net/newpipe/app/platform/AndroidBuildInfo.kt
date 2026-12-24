@@ -7,7 +7,6 @@ package net.newpipe.app.platform
 
 import android.annotation.SuppressLint
 import android.content.Context
-import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import androidx.core.content.pm.PackageInfoCompat
 import co.touchlab.kermit.Logger
@@ -16,8 +15,8 @@ import org.koin.core.annotation.Singleton
 @Singleton(binds = [BuildInfo::class])
 class AndroidBuildInfo(private val context: Context) : BuildInfo {
 
-    override val isDebug: Boolean
-        get() = (context.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0) || !isReleaseApk
+    override val isDebug:
+        Boolean = loadHost<BuildInfoHost>(context, HOST_CLASS)?.isDebug ?: false
 
     @get:SuppressLint("NewApi")
     @OptIn(ExperimentalStdlibApi::class)
@@ -39,6 +38,7 @@ class AndroidBuildInfo(private val context: Context) : BuildInfo {
     }
 
     companion object {
+        private const val HOST_CLASS = "org.schabi.newpipe.settings.ComposeBuildInfoHost"
         private const val RELEASE_CERT_PUBLIC_KEY_SHA256 =
             "cb84069bd68116bafae5ee4ee5b08a567aa6d898404e7cb12f9e756df5cf5cab"
     }

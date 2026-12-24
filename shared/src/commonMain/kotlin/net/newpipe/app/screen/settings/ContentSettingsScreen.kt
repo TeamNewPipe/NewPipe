@@ -5,29 +5,16 @@
 
 package net.newpipe.app.screen.settings
 
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.asPaddingValues
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.navigationBars
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import kotlin.time.Duration
-import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.launch
 import net.newpipe.app.composable.ListPreference
 import net.newpipe.app.composable.ListPreferenceEntry
@@ -36,8 +23,8 @@ import net.newpipe.app.composable.OptionLabel
 import net.newpipe.app.composable.PreferenceCategoryTitle
 import net.newpipe.app.composable.PreferenceRow
 import net.newpipe.app.composable.SettingOption
+import net.newpipe.app.composable.SettingsScaffold
 import net.newpipe.app.composable.SwitchPreference
-import net.newpipe.app.composable.TopAppBar
 import net.newpipe.app.composable.durationLabel
 import net.newpipe.app.composable.toEntries
 import net.newpipe.app.navigation.Destination
@@ -95,7 +82,6 @@ import newpipe.shared.generated.resources.main_page_content_summary
 import newpipe.shared.generated.resources.peertube_instance_url_summary
 import newpipe.shared.generated.resources.peertube_instance_url_title
 import newpipe.shared.generated.resources.remote_search_suggestions
-import newpipe.shared.generated.resources.seconds
 import newpipe.shared.generated.resources.settings_category_feed_title
 import newpipe.shared.generated.resources.show_age_restricted_content_summary
 import newpipe.shared.generated.resources.show_age_restricted_content_title
@@ -119,6 +105,8 @@ import org.jetbrains.compose.resources.stringArrayResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.seconds
 
 internal val CHANNEL_TAB_OPTIONS = ChannelTab.entries.map { tab -> SettingOption(tab.showKey, tab.title) }
 
@@ -294,22 +282,11 @@ fun ContentSettingsScreenContent(
 
     fun selectedTitle(entries: List<ListPreferenceEntry>, value: String) = entries.firstOrNull { it.value == value }?.title.orEmpty()
 
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = stringResource(Res.string.content),
-                onNavigateUp = onNavigateUp
-            )
-        },
-        snackbarHost = { SnackbarHost(snackbarHostState) }
-    ) { paddingValues ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(top = paddingValues.calculateTopPadding())
-                .verticalScroll(rememberScrollState())
-                .padding(WindowInsets.navigationBars.asPaddingValues())
-        ) {
+    SettingsScaffold(
+        title = stringResource(Res.string.content),
+        onNavigateUp = onNavigateUp,
+        snackbarHostState = snackbarHostState
+    ) {
             if (usesSystemAppLanguageSettings) {
                 PreferenceRow(
                     title = stringResource(Res.string.app_language_title),
@@ -434,7 +411,7 @@ fun ContentSettingsScreenContent(
                 onValuesSelected = onFeedFetchChannelTabsChange
             )
         }
-    }
+
 }
 
 /**

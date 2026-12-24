@@ -689,8 +689,9 @@ public final class NavigationHelper {
 
     public static void openSettings(final Context context) {
         // TODO: Replace with "ContextKt.navigateTo(context, Destination.Settings.INSTANCE);" later
-        final Intent intent = new Intent(context, SettingsActivity.class);
-        context.startActivity(intent);
+//        final Intent intent = new Intent(context, SettingsActivity.class);
+//        context.startActivity(intent);
+        ContextKt.navigateTo(context, Destination.Settings.INSTANCE);
     }
 
     public static void openDownloads(final Activity activity) {

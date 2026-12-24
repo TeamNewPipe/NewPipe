@@ -42,6 +42,7 @@ import net.newpipe.app.composable.OptionLabel
 import net.newpipe.app.composable.PreferenceCategoryTitle
 import net.newpipe.app.composable.PreferenceRow
 import net.newpipe.app.composable.SettingOption
+import net.newpipe.app.composable.SettingsScaffold
 import net.newpipe.app.composable.SwitchPreference
 import net.newpipe.app.composable.TopAppBar
 import net.newpipe.app.composable.toEntries
@@ -447,231 +448,219 @@ fun VideoAudioSettingsScreenContent(
     val gestureEntries = GESTURE_OPTIONS.toEntries()
     val seekDurationEntries = seekDurationOptions(seekDurationValues).toEntries()
 
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = stringResource(Res.string.settings_category_video_audio_title),
-                onNavigateUp = onNavigateUp
-            )
-        },
-        snackbarHost = { SnackbarHost(snackbarHostState) }
-    ) { paddingValues ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(top = paddingValues.calculateTopPadding())
-                .verticalScroll(rememberScrollState())
-                .padding(WindowInsets.navigationBars.asPaddingValues())
-        ) {
-            ListPreference(
-                title = stringResource(Res.string.default_resolution_title),
-                entries = resolutionEntries,
-                selectedValue = defaultResolution,
-                onValueSelected = onDefaultResolutionChange
-            )
-            ListPreference(
-                title = stringResource(Res.string.default_popup_resolution_title),
-                entries = resolutionEntries,
-                selectedValue = defaultPopupResolution,
-                onValueSelected = onDefaultPopupResolutionChange
-            )
-            ListPreference(
-                title = stringResource(Res.string.limit_mobile_data_usage_title),
-                entries = mobileDataEntries,
-                selectedValue = mobileDataResolution,
-                onValueSelected = onMobileDataResolutionChange
-            )
-            SwitchPreference(
-                title = stringResource(Res.string.show_higher_resolutions_title),
-                summary = stringResource(Res.string.show_higher_resolutions_summary),
-                checked = showHigherResolutions,
-                onCheckedChange = onShowHigherResolutionsChange
-            )
-            ListPreference(
-                title = stringResource(Res.string.default_video_format_title),
-                entries = videoFormatEntries,
-                selectedValue = videoFormat,
-                onValueSelected = onVideoFormatChange
-            )
-            ListPreference(
-                title = stringResource(Res.string.default_audio_format_title),
-                entries = audioFormatEntries,
-                selectedValue = audioFormat,
-                onValueSelected = onAudioFormatChange
-            )
-            SwitchPreference(
-                title = stringResource(Res.string.prefer_original_audio_title),
-                summary = stringResource(Res.string.prefer_original_audio_summary),
-                checked = preferOriginalAudio,
-                onCheckedChange = onPreferOriginalAudioChange
-            )
-            SwitchPreference(
-                title = stringResource(Res.string.prefer_descriptive_audio_title),
-                summary = stringResource(Res.string.prefer_descriptive_audio_summary),
-                checked = preferDescriptiveAudio,
-                onCheckedChange = onPreferDescriptiveAudioChange
-            )
+    SettingsScaffold(
+        title = stringResource(Res.string.settings_category_video_audio_title),
+        onNavigateUp = onNavigateUp,
+        snackbarHostState = snackbarHostState
+    ) {
+        ListPreference(
+            title = stringResource(Res.string.default_resolution_title),
+            entries = resolutionEntries,
+            selectedValue = defaultResolution,
+            onValueSelected = onDefaultResolutionChange
+        )
+        ListPreference(
+            title = stringResource(Res.string.default_popup_resolution_title),
+            entries = resolutionEntries,
+            selectedValue = defaultPopupResolution,
+            onValueSelected = onDefaultPopupResolutionChange
+        )
+        ListPreference(
+            title = stringResource(Res.string.limit_mobile_data_usage_title),
+            entries = mobileDataEntries,
+            selectedValue = mobileDataResolution,
+            onValueSelected = onMobileDataResolutionChange
+        )
+        SwitchPreference(
+            title = stringResource(Res.string.show_higher_resolutions_title),
+            summary = stringResource(Res.string.show_higher_resolutions_summary),
+            checked = showHigherResolutions,
+            onCheckedChange = onShowHigherResolutionsChange
+        )
+        ListPreference(
+            title = stringResource(Res.string.default_video_format_title),
+            entries = videoFormatEntries,
+            selectedValue = videoFormat,
+            onValueSelected = onVideoFormatChange
+        )
+        ListPreference(
+            title = stringResource(Res.string.default_audio_format_title),
+            entries = audioFormatEntries,
+            selectedValue = audioFormat,
+            onValueSelected = onAudioFormatChange
+        )
+        SwitchPreference(
+            title = stringResource(Res.string.prefer_original_audio_title),
+            summary = stringResource(Res.string.prefer_original_audio_summary),
+            checked = preferOriginalAudio,
+            onCheckedChange = onPreferOriginalAudioChange
+        )
+        SwitchPreference(
+            title = stringResource(Res.string.prefer_descriptive_audio_title),
+            summary = stringResource(Res.string.prefer_descriptive_audio_summary),
+            checked = preferDescriptiveAudio,
+            onCheckedChange = onPreferDescriptiveAudioChange
+        )
 
-            if (playerSettingsAvailable) {
-                PreferenceRow(
-                    title = stringResource(Res.string.settings_category_exoplayer_title),
-                    summary = stringResource(Res.string.settings_category_exoplayer_summary),
-                    onClick = onOpenPlayerSettings
-                )
-            }
+        if (playerSettingsAvailable) {
+            PreferenceRow(
+                title = stringResource(Res.string.settings_category_exoplayer_title),
+                summary = stringResource(Res.string.settings_category_exoplayer_summary),
+                onClick = onOpenPlayerSettings
+            )
+        }
 
-            PreferenceCategoryTitle(
-                title = stringResource(Res.string.settings_category_player_title)
-            )
-            SwitchPreference(
-                title = stringResource(Res.string.use_external_video_player_title),
-                summary = stringResource(Res.string.use_external_video_player_summary),
-                checked = useExternalVideoPlayer,
-                onCheckedChange = onUseExternalVideoPlayerChange
-            )
-            SwitchPreference(
-                title = stringResource(Res.string.use_external_audio_player_title),
-                checked = useExternalAudioPlayer,
-                onCheckedChange = onUseExternalAudioPlayerChange
-            )
-            SwitchPreference(
-                title = stringResource(Res.string.show_play_with_kodi_title),
-                summary = stringResource(Res.string.show_play_with_kodi_summary),
-                checked = showPlayWithKodi,
-                onCheckedChange = onShowPlayWithKodiChange
-            )
-            ListPreference(
-                title = stringResource(Res.string.seekbar_preview_thumbnail_title),
-                entries = seekbarThumbnailEntries,
-                selectedValue = seekbarPreviewThumbnail,
-                onValueSelected = onSeekbarPreviewThumbnailChange
-            )
+        PreferenceCategoryTitle(
+            title = stringResource(Res.string.settings_category_player_title)
+        )
+        SwitchPreference(
+            title = stringResource(Res.string.use_external_video_player_title),
+            summary = stringResource(Res.string.use_external_video_player_summary),
+            checked = useExternalVideoPlayer,
+            onCheckedChange = onUseExternalVideoPlayerChange
+        )
+        SwitchPreference(
+            title = stringResource(Res.string.use_external_audio_player_title),
+            checked = useExternalAudioPlayer,
+            onCheckedChange = onUseExternalAudioPlayerChange
+        )
+        SwitchPreference(
+            title = stringResource(Res.string.show_play_with_kodi_title),
+            summary = stringResource(Res.string.show_play_with_kodi_summary),
+            checked = showPlayWithKodi,
+            onCheckedChange = onShowPlayWithKodiChange
+        )
+        ListPreference(
+            title = stringResource(Res.string.seekbar_preview_thumbnail_title),
+            entries = seekbarThumbnailEntries,
+            selectedValue = seekbarPreviewThumbnail,
+            onValueSelected = onSeekbarPreviewThumbnailChange
+        )
 
-            PreferenceCategoryTitle(
-                title = stringResource(Res.string.settings_category_player_behavior_title)
+        PreferenceCategoryTitle(
+            title = stringResource(Res.string.settings_category_player_behavior_title)
+        )
+        ListPreference(
+            title = stringResource(Res.string.preferred_open_action_settings_title),
+            entries = openActionEntries,
+            selectedValue = preferredOpenAction,
+            onValueSelected = onPreferredOpenActionChange,
+            summary = stringResource(
+                Res.string.preferred_open_action_settings_summary,
+                selectedTitle(openActionEntries, preferredOpenAction)
             )
-            ListPreference(
-                title = stringResource(Res.string.preferred_open_action_settings_title),
-                entries = openActionEntries,
-                selectedValue = preferredOpenAction,
-                onValueSelected = onPreferredOpenActionChange,
-                summary = stringResource(
-                    Res.string.preferred_open_action_settings_summary,
-                    selectedTitle(openActionEntries, preferredOpenAction)
-                )
-            )
-            ListPreference(
-                title = stringResource(Res.string.minimize_on_exit_title),
-                entries = minimizeOnExitEntries,
-                selectedValue = minimizeOnExit,
-                onValueSelected = { value ->
-                    onMinimizeOnExitChange(value)
-                    if (value == MINIMIZE_ON_EXIT_POPUP && !canDrawOverlays()) {
-                        scope.launch {
-                            val result = snackbarHostState.showSnackbar(
-                                message = getString(Res.string.permission_display_over_apps),
-                                actionLabel = getString(Res.string.settings),
-                                duration = SnackbarDuration.Long
-                            )
-                            if (result == SnackbarResult.ActionPerformed) {
-                                if (needsPopupPermissionGuide) {
-                                    showPopupPermissionGuide = true
-                                } else {
-                                    onOpenPopupPermissionSettings()
-                                }
+        )
+        ListPreference(
+            title = stringResource(Res.string.minimize_on_exit_title),
+            entries = minimizeOnExitEntries,
+            selectedValue = minimizeOnExit,
+            onValueSelected = { value ->
+                onMinimizeOnExitChange(value)
+                if (value == MINIMIZE_ON_EXIT_POPUP && !canDrawOverlays()) {
+                    scope.launch {
+                        val result = snackbarHostState.showSnackbar(
+                            message = getString(Res.string.permission_display_over_apps),
+                            actionLabel = getString(Res.string.settings),
+                            duration = SnackbarDuration.Long
+                        )
+                        if (result == SnackbarResult.ActionPerformed) {
+                            if (needsPopupPermissionGuide) {
+                                showPopupPermissionGuide = true
+                            } else {
+                                onOpenPopupPermissionSettings()
                             }
                         }
                     }
-                },
-                summary = stringResource(
-                    Res.string.minimize_on_exit_summary,
-                    selectedTitle(minimizeOnExitEntries, minimizeOnExit)
-                )
-            )
-            SwitchPreference(
-                title = stringResource(Res.string.start_main_player_fullscreen_title),
-                summary = stringResource(Res.string.start_main_player_fullscreen_summary),
-                checked = startMainPlayerFullscreen,
-                onCheckedChange = onStartMainPlayerFullscreenChange
-            )
-            ListPreference(
-                title = stringResource(Res.string.autoplay_title),
-                entries = autoplayEntries,
-                selectedValue = autoplay,
-                onValueSelected = onAutoplayChange,
-                summary = stringResource(
-                    Res.string.autoplay_summary,
-                    selectedTitle(autoplayEntries, autoplay)
-                )
-            )
-            SwitchPreference(
-                title = stringResource(Res.string.auto_queue_title),
-                summary = stringResource(Res.string.auto_queue_summary),
-                checked = autoQueue,
-                onCheckedChange = onAutoQueueChange
-            )
-            SwitchPreference(
-                title = stringResource(Res.string.resume_on_audio_focus_gain_title),
-                summary = stringResource(Res.string.resume_on_audio_focus_gain_summary),
-                checked = resumeOnAudioFocusGain,
-                onCheckedChange = onResumeOnAudioFocusGainChange
-            )
-            ListPreference(
-                title = stringResource(Res.string.left_gesture_control_title),
-                entries = gestureEntries,
-                selectedValue = leftGestureControl,
-                onValueSelected = onLeftGestureControlChange,
-                summary = stringResource(Res.string.left_gesture_control_summary)
-            )
-            ListPreference(
-                title = stringResource(Res.string.right_gesture_control_title),
-                entries = gestureEntries,
-                selectedValue = rightGestureControl,
-                onValueSelected = onRightGestureControlChange,
-                summary = stringResource(Res.string.right_gesture_control_summary)
-            )
-            SwitchPreference(
-                title = stringResource(Res.string.popup_remember_size_pos_title),
-                summary = stringResource(Res.string.popup_remember_size_pos_summary),
-                checked = popupRememberSizePos,
-                onCheckedChange = onPopupRememberSizePosChange
-            )
-            SwitchPreference(
-                title = stringResource(Res.string.use_inexact_seek_title),
-                summary = stringResource(Res.string.use_inexact_seek_summary),
-                checked = useInexactSeek,
-                onCheckedChange = { checked ->
-                    VideoAudioPreferences.adjustedSeekDurationMs(seekDuration, checked)
-                        ?.let { adjustedMs ->
-                            val newSeconds = VideoAudioPreferences.seekDurationSeconds(adjustedMs)
-                            scope.launch {
-                                snackbarHostState.showSnackbar(
-                                    getString(Res.string.new_seek_duration_toast, newSeconds)
-                                )
-                            }
-                        }
-                    onUseInexactSeekChange(checked)
                 }
+            },
+            summary = stringResource(
+                Res.string.minimize_on_exit_summary,
+                selectedTitle(minimizeOnExitEntries, minimizeOnExit)
             )
-            ListPreference(
-                title = stringResource(Res.string.seek_duration_title),
-                entries = seekDurationEntries,
-                selectedValue = seekDuration,
-                onValueSelected = onSeekDurationChange
+        )
+        SwitchPreference(
+            title = stringResource(Res.string.start_main_player_fullscreen_title),
+            summary = stringResource(Res.string.start_main_player_fullscreen_summary),
+            checked = startMainPlayerFullscreen,
+            onCheckedChange = onStartMainPlayerFullscreenChange
+        )
+        ListPreference(
+            title = stringResource(Res.string.autoplay_title),
+            entries = autoplayEntries,
+            selectedValue = autoplay,
+            onValueSelected = onAutoplayChange,
+            summary = stringResource(
+                Res.string.autoplay_summary,
+                selectedTitle(autoplayEntries, autoplay)
             )
-            SwitchPreference(
-                title = stringResource(Res.string.clear_queue_confirmation_title),
-                summary = stringResource(Res.string.clear_queue_confirmation_summary),
-                checked = clearQueueConfirmation,
-                onCheckedChange = onClearQueueConfirmationChange
-            )
-            SwitchPreference(
-                title = stringResource(Res.string.ignore_hardware_media_buttons_title),
-                summary = stringResource(Res.string.ignore_hardware_media_buttons_summary),
-                checked = ignoreHardwareMediaButtons,
-                onCheckedChange = onIgnoreHardwareMediaButtonsChange
-            )
-        }
+        )
+        SwitchPreference(
+            title = stringResource(Res.string.auto_queue_title),
+            summary = stringResource(Res.string.auto_queue_summary),
+            checked = autoQueue,
+            onCheckedChange = onAutoQueueChange
+        )
+        SwitchPreference(
+            title = stringResource(Res.string.resume_on_audio_focus_gain_title),
+            summary = stringResource(Res.string.resume_on_audio_focus_gain_summary),
+            checked = resumeOnAudioFocusGain,
+            onCheckedChange = onResumeOnAudioFocusGainChange
+        )
+        ListPreference(
+            title = stringResource(Res.string.left_gesture_control_title),
+            entries = gestureEntries,
+            selectedValue = leftGestureControl,
+            onValueSelected = onLeftGestureControlChange,
+            summary = stringResource(Res.string.left_gesture_control_summary)
+        )
+        ListPreference(
+            title = stringResource(Res.string.right_gesture_control_title),
+            entries = gestureEntries,
+            selectedValue = rightGestureControl,
+            onValueSelected = onRightGestureControlChange,
+            summary = stringResource(Res.string.right_gesture_control_summary)
+        )
+        SwitchPreference(
+            title = stringResource(Res.string.popup_remember_size_pos_title),
+            summary = stringResource(Res.string.popup_remember_size_pos_summary),
+            checked = popupRememberSizePos,
+            onCheckedChange = onPopupRememberSizePosChange
+        )
+        SwitchPreference(
+            title = stringResource(Res.string.use_inexact_seek_title),
+            summary = stringResource(Res.string.use_inexact_seek_summary),
+            checked = useInexactSeek,
+            onCheckedChange = { checked ->
+                VideoAudioPreferences.adjustedSeekDurationMs(seekDuration, checked)
+                    ?.let { adjustedMs ->
+                        val newSeconds = VideoAudioPreferences.seekDurationSeconds(adjustedMs)
+                        scope.launch {
+                            snackbarHostState.showSnackbar(
+                                getString(Res.string.new_seek_duration_toast, newSeconds)
+                            )
+                        }
+                    }
+                onUseInexactSeekChange(checked)
+            }
+        )
+        ListPreference(
+            title = stringResource(Res.string.seek_duration_title),
+            entries = seekDurationEntries,
+            selectedValue = seekDuration,
+            onValueSelected = onSeekDurationChange
+        )
+        SwitchPreference(
+            title = stringResource(Res.string.clear_queue_confirmation_title),
+            summary = stringResource(Res.string.clear_queue_confirmation_summary),
+            checked = clearQueueConfirmation,
+            onCheckedChange = onClearQueueConfirmationChange
+        )
+        SwitchPreference(
+            title = stringResource(Res.string.ignore_hardware_media_buttons_title),
+            summary = stringResource(Res.string.ignore_hardware_media_buttons_summary),
+            checked = ignoreHardwareMediaButtons,
+            onCheckedChange = onIgnoreHardwareMediaButtonsChange
+        )
     }
     if (showPopupPermissionGuide) {
         PopupPermissionGuideDialog(

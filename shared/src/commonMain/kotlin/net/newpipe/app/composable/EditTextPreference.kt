@@ -6,25 +6,19 @@
 package net.newpipe.app.composable
 
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import net.newpipe.app.preview.ThemePreviewProvider
@@ -54,7 +48,7 @@ fun EditTextPreference(
     summary: String? = null,
     enabled: Boolean = true
 ) {
-    var showDialog by remember { mutableStateOf(false) }
+    var showDialog by rememberSaveable { mutableStateOf(false) }
 
     ListItem(
         modifier = modifier
@@ -69,22 +63,11 @@ fun EditTextPreference(
         // The state lives inside the branch, so it is recreated on every opening and an edit
         // that is cancelled is discarded, like the AndroidX dialog does.
         val textFieldState = rememberTextFieldState(value)
-        val focusRequester = remember { FocusRequester() }
-
-        LaunchedEffect(focusRequester) { focusRequester.requestFocus() }
 
         AlertDialog(
             onDismissRequest = { showDialog = false },
             title = { Text(text = title) },
-            text = {
-                TextField(
-                    state = textFieldState,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .focusRequester(focusRequester),
-                    lineLimits = TextFieldLineLimits.SingleLine
-                )
-            },
+            text = { DialogTextField(state = textFieldState) },
             confirmButton = {
                 TextButton(
                     onClick = {

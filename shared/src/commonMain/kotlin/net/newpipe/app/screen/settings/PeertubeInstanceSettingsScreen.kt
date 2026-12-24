@@ -7,25 +7,17 @@ package net.newpipe.app.screen.settings
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
@@ -53,9 +45,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
@@ -69,9 +58,11 @@ import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
+import net.newpipe.app.composable.DialogTextField
 import net.newpipe.app.composable.ReorderableItem
 import net.newpipe.app.composable.TopAppBar
 import net.newpipe.app.composable.rememberReorderableListState
+import net.newpipe.app.composable.settingsContentInsets
 import net.newpipe.app.model.PeertubeInstance
 import net.newpipe.app.navigation.LocalNavigator
 import net.newpipe.app.navigation.Navigator
@@ -212,7 +203,7 @@ fun PeertubeInstanceSettingsScreenContent(
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
                 state = reorderState.lazyListState,
-                contentPadding = WindowInsets.navigationBars.asPaddingValues()
+                contentPadding = settingsContentInsets.asPaddingValues()
             ) {
                 item(key = HELP_KEY) {
                     PeertubeInstanceHelp()
@@ -374,11 +365,6 @@ private fun AddInstanceDialog(
     onDismiss: () -> Unit
 ) {
     val textFieldState = rememberTextFieldState()
-    val focusRequester = remember { FocusRequester() }
-    val interactionSource = remember { MutableInteractionSource() }
-    val isFocused by interactionSource.collectIsFocusedAsState()
-
-    LaunchedEffect(focusRequester) { focusRequester.requestFocus() }
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -392,43 +378,10 @@ private fun AddInstanceDialog(
         title = { Text(text = stringResource(Res.string.peertube_instance_add_title)) },
         text = {
             // TODO: Replace with OutlinedTextField once the runtime crash is fixed in the library
-            BasicTextField(
+            DialogTextField(
                 state = textFieldState,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .focusRequester(focusRequester),
-                lineLimits = TextFieldLineLimits.SingleLine,
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
-                textStyle = MaterialTheme.typography.bodyLarge.copy(
-                    color = MaterialTheme.colorScheme.onSurface
-                ),
-                cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-                interactionSource = interactionSource,
-                decorator = { innerTextField ->
-                    // Drawn by hand because material3 1.11.0-alpha07 text fields crash with foundation 1.12
-                    Box(
-                        modifier = Modifier
-                            .border(
-                                width = if (isFocused) 2.dp else 1.dp,
-                                color = if (isFocused) {
-                                    MaterialTheme.colorScheme.primary
-                                } else {
-                                    MaterialTheme.colorScheme.outline
-                                },
-                                shape = MaterialTheme.shapes.extraSmall
-                            )
-                            .padding(16.dp)
-                    ) {
-                        if (textFieldState.text.isEmpty()) {
-                            Text(
-                                text = stringResource(Res.string.peertube_instance_add_help),
-                                style = MaterialTheme.typography.bodyLarge,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                        innerTextField()
-                    }
-                }
+                placeholder = stringResource(Res.string.peertube_instance_add_help),
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri)
             )
         },
         confirmButton = {
