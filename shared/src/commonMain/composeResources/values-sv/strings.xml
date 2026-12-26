@@ -388,4 +388,6 @@
     <string name="no_playlist_bookmarked_yet">Inga spellistebokmärken ännu</string>
     <string name="select_a_feed_group">Välj en flödesgrupp</string>
     <string name="no_feed_group_created_yet">Ingen flödesgrupp har skapats ännu</string>
+    <string name="clear">Rensa</string>
+    <string name="search_no_results">Inga resultat</string>
 </resources>

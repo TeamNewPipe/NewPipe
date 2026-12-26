@@ -26,7 +26,7 @@
     <string name="unsupported_url">対応していないURLです</string>
     <string name="content_language_title">デフォルトのコンテンツの言語</string>
     <string name="settings_category_video_audio_title">動画と音声</string>
-    <string name="detail_thumbnail_view_description">ビデオ再生、時間:</string>
+    <string name="detail_thumbnail_view_description">動画を再生、再生時間:</string>
     <string name="detail_uploader_thumbnail_view_description">投稿者アイコンのサムネイル</string>
     <string name="detail_dislikes_img_view_description">低評価</string>
     <string name="detail_likes_img_view_description">高評価</string>
@@ -77,8 +77,8 @@
     <string name="downloads">ダウンロード</string>
     <string name="downloads_title">ダウンロード</string>
     <string name="error_report_title">不具合報告</string>
-    <string name="app_ui_crash">アプリ(UI)がクラッシュしました</string>
-    <string name="info_labels">どんな問題:\nリクエスト:\nコンテンツ言語:\nコンテンツ国:\nアプリ言語:\nサービス:\nGMT 時間:\nパッケージ:\nバージョン:\nOSバージョン:</string>
+    <string name="app_ui_crash">アプリ/UIがクラッシュしました</string>
+    <string name="info_labels">どんな問題:\nリクエスト:\nコンテンツ言語:\nコンテンツ国:\nアプリ言語:\nサービス:\nタイムスタンプ:\nパッケージ:\nバージョン:\nOSバージョン:</string>
     <string name="title_activity_recaptcha">reCAPTCHA の要求</string>
     <string name="recaptcha_request_toast">reCAPTCHA を要求しました</string>
     <string name="black_theme_title">ブラック</string>
@@ -93,7 +93,7 @@
     <string name="show_higher_resolutions_summary">2K/4K動画を再生できるのは一部の端末のみです</string>
     <string name="controls_background_title">バックグラウンド</string>
     <string name="controls_popup_title">ポップアップ</string>
-    <string name="clear">消去</string>
+    <string name="clear">クリア</string>
     <string name="popup_remember_size_pos_title">ポップアップの設定を記憶</string>
     <string name="popup_remember_size_pos_summary">ポップアップの最後のサイズと位置を記憶</string>
     <string name="use_external_video_player_summary">一部の解像度では音声が再生されなくなります</string>
@@ -134,14 +134,14 @@
     <string name="unknown_content">[不明]</string>
     <string name="player_stream_failure">動画の再生ができませんでした</string>
     <string name="player_unrecoverable_failure">プレーヤーで復旧できないエラーが発生しました</string>
-    <string name="search_no_results">一致する結果はありませんでした</string>
+    <string name="search_no_results">検索結果がありません</string>
     <string name="no_subscribers">チャンネル登録者なし</string>
     <string name="no_videos">動画がありません</string>
     <string name="settings_category_downloads_title">ダウンロード</string>
     <string name="settings_file_charset_title">ファイル名に使用できる文字</string>
     <string name="settings_file_replacement_character_summary">使用できない文字は、この値に置き換えられます</string>
     <string name="settings_file_replacement_character_title">置換文字</string>
-    <string name="charset_letters_and_digits">文字と数字</string>
+    <string name="charset_letters_and_digits">文字と数字のみ</string>
     <string name="charset_most_special_characters">ほとんどの特殊文字</string>
     <string name="donation_title">寄付する</string>
     <string name="donation_encouragement">NewPipeは、最高のユーザー体験を届けるために、ボランティアが自由時間を使って開発しています。開発者がコーヒーを楽しみながらNewPipeをさらに良くできるよう、ぜひ支援してください。</string>
@@ -228,7 +228,7 @@
     <string name="import_ongoing">インポートしています…</string>
     <string name="export_ongoing">エクスポートしています…</string>
     <string name="import_file_title">ファイルからインポート</string>
-    <string name="previous_export">前回のエクスポート先</string>
+    <string name="previous_export">エクスポート済みファイル</string>
     <string name="subscriptions_import_unsuccessful">登録チャンネルをインポートできませんでした</string>
     <string name="subscriptions_export_unsuccessful">登録チャンネルをエクスポートできませんでした</string>
     <string name="playback_tempo">速度</string>
@@ -280,7 +280,7 @@
     <string name="caption_auto_generated">自動生成</string>
     <string name="caption_setting_description">プレーヤーの字幕の文字サイズや背景スタイルを変更します。変更を反映するにはアプリの再起動が必要です</string>
     <string name="empty_list_subtitle">何もありません</string>
-    <string name="import_youtube_instructions">Google takeout から YouTube の登録リストをインポート: \n \n1. この URL を開きます: %1$s \n2. ログインしていなければログインします \n3. \"すべて選択\" をクリックし、そして \"選択をすべて解除\" をクリック、そして \"登録チャンネル\" のみを選択し、\"OK\" をクリック \n4. \"次のステップ\" をクリックし、そして \"エクスポートを作成\" をクリック \n5. 表示されたら \"ダウンロード\" ボタンをクリック \n6. ファイルからインポートをクリックしてダウンロードした zip ファイルを選択 \n7. (インポートが失敗したら) csv ファイル (たいてい、\"YouTube と YouTube Music/登録チャンネル/登録チャンネル.csv\" にある) を抽出し、ファイルからインポートをクリックして抽出した csv ファイルを選択</string>
+    <string name="import_youtube_instructions">Google データ エクスポートから YouTube の登録チャンネルをインポート: \n\n1. この URL を開きます: %1$s \n2. ログインを求められたらログインします \n3. 「YouTube のすべてのデータが含まれます」をクリックし、「選択をすべて解除」をクリックしてから、「登録チャンネル」のみを選択し、「OK」をクリックします \n4. 「次のステップ」をクリックし、「エクスポートを作成」をクリックします \n5. 「ダウンロード」ボタンが表示されたらクリックします \n6. 下の「ファイルからインポート」をクリックし、ダウンロードした .zip ファイルを選択します \n7. [.zip ファイルのインポートに失敗した場合] .csv ファイル (通常は「YouTube と YouTube Music/登録チャンネル/登録チャンネル.csv」にあります) を抽出し、下の「ファイルからインポート」をクリックして、抽出した .csv ファイルを選択します</string>
     <string name="playback_reset">リセット</string>
     <string name="accept">同意する</string>
     <string name="decline">拒否する</string>
@@ -294,8 +294,8 @@
     <string name="enable_leak_canary_summary">メモリリークの監視により、ヒープダンプの取得時にアプリが応答しなくなる場合があります</string>
     <string name="enable_disposed_exceptions_title">ライフサイクル外のエラーを報告</string>
     <string name="enable_disposed_exceptions_summary">破棄後にフラグメントまたはアクティビティのライフサイクル外で発生した、配信不能なRx例外を強制的に報告</string>
-    <string name="import_soundcloud_instructions">URL または ID を入力して SoundCloud プロファイルをインポートします: \n \n1. Web ブラウザーで \"デスクトップモード\" を有効にします (サイトは携帯デバイスで利用できません) \n2. この URL に移動します: %1$s \n3. 必要に応じてログインします \n4. リダイレクトされたプロファイル URL をコピーします。</string>
-    <string name="import_soundcloud_instructions_hint">あなたのID, soundcloud.com/あなたのid</string>
+    <string name="import_soundcloud_instructions">URL または ID を入力して SoundCloud プロフィールをインポートします:\n\n1. Web ブラウザーで「デスクトップモード」を有効にします (サイトはモバイル端末では利用できません)\n2. この URL にアクセスします: %1$s\n3. ログインを求められたらログインします\n4. リダイレクト先のプロフィール URL をコピーします。</string>
+    <string name="import_soundcloud_instructions_hint">あなたのID, soundcloud.com/yourid</string>
     <string name="import_network_expensive_warning">この操作は大量のデータ通信を行う可能性があることに注意してください。\n\n続行しますか？</string>
     <string name="playback_speed_control">再生速度を変更</string>
     <string name="unhook_checkbox">速度と音程を連動せずに変更 (歪むかもしれません)</string>
@@ -332,13 +332,13 @@
     <string name="overwrite_finished_warning">この名前のダウンロードファイルは既に存在します</string>
     <string name="download_already_running">同じ名前を持つダウンロードが既に進行中です</string>
     <string name="show_error">エラーを表示する</string>
-    <string name="error_path_creation">宛先のフォルダーを作成できません</string>
+    <string name="error_path_creation">保存先のフォルダーを作成できません</string>
     <string name="error_file_creation">ファイルを作成できません</string>
     <string name="error_ssl_exception">安全な接続に失敗しました</string>
-    <string name="error_unknown_host">サーバが見つかりませんでした</string>
-    <string name="error_connect_host">サーバに接続できません</string>
-    <string name="error_http_no_content">サーバがデータを送信していません</string>
-    <string name="error_http_unsupported_range">サーバが同時接続ダウンロードを受け付けません。再試行してください @string/msg_threads = 1</string>
+    <string name="error_unknown_host">サーバーが見つかりませんでした</string>
+    <string name="error_connect_host">サーバーに接続できません</string>
+    <string name="error_http_no_content">サーバーがデータを送信していません</string>
+    <string name="error_http_unsupported_range">サーバーが複数の同時接続によるダウンロードに対応していません。@string/msg_threads = 1 で再試行してください</string>
     <string name="error_http_not_found">見つかりません</string>
     <string name="error_postprocessing_failed">後処理に失敗しました</string>
     <string name="stop">停止</string>
@@ -368,7 +368,7 @@
     <string name="missing_file">ファイルが移動または削除されました</string>
     <string name="overwrite_failed">ファイルを上書きできません</string>
     <string name="download_already_pending">同じ名前のダウンロードがすでに待機中です</string>
-    <string name="error_postprocessing_stopped">ファイルの作業中に NewPipe が閉じられました</string>
+    <string name="error_postprocessing_stopped">ファイルの処理中に NewPipe が閉じられました</string>
     <string name="error_insufficient_storage_left">デバイスに空き容量がありません</string>
     <string name="error_progress_lost">ファイルが削除されたため、進行状況が失われました</string>
     <string name="confirm_prompt">ダウンロード履歴を消去しますか？ それとも、ダウンロードしたすべてのファイルを削除しますか？</string>
@@ -412,7 +412,7 @@
     <string name="error_download_resource_gone">このダウンロードを復旧できません</string>
     <string name="choose_instance_prompt">インスタンスを選択</string>
     <string name="clear_download_history">ダウンロード履歴を消去</string>
-    <string name="delete_downloaded_files">ダウンロードしたファイルを消去</string>
+    <string name="delete_downloaded_files">ダウンロードしたファイルを削除</string>
     <string name="playlist_no_uploader">自動生成 (アップローダーが見つかりません)</string>
     <string name="permission_display_over_apps">他のアプリの上に表示する権限を付与</string>
     <string name="app_language_title">アプリの言語</string>
@@ -458,7 +458,7 @@
     <string name="feed_use_dedicated_fetch_method_disable_button">高速モードを無効化</string>
     <string name="feed_use_dedicated_fetch_method_help_text">フィードの読み込みが遅すぎると思いますか？ その場合、高速読み込みを有効化してみてください (設定、もしくは下のボタンを押して変更することができます)。 \n \nNewPipe は2つの読み込み方法を提供します: \n・登録チャンネル全体を取得します。これは低速ですが完全です。 \n・専用のサービス エンドポイントを使用します。これは高速ですが、たいていの場合不完全です。 \n \n2つの違いとして、高速なものは通常、再生時間や種類 (ライブと通常の動画を区別できない) などの情報が不足して、正しい量の情報より少なく取得することがあります。 \n \nYouTubeは、この高速な読み込み方法をRSSフィードで提供するサービスのひとつです。 \n \nつまり、読み込み方法の選択は速度または正確さのどちらを優先するか、あなたの好みによります。</string>
     <string name="infinite_videos">∞ の動画</string>
-    <string name="more_than_100_videos">100 以上の動画</string>
+    <string name="more_than_100_videos">100本以上の動画</string>
     <string name="content_not_supported">このコンテンツはまだ NewPipe でサポートされていません。 \n \n今後のバージョンでサポートされるかもしれません。</string>
     <string name="songs">曲</string>
     <string name="artists">アーティスト</string>
@@ -475,7 +475,7 @@
     <string name="channel_created_by">%s により作成</string>
     <string name="detail_sub_channel_thumbnail_view_description">チャンネルのサムネイル</string>
     <string name="feed_group_show_only_ungrouped_subscriptions">グループ化されていない登録チャンネルのみ表示</string>
-    <string name="no_playlist_bookmarked_yet">まだプレイリスト ブックマークはありません</string>
+    <string name="no_playlist_bookmarked_yet">ブックマークしたプレイリストはまだありません</string>
     <string name="error_report_open_github_notice">発生したクラッシュに関するIssueがすでに存在していないか確認してください。重複するIssueを作成すると、実際のバグ修正に充てられる時間が減ってしまいます。</string>
     <string name="search_showing_result_for">次の検索結果を表示しています: %s</string>
     <string name="error_report_open_issue_button_text">GitHub で報告する</string>
@@ -571,7 +571,7 @@
     <string name="description_select_enable">説明文のテキストの選択を有効にする</string>
     <string name="description_select_note">今説明文のテキストを選択できます。選択モード中はページがちらついたりリンクがクリックできなくなったりすることに注意してください。</string>
     <string name="account_terminated">停止されたアカウント</string>
-    <string name="feed_load_error_terminated">この投稿者のアカウントは停止されています。 \nNewPipe は将来的にこのフィードを読み込めなくなります。 \nこのチャンネルの登録を解除しますか？</string>
+    <string name="feed_load_error_terminated">この投稿者のアカウントは停止されています。\nNewPipe は今後このフィードを読み込むことができません。\nこのチャンネルの登録を解除しますか？</string>
     <string name="off">オフ</string>
     <string name="on">オン</string>
     <string name="tablet_mode_title">タブレットモード</string>
@@ -596,11 +596,11 @@
     <string name="manual_update_description">新しいバージョンを手動でチェック</string>
     <string name="checking_updates_toast">更新をチェックしています…</string>
     <string name="check_for_updates">更新をチェック</string>
-    <string name="enqueue_next_stream">次をキューに追加</string>
-    <string name="enqueued_next">次をキューに追加しました</string>
-    <string name="detail_heart_img_view_description">クリエイターの心をこめて</string>
+    <string name="enqueue_next_stream">キューの次の位置に追加</string>
+    <string name="enqueued_next">キューの次の位置に追加しました</string>
+    <string name="detail_heart_img_view_description">クリエイターからのハート</string>
     <string name="show_crash_the_player_title">プレーヤーをクラッシュさせる項目を表示</string>
-    <string name="crash_the_player">プレイヤーをクラッシュさせる</string>
+    <string name="crash_the_player">プレーヤーをクラッシュさせる</string>
     <string name="feed_new_items">新しいフィードアイテム</string>
     <string name="error_report_channel_name">エラー報告通知</string>
     <string name="error_report_notification_toast">エラーが発生しました。通知をご覧ください</string>
@@ -668,7 +668,7 @@
     <string name="feed_show_hide_streams">ストリームの表示/非表示</string>
     <string name="feed_show_watched">完全に視聴済み</string>
     <string name="feed_show_partially_watched">一部視聴済み</string>
-    <string name="feed_show_upcoming">今後</string>
+    <string name="feed_show_upcoming">配信予定</string>
     <string name="left_gesture_control_summary">プレーヤー画面の左半分で使用するジェスチャーを選択</string>
     <string name="left_gesture_control_title">左側のジェスチャー動作</string>
     <string name="right_gesture_control_summary">プレーヤー画面の右半分で使用するジェスチャーを選択</string>
@@ -686,7 +686,7 @@
     <string name="prefer_descriptive_audio_summary">視覚障害者向けの音声解説付きトラックが利用可能な場合は、それを選択</string>
     <string name="play_queue_audio_track">音声: %s</string>
     <string name="unknown_audio_track">不明</string>
-    <string name="select_audio_track_external_players">外部プレイヤー用の音声トラックを選択</string>
+    <string name="select_audio_track_external_players">外部プレーヤー用の音声トラックを選択</string>
     <string name="audio_track_type_original">オリジナル</string>
     <string name="prefer_original_audio_title">オリジナル音声を優先</string>
     <string name="prefer_original_audio_summary">言語に関係なくオリジナルの音声トラックを選択</string>
@@ -719,12 +719,12 @@
     <string name="toggle_fullscreen">フルスクリーンに切り替える</string>
     <string name="next_stream">次のストリーム</string>
     <string name="open_play_queue">再生キューを開く</string>
-    <string name="forward">フォワード</string>
+    <string name="forward">早送り</string>
     <string name="rewind">巻き戻し</string>
     <string name="replay">リプレイ</string>
     <string name="play">再生</string>
     <string name="more_options">その他のオプション</string>
-    <string name="duration">期間</string>
+    <string name="duration">再生時間</string>
     <string name="previous_stream">前のストリーム</string>
     <string name="image_quality_title">画像品質</string>
     <string name="question_mark">？</string>

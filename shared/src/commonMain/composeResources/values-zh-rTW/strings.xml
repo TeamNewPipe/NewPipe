@@ -87,4 +87,16 @@
     <string name="download">下載</string>
     <string name="add_to_playlist">新增至播放清單</string>
     <string name="always_ask_open_action">總是詢問</string>
+    <string name="clear">清除</string>
+    <string name="search_no_results">沒有結果</string>
+    <string name="settings_category_player_behavior_title">行為</string>
+    <string name="preferred_open_action_settings_title">偏好的「開啟」動作</string>
+    <string name="show_info">顯示資訊</string>
+    <string name="enqueue_stream">加入佇列</string>
+    <string name="minimize_on_exit_none_description">無</string>
+    <string name="minimize_on_exit_background_description">最小化為背景播放器</string>
+    <string name="permission_display_over_apps">給予顯示在其他應用程式上層的權限</string>
+    <string name="autoplay_title">自動播放</string>
+    <string name="always">總是</string>
+    <string name="never">從不</string>
 </resources>
