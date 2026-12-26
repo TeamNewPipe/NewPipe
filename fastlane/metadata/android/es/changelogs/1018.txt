@@ -1,0 +1,10 @@
+Correcciones:
+- Guardado del progreso cada segundo.
+- Volver al modo vertical al terminar un vídeo a pantalla completa.
+- Evitar recortes en las marcas de tiempo de los capítulos.
+- Eliminar etiquetas duplicadas en subtítulos automáticos.
+- Corregir la exportación de la base de datos.
+- Evitar que NewPipe pase a primer plano ante errores.
+- [Bandcamp] Cookie aleatoria para el carrito.
+- [YouTube] Corregir el recuento de visualizaciones de Shorts.
+- [PeerTube] Rechazar enlaces de OneDrive.

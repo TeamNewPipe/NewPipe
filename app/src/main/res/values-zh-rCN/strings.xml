@@ -93,7 +93,7 @@
     <string name="settings_file_replacement_character_summary">这个值将替换无效字符</string>
     <string name="charset_letters_and_digits">字母和数字</string>
     <string name="charset_most_special_characters">多数特殊字符</string>
-    <string name="search_no_results">没有结果</string>
+    <string name="search_no_results">无结果</string>
     <string name="no_subscribers">无人订阅</string>
     <plurals name="subscribers">
         <item quantity="other">%s 位订阅者</item>

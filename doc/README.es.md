@@ -22,7 +22,7 @@
 <p align="center"><a href="https://newpipe.net">Website</a> &bull; <a href="https://newpipe.net/blog/">Blog</a> &bull; <a href="https://newpipe.net/FAQ/">FAQ</a> &bull; <a href="https://newpipe.net/press/">Press</a></p>
 <hr>
 
-*Read this document in other languages: [Deutsch](/doc/README.de.md), [English](/doc/README.md),
+*Leer este documento en otros idiomas: [Deutsch](/doc/README.de.md), [English](/doc/README.md),
 [Español](/doc/README.es.md), [Français](/doc/README.fr.md), [हिन्दी](/doc/README.hi.md),
 [Italiano](/doc/README.it.md), [한국어](/doc/README.ko.md), [Português Brasil](/doc/README.pt_BR.md),
 [Português Portugal](/doc/README.pt_PT.md), [Polski](/doc/README.pl.md), [ਪੰਜਾਬੀ
@@ -30,15 +30,15 @@
 [Soomaali](/doc/README.so.md), [Türkçe](/doc/README.tr.md), [正體中文](/doc/README.zh_TW.md),
 [অসমীয়া](/doc/README.asm.md), [Српски](/doc/README.sr.md), [العربية](/doc/README.ar.md)*
 
-> [!warning] <b>THIS APP IS IN BETA, SO YOU MAY ENCOUNTER BUGS. IF YOU DO, OPEN AN ISSUE IN OUR
-> GITHUB REPOSITORY BY FILLING OUT THE ISSUE TEMPLATE.</b>
+> [!warning] <b>ESTA APLICACIÓN SE ENCUENTRA EN FASE BETA, POR LO QUE PUEDES ENCONTRAR ERRORES. SI
+> ES ASÍ, ABRE UNA INCIDENCIA EN NUESTRO REPOSITORIO DE GITHUB RELLENANDO LA PLANTILLA DE
+> INCIDENCIAS.</b>
 > 
 > <b>COLOCAR NEWPIPE O CUALQUIER FORK DE NEWPIPE EN LA GOOGLE PLAY STORE VIOLARÁ SUS TÉRMINOS Y
 > CONDICIONES.</b>
 > 
-> <b>"NewPipe" IS A REGISTERED WORD MARK SUBJECT TO [ITS TRADEMARK
-> POLICY](https://newpipe-ev.de/policy/trademark/). INFRINGING APPLICATIONS WILL NOT BE
-> TOLERATED.</b>
+> <b>«NewPipe» ES UNA MARCA DENOMINATIVA REGISTRADA SUJETA A [SU POLÍTICA DE
+> MARCAS](https://newpipe-ev.de/policy/trademark/). NO SE TOLERARÁN LOS USOS INFRACTORES.</b>
 
 ## Capturas de Pantalla
 
@@ -55,9 +55,9 @@
 [<img src="/fastlane/metadata/android/en-US/images/tenInchScreenshots/09.png" width=405>](/fastlane/metadata/android/en-US/images/tenInchScreenshots/09.png)
 [<img src="/fastlane/metadata/android/en-US/images/tenInchScreenshots/10.png" width=405>](/fastlane/metadata/android/en-US/images/tenInchScreenshots/10.png)
 
-### Servicios compatibles
+### Servicios soportados
 
-Actualmente, NewPipe es compatible con estos servicios:
+Actualmente, NewPipe soporta estos servicios:
 
 <!-- We link to the service websites separately to avoid people accidentally opening a website they didn't want to. -->
 * YouTube ([website](https://www.youtube.com/)) y YouTube Music
@@ -69,116 +69,132 @@ Actualmente, NewPipe es compatible con estos servicios:
 * media.ccc.de ([website](https://media.ccc.de/))
   ([wiki](https://en.wikipedia.org/wiki/Chaos_Computer_Club))
 
-Como puedes ver, NewPipe es compatible con múltiples servicios de vídeo y audio. Aunque comenzó con
-YouTube, otros usuarios han ido añadiendo más servicios a lo largo de los años, ¡Lo que ha hecho que
+Como puedes ver, NewPipe es compatible con múltiples servicios de vídeo y audio. Aunque empezó con
+YouTube, otros usuarios han ido añadiendo más servicios a lo largo de los años, ¡lo que ha hecho que
 NewPipe sea cada vez más versátil!
 
 En parte por las circunstancias y en parte por su popularidad, YouTube es el servicio más compatible
 de entre todos estos. Si utilizas o conoces alguno de estos otros servicios, ¡Ayúdanos a mejorar la
 compatibilidad con ellos! Buscamos mantenedores para SoundCloud y PeerTube.
 
-If you intend to add a new service, please get in touch with us first! Our
-[docs](https://teamnewpipe.github.io/documentation/) provide more information on how a new service
-can be added to the app and to the [NewPipe
+Si tienes pensado añadir un nuevo servicio, ¡ponte primero en contacto con nosotros! En nuestra
+[documentación](https://teamnewpipe.github.io/documentation/) encontrarás más información sobre cómo
+añadir un nuevo servicio a la aplicación y al [NewPipe
 Extractor](https://github.com/TeamNewPipe/NewPipeExtractor).
 
 ## Descripción
 
-NewPipe no usa ninguna librería del framework de Google, ni la API de YouTube. Los sitios web
-solamente se analizan para extraer la información requerida, por lo que esta app se puede usar sin
-los servicios de Google instalados. Además, no se necesita una cuenta de YouTube para usar NewPipe,
-que es un programa libre {1}copyleft{2}.
+NewPipe funciona obteniendo los datos necesarios de la API oficial (por ejemplo, PeerTube) del
+servicio que estés utilizando. Si la API oficial tiene restricciones (por ejemplo, YouTube) para
+nuestros fines, o es de código cerrado, la aplicación analiza el sitio web o utiliza una API interna
+en su lugar. Esto significa que no necesitas tener una cuenta en ningún servicio para utilizar
+NewPipe.
 
 Además, al tratarse de software libre y de código abierto, ni la aplicación ni el Extractor utilizan
 bibliotecas o marcos de trabajo propietarios, como Google Play Services. Esto significa que puedes
-utilizar NewPipe en dispositivos o ROMs personalizadas que no tengan instaladas las aplicaciones de
+utilizar NewPipe en dispositivos o ROM personalizadas que no tengan instaladas las aplicaciones de
 Google.
 
 ### Características
 
-* Buscar videos
-* No requiere inicio de sesión
-* Mostrar información general sobre videos
-* Mirar videos de YouTube
-* Modo de solo audio en videos de YouTube
-* Modo pop-up (reproductor flotante)
-* Elegir un reproductor de video externo para mirar videos
-* Descargar videos
-* Descargar solo audio
-* Abrir videos en Kodi
-* Mostrar videos próximos/relacionados
-* Buscar a través de YouTube en un idioma específico
-* Mirar/Bloquear videos restringidos por edad
-* Mostrar información general sobre canales
-* Buscador de canales
-* Mirar videos de un canal
-* Soporte Orbot/Tor (todavía no directamente)
-* Soporte para videos en 1080p/2K/4K
-* Historial de videos vistos
-* Suscripción a canales
-* Historial de búsquedas
-* Buscar/Mirar listas de reproducción
+* Disfruta de vídeos con resoluciones de hasta 4K
+* Escucha el audio en segundo plano, cargando solo la reproducción de audio para ahorrar datos
+* Modo emergente (reproductor flotante, también conocido como «imagen en imagen»)
+* Ver retransmisiones en vivo
+* Mostrar/ocultar subtítulos/subtítulos para sordos
+* Buscar vídeos y archivos de audio (en YouTube también puedes especificar el idioma del contenido)
+* Añadir vídeos a la cola (y, si se desea, guardarlos como listas de reproducción locales)
+* Mostrar u ocultar información general sobre los vídeos (como la descripción y las etiquetas)
+* Mostrar/ocultar vídeos siguientes/relacionados
+* Mostrar/ocultar comentarios
+* Buscar vídeos, archivos de audio, canales, listas de reproducción y álbumes
+* Explora los vídeos y archivos de audio de un canal
+* Suscríbete a canales (¡sí, sin tener que iniciar sesión en ninguna cuenta!)
+* Recibe notificaciones sobre los nuevos vídeos de los canales a los que estás suscrito
+* Crear y editar grupos de canales (para facilitar la navegación y la gestión)
+* Explora los flujos de vídeo generados a partir de tus grupos de canales
+* Ver y buscar en tu historial de visualizaciones
+* Buscar y ver listas de reproducción (se trata de listas de reproducción remotas, lo que significa
+  que se obtienen del servicio en el que estás navegando)
+* Crear y editar listas de reproducción locales (estas se crean y se guardan dentro de la
+  aplicación, y no tienen nada que ver con ningún servicio)
+* Descargar vídeos, archivos de audio y subtítulos (subtítulos ocultos)
+* Abrir en Kodi
+* Ver/bloquear contenidos con restricción de edad
 
 <!-- Hidden span to keep old links compatible. You should remove this span if you're translating the README into another language.-->
 <span id="updates"></span>
 
-## Instalación y Actualizaciones
-Se puede instalar NewPipe usando uno de los métodos siguientes:
- 1. Agregando nuestro repositorio personalizado a F-Droid e instalarlo desde allí. Las instrucciones
-    están [aquí]{1}.
- 2. Descargando el archivo APK de [aquí](https://github.com/TeamNewPipe/NewPipe/releases) y
-    posteriormente instalarlo.
- 3. Usando el repositorio oficial de F-Droid. Este es el método más lento para obtener
-    actualizaciones, ya que F-Droid debe reconocer los cambios, construir el APK aparte, firmarlo
-    con una clave, y finalmente publicar la actualización.
- 4. Construyendo la app usted mismo. Este es el modo más rápido para obtener nuevas características
-    en su dispositivo, pero es mucho más complicado, así que recomendamos uno de los otros métodos.
- 5. Respalde su información a través de Ajustes > Contenido > Exportar base de datos; esto guardará
-    su historial (videos vistos y búsquedas), suscripciones, listas de reproducción y ajustes.
+## Instalación y actualizaciones
+Puedes instalar NewPipe mediante uno de los siguientes métodos:
+ 1. Añade nuestro repositorio personalizado a F-Droid e instálalo desde allí. Las instrucciones
+    están aquí: https://newpipe.net/FAQ/tutorials/install-add-fdroid-repo/
+ 2. Descarga el APK desde [GitHub Releases](https://github.com/TeamNewPipe/NewPipe/releases),
+    [comprueba la clave de firma](#apk-info) e instálalo.
+ 3. Actualización a través de F-Droid. Este es el método más lento para obtener actualizaciones, ya
+    que F-Droid debe detectar los cambios, compilar el APK por sí mismo, firmarlo y, a continuación,
+    enviar la actualización a los usuarios.
+ 4. Crea tú mismo un APK de depuración. Esta es la forma más rápida de disfrutar de las nuevas
+    funciones en tu dispositivo, pero resulta mucho más complicada, por lo que te recomendamos que
+    utilices alguno de los otros métodos.
+ 5. Si te interesa una función concreta o una corrección de errores incluida en una solicitud de
+    incorporación de cambios (Pull Request) de este repositorio, también puedes descargar su APK
+    directamente desde la propia solicitud. Lee la descripción de la solicitud para ver las
+    instrucciones. Lo mejor de los APK específicos de cada solicitud es que se instalan junto a la
+    aplicación oficial, por lo que no tienes que preocuparte por perder tus datos ni por estropear
+    nada.
 
-Recomendamos el método 1 para la mayoría de usuarios. Los APKs instalados usando método 1 y 2 son
-compatibles entre sí, pero no lo son con los instalados usando el método 3. Esto es debido a la
-clave de firmado, ya que los métodos 1 y 2 usan la misma clave (la nuestra), pero el método 3 usa
-una clave diferente (la de F-Droid). El método 4 excluye totalmente una clave de firmado. Las claves
-de firmado aseguran que el usuario no esté siendo engañado para instalar/actualizar una APK
-maliciosa.
+Recomendamos el método 1 para la mayoría de los usuarios. Los APK instalados mediante el método 1 o
+el 2 son compatibles entre sí (lo que significa que, si has instalado NewPipe mediante el método 1 o
+el 2, también puedes actualizar NewPipe utilizando el otro), pero no con los instalados mediante el
+método 3. Esto se debe a que para los métodos 1 y 2 se utiliza la misma clave de firma (la nuestra),
+mientras que para el método 3 se utiliza una clave de firma diferente (la de F-Droid). La
+compilación de un APK de depuración mediante el método 4 excluye por completo el uso de una clave.
+Las claves de firma ayudan a garantizar que no se engañe al usuario para que instale una
+actualización maliciosa de una aplicación. Al utilizar el método 5, cada APK se firma con una clave
+aleatoria diferente proporcionada por GitHub Actions, por lo que ni siquiera es posible
+actualizarlo. Tendrás que hacer una copia de seguridad y restaurar los datos de la aplicación cada
+vez que desees utilizar un nuevo APK.
 
-Además, si quiere cambiar el método de instalación por alguna razón (por ejemplo: la funcionalidad
-del núcleo de NewPipe se rompe o F-Droid aún no publica la actualización), recomendamos el siguiente
-procedimiento:
-1. Desinstale NewPipe.
-2. Descargue el APK con un método distinto e instálelo.
-3. Importe la información (la base de datos extraída del paso 1) a través de Ajustes > Contenido >
-   Importar base de datos. Tenga en cuenta que esta opción superpondrá su historial actual (tanto de
-   vídeos como de búsquedas), sus listas de reproducción y (opcionalmente) sus configuraciones.
-4. Importa los datos del paso 1 a través de Ajustes > Respaldar y restaurar > Importar base de datos
+Mientras tanto, si por cualquier motivo quieres cambiar de fuente (por ejemplo, si la funcionalidad
+principal de NewPipe deja de funcionar y F-Droid aún no dispone de la última actualización), te
+recomendamos que sigas este procedimiento:
+1. Haz una copia de seguridad de tus datos a través de Ajustes > Copia de seguridad y restauración >
+   Exportar base de datos para conservar tu historial, tus suscripciones y tus listas de
+   reproducción
+2. Desinstalar NewPipe
+3. Descarga el APK de la nueva fuente e instálalo
+4. Importa los datos del paso 1 a través de Configuración > Copia de seguridad y restauración >
+   Importar base de datos
 
-> [!Note] When you're importing a database into the official app, always make sure that it is the
-> one you exported _from_ the official app. If you import a database exported from an APK other than
-> the official app, it may break things. Such an action is unsupported, and you should only do so
-> when you're absolutely certain you know what you're doing.
+> [!Note] Cuando importes una base de datos a la aplicación oficial, asegúrate siempre de que sea la
+> que has exportado _desde_ la aplicación oficial. Si importas una base de datos exportada desde un
+> APK que no sea la aplicación oficial, podrías provocar errores. Esta acción no está soportada, y
+> solo debes realizarla si estás absolutamente seguro de lo que estás haciendo.
 
-### Info. del APK
+### Información de APK
 
-This is the SHA fingerprint of NewPipe's signing key to verify downloaded APKs which are signed by
-us. The fingerprint is also available on [NewPipe's website](https://newpipe.net#download). This is
-relevant for method 2.
+Esta es la huella SHA de la clave de firma de NewPipe, que sirve para verificar los archivos APK
+descargados que han sido firmados por nosotros. La huella también está disponible en [la página web
+de NewPipe](https://newpipe.net#download). Esto es relevante para el método 2.
 ```
 CB:84:06:9B:D6:81:16:BA:FA:E5:EE:4E:E5:B0:8A:56:7A:A6:D8:98:40:4E:7C:B1:2F:9E:75:6D:F5:CF:5C:AB
 ```
 
 ## Contribución
-Si tiene ideas, traducciones, cambios de diseño, limpieza de código o cambios grandes de código, su
-ayuda es siempre bienvenida. ¡Cuanto más hagamos, NewPipe será mucho mejor!
+Tanto si tienes ideas, traducciones, cambios de diseño, limpieza de código o incluso modificaciones
+importantes en el código, tu ayuda siempre es bienvenida. ¡La aplicación mejora cada vez más con
+cada aportación, sea grande o pequeña! Si quieres participar, consulta nuestras [notas para
+colaboradores](/.github/CONTRIBUTING.md).
 
 <a href="https://hosted.weblate.org/engage/newpipe/">
 <img src="https://hosted.weblate.org/widgets/newpipe/-/287x66-grey.png" alt="Translation status" />
 </a>
 
 ## Donar
-Si te gusta NewPipe, estaremos felices con una donación. Puede enviar bitcoin o donar a través de
-Bountysource o Liberapay. Visita nuestro [sitio web](https://newpipe.net/donate) para más
-información.
+Si te gusta NewPipe, puedes enviarnos una donación. Preferimos Liberapay, ya que es de código
+abierto y sin ánimo de lucro. Para obtener más información sobre cómo hacer donaciones a NewPipe,
+visita nuestra [página web](https://newpipe.net/donate).
 
 <table>
   <tr>
@@ -190,17 +206,17 @@ información.
 
 ## Política de privacidad
 
-El proyecto NewPipe tiene como objetivo ofrecer una experience privada y anónima al usar servicios
-web multimedia. Por lo tanto, la app no recoleta ningún tipo de información sin tu consentimiento.
-La politica de privacidad de NewPipe explica en detalle qué información es enviada y almacenada
-cuando envía un informe de error o comenta en [nuestro blog](https://newpipe.net/legal/privacy/).
-Puede encontrar el documento [aquí]{2}.
+El proyecto NewPipe tiene como objetivo ofrecer una experiencia privada y anónima a la hora de
+utilizar servicios multimedia en línea. Por ello, la aplicación no recopila ningún dato sin tu
+consentimiento. La política de privacidad de NewPipe explica detalladamente qué datos se envían y
+almacenan cuando envías un informe de error o dejas un comentario en nuestro blog. Puedes consultar
+el documento [aquí](https://newpipe.net/legal/privacy/).
 
 ## Licencia
 [![GNU GPLv3
 Image](https://www.gnu.org/graphics/gplv3-127x51.png)](https://www.gnu.org/licenses/gpl-3.0.en.html)
 
-NewPipe es Software Libre: Puede usarlo, estudiarlo, compartirlo y mejorarlo a su voluntad. Más
-específicamente, puede redistribuirlo y/o modificarlo bajo los términos de la [GNU General Public
-License](https://www.gnu.org/licenses/gpl.html) publicada por la Free Software Foundation tanto si
-usa la versión 3 o posterior de la licencia.
+NewPipe es software libre: puedes utilizarlo, estudiarlo, compartirlo y mejorarlo como desees. En
+concreto, puedes redistribuirlo y/o modificarlo según los términos de la [Licencia Pública General
+de GNU](https://www.gnu.org/licenses/gpl.html), tal y como la ha publicado la Free Software
+Foundation, ya sea la versión 3 de la licencia o (a tu elección) cualquier versión posterior.

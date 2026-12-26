@@ -1,0 +1,9 @@
+Mostrar capítulos en barra de reproducción.\
+[YouTube] Soporte para pestañas «Podcasts» y «Cursos».\
+Mejorados títulos del menú de búsqueda.\
+Mostrar nombres completos de subtítulos cuando estén disponibles.\
+Arreglos reproductor: atenuación de audio, pantallas negras y enlaces con marcas de tiempo.\
+[YouTube] Pequeñas correcciones.\
+Mejoras internas y correcciones.
+
+Gracias a los estudiantes de ingeniería de software de ANU por contribuir a NewPipe como parte de su proyecto de software libre.

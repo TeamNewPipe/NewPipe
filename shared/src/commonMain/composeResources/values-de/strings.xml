@@ -388,4 +388,6 @@
     <string name="no_playlist_bookmarked_yet">Noch keine Lesezeichen für Wiedergabelisten</string>
     <string name="select_a_feed_group">Eine Feed-Gruppe auswählen</string>
     <string name="no_feed_group_created_yet">Noch keine Feed-Gruppe erstellt</string>
+    <string name="clear">Löschen</string>
+    <string name="search_no_results">Keine Ergebnisse</string>
 </resources>
