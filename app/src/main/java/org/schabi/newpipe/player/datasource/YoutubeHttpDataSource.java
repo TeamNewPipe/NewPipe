@@ -42,6 +42,7 @@ import com.google.common.collect.Sets;
 import com.google.common.net.HttpHeaders;
 
 import org.schabi.newpipe.DownloaderImpl;
+import org.schabi.newpipe.util.InfoCache;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -243,6 +244,11 @@ public final class YoutubeHttpDataSource extends BaseDataSource implements HttpD
         @NonNull
         @Override
         public YoutubeHttpDataSource createDataSource() {
+            // clear the metadata cache before the playback source is created
+            // helps alleviate issue #13824 until a permanent fix is found
+            // https://github.com/TeamNewPipe/NewPipe/issues/13824
+            InfoCache.getInstance().clearCache();
+
             final YoutubeHttpDataSource dataSource = new YoutubeHttpDataSource(
                     connectTimeoutMs,
                     readTimeoutMs,
