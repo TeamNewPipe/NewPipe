@@ -154,6 +154,9 @@ public abstract class PlayerUi {
     public void onMuteUnmuteChanged(final boolean isMuted) {
     }
 
+    public void onSleepTimerChanged(final boolean isActive) {
+    }
+
     /**
      * @see com.google.android.exoplayer2.Player.Listener#onTracksChanged(Tracks)
      * @param currentTracks the available tracks information

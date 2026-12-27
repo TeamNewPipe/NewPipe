@@ -432,6 +432,7 @@ public abstract class VideoPlayerUi extends PlayerUi implements SeekBar.OnSeekBa
 
     protected void setupElementsVisibility() {
         setMuteButton(player.isMuted());
+        setSleepTimerButton(player.getSleepTimer().isActive());
         animateRotation(binding.moreOptionsButton, DEFAULT_CONTROLS_DURATION, 0);
     }
 
@@ -1021,6 +1022,17 @@ public abstract class VideoPlayerUi extends PlayerUi implements SeekBar.OnSeekBa
     public void onMuteUnmuteChanged(final boolean isMuted) {
         super.onMuteUnmuteChanged(isMuted);
         setMuteButton(isMuted);
+    }
+
+    @Override
+    public void onSleepTimerChanged(final boolean isActive) {
+        super.onSleepTimerChanged(isActive);
+        setSleepTimerButton(isActive);
+    }
+
+    private void setSleepTimerButton(final boolean isActive) {
+        binding.sleepTimerButton.setImageDrawable(AppCompatResources.getDrawable(context, isActive
+                ? R.drawable.ic_sleep_timer_on : R.drawable.ic_sleep_timer_off));
     }
 
     private void setMuteButton(final boolean isMuted) {

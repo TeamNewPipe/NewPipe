@@ -464,6 +464,14 @@
     <string name="processing_may_take_a_moment">Processing… May take a moment</string>
     <string name="mute">Mute</string>
     <string name="unmute">Unmute</string>
+    <string name="sleep_timer">Sleep timer</string>
+    <!-- %s is the time left, e.g. 09:41 -->
+    <string name="sleep_timer_time_left">Sleep timer (%s left)</string>
+    <string name="sleep_timer_end_of_video">End of video</string>
+    <!-- %s is a duration, e.g. 15 minutes -->
+    <string name="sleep_timer_set">Playback will pause in %s</string>
+    <string name="sleep_timer_set_end_of_video">Playback will pause at the end of this video</string>
+    <string name="sleep_timer_turned_off">Sleep timer turned off</string>
     <string name="set_as_playlist_thumbnail">Set as playlist thumbnail</string>
     <string name="unset_playlist_thumbnail">Unset permanent thumbnail</string>
     <string name="bookmark_playlist">Bookmark Playlist</string>

@@ -24,6 +24,7 @@ import static com.google.android.exoplayer2.Player.DISCONTINUITY_REASON_SEEK_ADJ
 import static com.google.android.exoplayer2.Player.DISCONTINUITY_REASON_SKIP;
 import static com.google.android.exoplayer2.Player.DiscontinuityReason;
 import static com.google.android.exoplayer2.Player.Listener;
+import static com.google.android.exoplayer2.Player.PLAY_WHEN_READY_CHANGE_REASON_END_OF_MEDIA_ITEM;
 import static com.google.android.exoplayer2.Player.REPEAT_MODE_ALL;
 import static com.google.android.exoplayer2.Player.REPEAT_MODE_OFF;
 import static com.google.android.exoplayer2.Player.REPEAT_MODE_ONE;
@@ -55,6 +56,7 @@ import android.content.IntentFilter;
 import android.content.SharedPreferences;
 import android.graphics.Bitmap;
 import android.media.AudioManager;
+import android.os.SystemClock;
 import android.support.v4.media.session.MediaSessionCompat;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -270,6 +272,10 @@ public final class Player implements PlaybackListener, Listener {
     private final SharedPreferences prefs;
     @NonNull
     private final HistoryRecordManager recordManager;
+
+    @NonNull
+    private final SleepTimer sleepTimer = new SleepTimer(AndroidSchedulers.mainThread(),
+            SystemClock::elapsedRealtime, this::pause, this::onSleepTimerChanged);
 
     private boolean screenOn = true;
 
@@ -634,6 +640,7 @@ public final class Player implements PlaybackListener, Listener {
                 .build();
         simpleExoPlayer.addListener(this);
         simpleExoPlayer.setPlayWhenReady(playOnReady);
+        simpleExoPlayer.setPauseAtEndOfMediaItems(sleepTimer.isEndOfVideo());
         simpleExoPlayer.setSeekParameters(PlayerHelper.getSeekParameters(context));
         simpleExoPlayer.setWakeMode(C.WAKE_MODE_NETWORK);
         simpleExoPlayer.setHandleAudioBecomingNoisy(true);
@@ -699,6 +706,7 @@ public final class Player implements PlaybackListener, Listener {
             Log.d(TAG, "destroy() called");
         }
 
+        sleepTimer.cancel();
         saveStreamProgressState();
         setRecovery();
         stopActivityBinding();
@@ -1064,6 +1072,12 @@ public final class Player implements PlaybackListener, Listener {
                 ? com.google.android.exoplayer2.Player.STATE_IDLE
                 : simpleExoPlayer.getPlaybackState();
         updatePlaybackState(playWhenReady, playbackState);
+
+        if (playWhenReady) {
+            sleepTimer.onPlaybackStarted();
+        } else if (reason == PLAY_WHEN_READY_CHANGE_REASON_END_OF_MEDIA_ITEM) {
+            sleepTimer.onVideoEnded();
+        }
     }
 
     @Override
@@ -1354,6 +1368,26 @@ public final class Player implements PlaybackListener, Listener {
 
     public boolean isMuted() {
         return !exoPlayerIsNull() && simpleExoPlayer.getVolume() == 0;
+    }
+    //endregion
+
+
+
+    /*//////////////////////////////////////////////////////////////////////////
+    // Sleep timer
+    //////////////////////////////////////////////////////////////////////////*/
+    //region Sleep timer
+
+    @NonNull
+    public SleepTimer getSleepTimer() {
+        return sleepTimer;
+    }
+
+    private void onSleepTimerChanged() {
+        if (!exoPlayerIsNull()) {
+            simpleExoPlayer.setPauseAtEndOfMediaItems(sleepTimer.isEndOfVideo());
+        }
+        UIs.call(ui -> ui.onSleepTimerChanged(sleepTimer.isActive()));
     }
     //endregion
 

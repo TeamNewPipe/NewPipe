@@ -34,6 +34,11 @@
         app:showAsAction="ifRoom" />
 
     <item
+        android:id="@+id/action_sleep_timer"
+        android:title="@string/sleep_timer"
+        app:showAsAction="never" />
+
+    <item
         android:id="@+id/action_settings"
         android:orderInCategory="1"
         android:title="@string/settings"
