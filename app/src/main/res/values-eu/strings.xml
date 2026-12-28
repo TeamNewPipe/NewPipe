@@ -599,7 +599,7 @@
         <item quantity="one">Deskarga amaituta</item>
         <item quantity="other">%s deskarga amaituta</item>
     </plurals>
-    <string name="remote_search_suggestions">Urruneko bilaketa-iradokizunak</string>
+    <string name="remote_search_suggestions">Urruneko bilaketaren iradokizunak</string>
     <string name="local_search_suggestions">Tokiko bilaketa-iradokizunak</string>
     <string name="mark_as_watched">Ikusitako gisa markatu</string>
     <string name="main_page_content_swipe_remove">Irristatu elementuak kentzeko</string>

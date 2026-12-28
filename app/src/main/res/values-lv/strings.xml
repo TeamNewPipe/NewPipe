@@ -589,7 +589,7 @@
     <string name="description_select_enable">Ieslēgt teksta atlasīšanu video aprakstā</string>
     <string name="no_dir_yet">Lejupielādes mape vēl nav iestatīta, atlasiet noklusējuma lejupielādes mapi tagad</string>
     <string name="main_page_content_swipe_remove">Pavelciet atlasīto elementu pa kreisi vai labi, lai to aizvāktu</string>
-    <string name="local_search_suggestions">Lokālos meklēšanas ieteikumus</string>
+    <string name="local_search_suggestions">Lokālie meklēšanas ieteikumi</string>
     <string name="high_quality_larger">Augstas kvalitātes (lielāks)</string>
     <string name="check_for_updates">Pārbaudīt atjauninājumus</string>
     <string name="manual_update_description">Pašrocīgi veikt jaunas versijas pārbaudi</string>

@@ -587,14 +587,14 @@
     </plurals>
     <string name="main_page_content_swipe_remove">Geser agar item terbuang</string>
     <string name="detail_heart_img_view_description">Disukai oleh kreator</string>
-    <string name="local_search_suggestions">Saran pencarian setempat</string>
-    <string name="remote_search_suggestions">Saran pencarian jauh</string>
+    <string name="local_search_suggestions">Saran pencarian lokal</string>
+    <string name="remote_search_suggestions">Saran pencarian remote</string>
     <plurals name="deleted_downloads_toast">
         <item quantity="other">Menghapus %1$s unduhan</item>
     </plurals>
     <string name="enqueue_next_stream">tambahkan ke selanjutnya</string>
     <string name="enqueued_next">telah ditambahkan ke selanjutnya</string>
-    <string name="start_main_player_fullscreen_summary">Jangan memulai video di pemutar mini, tetapi langsung beralih ke mode layar penuh, jika rotasi otomatis terkunci. Anda masih dapat mengakses pemutar mini dengan keluar dari layar penuh</string>
+    <string name="start_main_player_fullscreen_summary">Jangan memulai memutar video di mini player, tapi nyalakan langsung di mode layar penuh, jika rotasi otomatis terkunci. Anda tetap dapat mengakses mini player dengan keluar dari layar penuh</string>
     <string name="processing_may_take_a_moment">Memproses… Mungkin butuh waktu sebentar</string>
     <string name="check_for_updates">Periksa Pembaruan</string>
     <string name="manual_update_description">Periksa secara manual untuk melihat aplikasi versi baru</string>

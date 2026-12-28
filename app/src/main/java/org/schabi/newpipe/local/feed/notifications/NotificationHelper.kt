@@ -6,6 +6,7 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
+import android.net.Uri
 import android.os.Build
 import android.provider.Settings
 import androidx.core.app.NotificationCompat
@@ -92,8 +93,7 @@ class NotificationHelper(val context: Context) {
     ) {
         if (manager.areNotificationsEnabled()) {
             newStreams.forEach { stream ->
-                val notification =
-                    createStreamNotification(stream, serviceId, channelIcon)
+                val notification = createStreamNotification(stream, serviceId, channelIcon)
                 manager.notify(stream.url.hashCode(), notification)
             }
         }
