@@ -5,7 +5,6 @@
 
 package net.newpipe.app.viewmodel.settings
 
-import androidx.lifecycle.ViewModel
 import com.russhwolf.settings.Settings
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -42,10 +41,10 @@ import org.koin.core.annotation.KoinViewModel
 
 @KoinViewModel
 class ContentSettingsViewModel(
-    private val settings: Settings,
+    settings: Settings,
     private val stringSetStore: StringSetStore,
     private val contentActions: ContentActions
-) : ViewModel() {
+) : PreferenceViewModel(settings) {
 
     val appLanguage: StateFlow<String>
         field = stringFlow(KEY_APP_LANGUAGE, DEFAULT_LOCALIZATION)
@@ -146,27 +145,9 @@ class ContentSettingsViewModel(
 
     override fun onCleared() = contentActions.applyContentLocalization()
 
-    private fun stringFlow(key: String, defaultValue: String) = MutableStateFlow(
-        settings.getString(key, defaultValue)
-    )
-
-    private fun booleanFlow(key: String, defaultValue: Boolean) = MutableStateFlow(
-        settings.getBoolean(key, defaultValue)
-    )
-
     private fun stringSetFlow(key: String, defaultValue: Set<String>) = MutableStateFlow(
         stringSetStore.get(key, defaultValue)
     )
-
-    private fun MutableStateFlow<String>.persist(key: String, newValue: String) {
-        settings.putString(key, newValue)
-        value = newValue
-    }
-
-    private fun MutableStateFlow<Boolean>.persist(key: String, newValue: Boolean) {
-        settings.putBoolean(key, newValue)
-        value = newValue
-    }
 
     private fun MutableStateFlow<Set<String>>.persist(key: String, newValue: Set<String>) {
         stringSetStore.put(key, newValue)

@@ -40,7 +40,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -57,9 +56,10 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import kotlinx.coroutines.launch
+import net.newpipe.app.composable.ConfirmationDialog
 import net.newpipe.app.composable.DialogTextField
 import net.newpipe.app.composable.ReorderableItem
+import net.newpipe.app.composable.SnackbarMessageEffect
 import net.newpipe.app.composable.TopAppBar
 import net.newpipe.app.composable.rememberReorderableListState
 import net.newpipe.app.composable.settingsContentInsets
@@ -133,7 +133,6 @@ fun PeertubeInstanceSettingsScreenContent(
     onMessageShown: () -> Unit = {},
     onNavigateUp: () -> Unit = {}
 ) {
-    val scope = rememberCoroutineScope()
     val snackbarHostState = remember { SnackbarHostState() }
     var showAddDialog by rememberSaveable { mutableStateOf(false) }
     var showRestoreDialog by rememberSaveable { mutableStateOf(false) }
@@ -158,15 +157,11 @@ fun PeertubeInstanceSettingsScreenContent(
         }
     }
 
-    LaunchedEffect(message) {
-        if (messageText == null) {
-            return@LaunchedEffect
-        }
-        // Showing the snackbar from the surrounding scope instead of this effect, so that marking
-        // the message as seen below cannot cancel it by restarting the effect
-        scope.launch { snackbarHostState.showSnackbar(messageText) }
-        onMessageShown()
-    }
+    SnackbarMessageEffect(
+        message = messageText,
+        snackbarHostState = snackbarHostState,
+        onShown = onMessageShown
+    )
 
     Scaffold(
         topBar = {
@@ -250,25 +245,14 @@ fun PeertubeInstanceSettingsScreenContent(
     }
 
     if (showRestoreDialog) {
-        AlertDialog(
-            onDismissRequest = { showRestoreDialog = false },
-            title = { Text(text = stringResource(Res.string.restore_defaults)) },
-            text = { Text(text = stringResource(Res.string.restore_defaults_confirmation)) },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        showRestoreDialog = false
-                        onRestoreDefaults()
-                    }
-                ) {
-                    Text(text = stringResource(Res.string.ok))
-                }
+        ConfirmationDialog(
+            onConfirm = {
+                showRestoreDialog = false
+                onRestoreDefaults()
             },
-            dismissButton = {
-                TextButton(onClick = { showRestoreDialog = false }) {
-                    Text(text = stringResource(Res.string.cancel))
-                }
-            }
+            onDismiss = { showRestoreDialog = false },
+            title = stringResource(Res.string.restore_defaults),
+            message = stringResource(Res.string.restore_defaults_confirmation)
         )
     }
 }
@@ -377,7 +361,6 @@ private fun AddInstanceDialog(
         },
         title = { Text(text = stringResource(Res.string.peertube_instance_add_title)) },
         text = {
-            // TODO: Replace with OutlinedTextField once the runtime crash is fixed in the library
             DialogTextField(
                 state = textFieldState,
                 placeholder = stringResource(Res.string.peertube_instance_add_help),

@@ -5,7 +5,6 @@
 
 package net.newpipe.app.viewmodel.settings
 
-import androidx.lifecycle.ViewModel
 import com.russhwolf.settings.Settings
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -28,9 +27,9 @@ import org.koin.core.annotation.KoinViewModel
 
 @KoinViewModel
 class PlayerNotificationSettingsViewModel(
-    private val settings: Settings,
+    settings: Settings,
     private val notificationActions: NotificationActions
-) : ViewModel() {
+) : PreferenceViewModel(settings) {
 
     val scaleToSquareImage: StateFlow<Boolean>
         field = booleanFlow(KEY_SCALE_TO_SQUARE_IMAGE, DEFAULT_SCALE_TO_SQUARE_IMAGE)
@@ -51,11 +50,11 @@ class PlayerNotificationSettingsViewModel(
     val compactSlots: StateFlow<Set<Int>>
         field = MutableStateFlow(storedCompactSlots())
 
-    fun setScaleToSquareImage(value: Boolean) = scaleToSquareImage.persist(KEY_SCALE_TO_SQUARE_IMAGE, value)
+    fun setScaleToSquareImage(value: Boolean) = scaleToSquareImage.persistAndRecreate(KEY_SCALE_TO_SQUARE_IMAGE, value)
 
-    fun setColorize(value: Boolean) = colorize.persist(KEY_COLORIZE, value)
+    fun setColorize(value: Boolean) = colorize.persistAndRecreate(KEY_COLORIZE, value)
 
-    fun setShowThumbnail(value: Boolean) = showThumbnail.persist(KEY_SHOW_THUMBNAIL, value)
+    fun setShowThumbnail(value: Boolean) = showThumbnail.persistAndRecreate(KEY_SHOW_THUMBNAIL, value)
 
     fun setSlotAction(slot: Int, action: NotificationAction) {
         settings.putInt(KEYS_SLOT[slot], action.id)
@@ -84,13 +83,8 @@ class PlayerNotificationSettingsViewModel(
         .filter { slot -> slot >= 0 }
         .toSet()
 
-    private fun booleanFlow(key: String, defaultValue: Boolean) = MutableStateFlow(
-        settings.getBoolean(key, defaultValue)
-    )
-
-    private fun MutableStateFlow<Boolean>.persist(key: String, newValue: Boolean) {
-        settings.putBoolean(key, newValue)
-        value = newValue
+    private fun MutableStateFlow<Boolean>.persistAndRecreate(key: String, newValue: Boolean) {
+        persist(key, newValue)
         notificationActions.recreatePlayerNotification()
     }
 }

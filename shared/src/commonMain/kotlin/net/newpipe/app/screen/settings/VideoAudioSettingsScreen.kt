@@ -5,18 +5,8 @@
 
 package net.newpipe.app.screen.settings
 
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.asPaddingValues
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.navigationBars
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
@@ -28,7 +18,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontStyle
@@ -44,7 +33,6 @@ import net.newpipe.app.composable.PreferenceRow
 import net.newpipe.app.composable.SettingOption
 import net.newpipe.app.composable.SettingsScaffold
 import net.newpipe.app.composable.SwitchPreference
-import net.newpipe.app.composable.TopAppBar
 import net.newpipe.app.composable.toEntries
 import net.newpipe.app.navigation.Destination
 import net.newpipe.app.navigation.LocalNavigator
@@ -432,9 +420,6 @@ fun VideoAudioSettingsScreenContent(
     val scope = rememberCoroutineScope()
     val snackbarHostState = remember { SnackbarHostState() }
     var showPopupPermissionGuide by rememberSaveable { mutableStateOf(false) }
-
-    val bestResolutionLabel = stringResource(Res.string.best_resolution)
-    val noLimitLabel = stringResource(Res.string.limit_data_usage_none_description)
 
     fun selectedTitle(entries: List<ListPreferenceEntry>, value: String) = entries.firstOrNull { it.value == value }?.title.orEmpty()
     val resolutionEntries = resolutionOptions(resolutionValues).toEntries()

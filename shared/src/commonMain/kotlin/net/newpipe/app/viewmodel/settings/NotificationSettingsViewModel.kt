@@ -5,7 +5,6 @@
 
 package net.newpipe.app.viewmodel.settings
 
-import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.russhwolf.settings.Settings
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -27,33 +26,18 @@ private const val STOP_TIMEOUT_MILLIS = 5_000L
 
 @KoinViewModel
 class NotificationSettingsViewModel(
-    private val settings: Settings,
+    settings: Settings,
     private val notificationActions: NotificationActions
-) : ViewModel() {
+) : PreferenceViewModel(settings) {
 
     val newStreamsNotificationsEnabled: StateFlow<Boolean>
-        field = MutableStateFlow(
-            settings.getBoolean(
-                KEY_ENABLE_STREAMS_NOTIFICATIONS,
-                DEFAULT_ENABLE_STREAMS_NOTIFICATIONS
-            )
-        )
+        field = booleanFlow(KEY_ENABLE_STREAMS_NOTIFICATIONS, DEFAULT_ENABLE_STREAMS_NOTIFICATIONS)
 
     val checkInterval: StateFlow<String>
-        field = MutableStateFlow(
-            settings.getString(
-                KEY_STREAMS_NOTIFICATIONS_INTERVAL,
-                DEFAULT_STREAMS_NOTIFICATIONS_INTERVAL
-            )
-        )
+        field = stringFlow(KEY_STREAMS_NOTIFICATIONS_INTERVAL, DEFAULT_STREAMS_NOTIFICATIONS_INTERVAL)
 
     val requiredNetwork: StateFlow<String>
-        field = MutableStateFlow(
-            settings.getString(
-                KEY_STREAMS_NOTIFICATIONS_NETWORK,
-                DEFAULT_STREAMS_NOTIFICATIONS_NETWORK
-            )
-        )
+        field = stringFlow(KEY_STREAMS_NOTIFICATIONS_NETWORK, DEFAULT_STREAMS_NOTIFICATIONS_NETWORK)
 
     val deviceNotificationsEnabled: StateFlow<Boolean>
         field = MutableStateFlow(notificationActions.areNotificationsEnabledOnDevice())
@@ -73,8 +57,7 @@ class NotificationSettingsViewModel(
         )
 
     fun setNewStreamsNotificationsEnabled(value: Boolean) {
-        settings.putBoolean(KEY_ENABLE_STREAMS_NOTIFICATIONS, value)
-        newStreamsNotificationsEnabled.value = value
+        newStreamsNotificationsEnabled.persist(KEY_ENABLE_STREAMS_NOTIFICATIONS, value)
         notificationActions.applyNewStreamsNotificationsEnabled()
     }
 
@@ -94,8 +77,7 @@ class NotificationSettingsViewModel(
 
     private fun MutableStateFlow<String>.persistAndReschedule(key: String, newValue: String) {
         if (newValue == value) return
-        settings.putString(key, newValue)
-        value = newValue
+        persist(key, newValue)
         notificationActions.applyNewStreamsCheckSchedule()
     }
 }

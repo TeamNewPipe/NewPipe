@@ -36,7 +36,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -50,9 +49,9 @@ import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
-import kotlinx.coroutines.launch
 import net.newpipe.app.composable.ConfirmationDialog
 import net.newpipe.app.composable.ReorderableItem
+import net.newpipe.app.composable.SnackbarMessageEffect
 import net.newpipe.app.composable.TopAppBar
 import net.newpipe.app.composable.rememberReorderableListState
 import net.newpipe.app.composable.settingsContentInsets
@@ -82,7 +81,6 @@ import newpipe.shared.generated.resources.main_page_content_swipe_remove
 import newpipe.shared.generated.resources.no_channel_subscribed_yet
 import newpipe.shared.generated.resources.no_feed_group_created_yet
 import newpipe.shared.generated.resources.no_playlist_bookmarked_yet
-import newpipe.shared.generated.resources.ok
 import newpipe.shared.generated.resources.placeholder_person
 import newpipe.shared.generated.resources.placeholder_thumbnail_playlist
 import newpipe.shared.generated.resources.restore_defaults
@@ -147,7 +145,6 @@ fun MainPageContentSettingsScreenContent(
     onSavedTabsInvalidShown: () -> Unit = {},
     onNavigateUp: () -> Unit = {}
 ) {
-    val scope = rememberCoroutineScope()
     val snackbarHostState = remember { SnackbarHostState() }
     var showAddDialog by rememberSaveable { mutableStateOf(false) }
     var openPicker by rememberSaveable { mutableStateOf<MainPageTabType?>(null) }
@@ -157,13 +154,11 @@ fun MainPageContentSettingsScreenContent(
     )
     val savedTabsInvalidText = stringResource(Res.string.saved_tabs_invalid_json)
 
-    LaunchedEffect(savedTabsInvalid) {
-        if (!savedTabsInvalid) {
-            return@LaunchedEffect
-        }
-        scope.launch { snackbarHostState.showSnackbar(savedTabsInvalidText) }
-        onSavedTabsInvalidShown()
-    }
+    SnackbarMessageEffect(
+        message = savedTabsInvalidText.takeIf { savedTabsInvalid },
+        snackbarHostState = snackbarHostState,
+        onShown = onSavedTabsInvalidShown
+    )
 
     Scaffold(
         topBar = {

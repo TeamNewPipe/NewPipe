@@ -5,7 +5,6 @@
 
 package net.newpipe.app.viewmodel.settings
 
-import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.russhwolf.settings.Settings
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -27,9 +26,9 @@ import org.koin.core.annotation.KoinViewModel
 
 @KoinViewModel
 class HistorySettingsViewModel(
-    private val settings: Settings,
+    settings: Settings,
     private val historyActions: HistoryActions
-) : ViewModel() {
+) : PreferenceViewModel(settings) {
 
     val watchHistoryEnabled: StateFlow<Boolean>
         field = booleanFlow(KEY_ENABLE_WATCH_HISTORY, DEFAULT_ENABLE_WATCH_HISTORY)
@@ -104,11 +103,4 @@ class HistorySettingsViewModel(
     }
 
     private fun storedRecaptchaCookies() = settings.getString(KEY_RECAPTCHA_COOKIES, DEFAULT_RECAPTCHA_COOKIES)
-
-    private fun booleanFlow(key: String, defaultValue: Boolean) = MutableStateFlow(settings.getBoolean(key, defaultValue))
-
-    private fun MutableStateFlow<Boolean>.persist(key: String, newValue: Boolean) {
-        settings.putBoolean(key, newValue)
-        value = newValue
-    }
 }

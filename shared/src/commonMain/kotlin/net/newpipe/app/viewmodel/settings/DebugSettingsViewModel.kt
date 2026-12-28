@@ -5,9 +5,7 @@
 
 package net.newpipe.app.viewmodel.settings
 
-import androidx.lifecycle.ViewModel
 import com.russhwolf.settings.Settings
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import net.newpipe.app.preferences.DebugPreferences.DEFAULT_ALLOW_DISPOSED_EXCEPTIONS
 import net.newpipe.app.preferences.DebugPreferences.DEFAULT_ALLOW_HEAP_DUMPING
@@ -20,7 +18,7 @@ import net.newpipe.app.preferences.DebugPreferences.KEY_SHOW_ORIGINAL_TIME_AGO
 import org.koin.core.annotation.KoinViewModel
 
 @KoinViewModel
-class DebugSettingsViewModel(private val settings: Settings) : ViewModel() {
+class DebugSettingsViewModel(settings: Settings) : PreferenceViewModel(settings) {
 
     val allowHeapDumping: StateFlow<Boolean>
         field = booleanFlow(KEY_ALLOW_HEAP_DUMPING, DEFAULT_ALLOW_HEAP_DUMPING)
@@ -49,13 +47,4 @@ class DebugSettingsViewModel(private val settings: Settings) : ViewModel() {
 
     fun setShowCrashThePlayer(value: Boolean) = showCrashThePlayer
         .persist(KEY_SHOW_CRASH_THE_PLAYER, value)
-
-    @Suppress("ktlint:standard:function-signature")
-    private fun booleanFlow(key: String, defaultValue: Boolean) =
-        MutableStateFlow(settings.getBoolean(key, defaultValue))
-
-    private fun MutableStateFlow<Boolean>.persist(key: String, newValue: Boolean) {
-        settings.putBoolean(key, newValue)
-        value = newValue
-    }
 }
