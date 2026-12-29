@@ -103,10 +103,10 @@ aplicațiile Google.
 * Urmărirea videoclipurilor Youtube
 * Ascultarea videoclipurilor Youtube
 * Modul popup (player plutitor)
-* Selectarea playerului de streaming pentru vizionarea videoclipului
+* Adaugă videoclipuri în coadă (și, opțional, salvează-le ca liste de redare locale)
 * Descărcarea videoclipurilor
 * Doar descărcarea sunetului
-* Deschiderea videoclipurilor cu Kodi
+* Afișează/ascunde comentariile
 * Expunerea videoclipurilor următoare/asociate
 * Căutarea YouTube într-o limbă specifică
 * Vizionarea/Blocarea materialului restricţionat în funcţie de vârstă

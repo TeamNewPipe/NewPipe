@@ -1,0 +1,1 @@
+Esta es una versión de corrección que soluciona los problemas con las retransmisiones en directo de media.ccc.de. ¡Que disfrutes programando!

@@ -59,7 +59,7 @@
     <string name="error_report_title">דוח שגיאה</string>
     <string name="all">הכול</string>
     <string name="disabled">מושבת</string>
-    <string name="clear">ניקוי</string>
+    <string name="clear">איפוס</string>
     <string name="general_error">שגיאה</string>
     <string name="network_error">שגיאת רשת</string>
     <string name="could_not_load_thumbnails">אין אפשרות לטעון את כל התמונות הממוזערות</string>
@@ -272,7 +272,7 @@
     <string name="error_occurred_detail">אירעה שגיאה: %1$s</string>
     <string name="no_streams_available_download">אין תזרימים זמינים להורדה</string>
     <string name="privacy_policy_title">מדיניות הפרטיות של NewPipe</string>
-    <string name="privacy_policy_encouragement">מיזם NewPipe שומר על הפרטיות שלך בצורה מאוד קפדנית. לפיכך, היישומון אינו אוסף נתונים ללא הסכמתך. \nמדיניות הפרטיות של NewPipe מסבירה בפרטי פרטים אילו נתונים נשלחים ומאוחסנים בעת שליחת דיווח על תקלה.</string>
+    <string name="privacy_policy_encouragement">מיזם NewPIpe לוקח את הפרטיות שלך ברצינות. לכן, היישומן לא אוסף נתונים עליך ללא הסכמתך.\nמדיניות הפרטיות של NewPipe מסבירה בפירוט אילו נתונים נשלחים ומאוחסנים בעת משלוח דיווח על קריסה.</string>
     <string name="read_privacy_policy">הצגת מדיניות הפרטיות</string>
     <string name="app_license">NewPipe הוא יישומון חופשי בהתאם לרישיון קופילפט: מותר לך להשתמש, לחקור, לשתף ולשפר בכל דרך שנראית לך. במיוחד מותר לך להפיץ מחדש ו/או לשנות תחת תנאי הרישיון הציבורי הכללי של GNU כפי שמופץ על ידי קרן התכנה החופשית, בין אם גרסה 3 של הרישיון או (לשיקולך) כל גרסה עדכנית יותר שלו.</string>
     <string name="title_last_played">התנגנו אחרונים</string>
@@ -328,7 +328,7 @@
     <string name="start_accept_privacy_policy">כדי לעמוד בדרישות האסדרה הכללית להגנה על מידע (GDPR), אנו מפנים את תשומת לבך למדיניות הפרטיות של NewPipe. נא לקרוא אותה בעיון רב. \nעליך לאשר את הסכמתך למדיניות כדי לשלוח לנו דיווחים על תקלות.</string>
     <string name="updates_setting_title">עדכונים</string>
     <string name="updates_setting_description">הצגת התראה כדי להודיע על עדכון ליישומון כשיוצאת גרסה חדשה לאור</string>
-    <string name="list_view_mode">מצב תצוגת רשימה</string>
+    <string name="list_view_mode">מצב רשימה</string>
     <string name="list">רשימה</string>
     <string name="grid">טבלה</string>
     <string name="auto">אוטומטית</string>
@@ -558,9 +558,9 @@
     <string name="georestricted_content">תוכן זה אינו זמין במדינה שלך.</string>
     <string name="restricted_video_no_stream">הצפייה בסרטון הזה מוגבלת בגיל. \nעקב מדיניות חדשה ב־YouTube בנוגע לסרטונים מוגבלי גיל, ל־NewPipe אין אפשרות לגשת לתזרימי הווידאו של השירות ולכן אין אפשרות לנגן אותם.</string>
     <string name="download_has_started">ההורדה החלה</string>
-    <string name="select_night_theme_toast">באפשרותך לבחור את ערכת העיצוב הלילית המועדפת עליך להלן</string>
+    <string name="select_night_theme_toast">להלן ניתן לבחור בערכת העיצוב הלילית שלך</string>
     <string name="night_theme_summary">נא לבחור את ערכת העיצוב הלילית המועדפת עליך — %s</string>
-    <string name="auto_device_theme_title">אוטומטי (לפי ערכת העיצוב של המכשיר)</string>
+    <string name="auto_device_theme_title">אוטומטי (ערכת העיצוב של המכשיר)</string>
     <string name="radio">ברירה</string>
     <string name="featured">מובילים</string>
     <string name="recaptcha_solve">לפתור</string>
@@ -594,7 +594,7 @@
     <string name="no_dir_yet">טרם הוגדרה תיקיית הורדה, נא לבחור את תיקיית ההורדה כעת</string>
     <string name="off">כבוי</string>
     <string name="on">פעיל</string>
-    <string name="tablet_mode_title">מצב מחשב לוח</string>
+    <string name="tablet_mode_title">מצב טאבלט</string>
     <string name="comments_are_disabled">תגובות מושבתות</string>
     <string name="dont_show">לא להציג</string>
     <string name="low_quality_smaller">איכות נמוכה (קטן יותר)</string>
@@ -837,7 +837,6 @@
     <string name="import_subscriptions_summary">ייבוא מנויים מייצוא קודם בקובץ .json</string>
     <string name="export_subscriptions_summary">ייצא את המינויים שלך לקובץ .json</string>
     <string name="import_from_previous_export">ייבוא מייצוא קודם</string>
-
     <string name="kao_dialog_more_info">פרטים</string>
     <string name="kao_solution">פתרון</string>
     <string name="api23_requirement_dialog_title">NewPipe מורידה את התמיכה באנדרואיד 5</string>

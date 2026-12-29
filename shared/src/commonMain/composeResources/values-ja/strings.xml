@@ -176,7 +176,7 @@
     <string name="download_path_audio_title">音声のダウンロード先フォルダー</string>
     <string name="download_path_audio_summary">ダウンロードした音声ファイルはここに保存されます</string>
     <string name="settings_file_charset_title">ファイル名に使用できる文字</string>
-    <string name="charset_letters_and_digits">文字と数字</string>
+    <string name="charset_letters_and_digits">文字と数字のみ</string>
     <string name="charset_most_special_characters">ほとんどの特殊文字</string>
     <string name="settings_file_replacement_character_summary">使用できない文字は、この値に置き換えられます</string>
     <string name="max_retry_msg">最大再試行回数</string>
@@ -357,7 +357,7 @@
     <string name="select_a_kiosk">キオスクを選択</string>
     <string name="kiosk_page_summary">キオスクページ</string>
     <string name="default_kiosk_page_summary">デフォルトのキオスク</string>
-    <string name="no_playlist_bookmarked_yet">まだプレイリスト ブックマークはありません</string>
+    <string name="no_playlist_bookmarked_yet">ブックマークしたプレイリストはまだありません</string>
     <string name="playlist_page_summary">プレイリストページ</string>
     <string name="most_liked">高評価数が多い順</string>
     <string name="select_a_playlist">プレイリストを選択</string>
@@ -388,4 +388,6 @@
     <string name="no_channel_subscribed_yet">登録チャンネルはまだありません</string>
     <string name="select_a_feed_group">フィードグループを選択</string>
     <string name="no_feed_group_created_yet">フィードグループはまだ作成されていません</string>
+    <string name="search_no_results">検索結果がありません</string>
+    <string name="clear">クリア</string>
 </resources>

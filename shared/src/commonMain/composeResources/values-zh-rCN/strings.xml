@@ -384,4 +384,6 @@
     <string name="no_playlist_bookmarked_yet">尚无播放列表书签</string>
     <string name="select_a_feed_group">选择订阅源组</string>
     <string name="no_feed_group_created_yet">还没有创建订阅源组</string>
+    <string name="clear">清除</string>
+    <string name="search_no_results">无结果</string>
 </resources>

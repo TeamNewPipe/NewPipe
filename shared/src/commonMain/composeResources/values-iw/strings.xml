@@ -37,4 +37,21 @@
     <string name="privacy_policy_encouragement">מיזם NewPIpe לוקח את הפרטיות שלך ברצינות. לכן, היישומן לא אוסף נתונים עליך ללא הסכמתך.\nמדיניות הפרטיות של NewPipe מסבירה בפירוט אילו נתונים נשלחים ומאוחסנים בעת משלוח דיווח על קריסה.</string>
     <string name="faq_description">אם נתקלת בבעיות בשימוש ביישומון, חשוב לעיין בתשובות האלו לשאלות נפוצות!</string>
     <string name="faq">הצגה באתר</string>
+    <string name="app_license">NewPipe הוא יישומון חופשי בהתאם לרישיון קופילפט: מותר לך להשתמש, לחקור, לשתף ולשפר בכל דרך שנראית לך. במיוחד מותר לך להפיץ מחדש ו/או לשנות תחת תנאי הרישיון הציבורי הכללי של GNU כפי שמופץ על ידי קרן התכנה החופשית, בין אם גרסה 3 של הרישיון או (לשיקולך) כל גרסה עדכנית יותר שלו.</string>
+    <string name="clear">איפוס</string>
+    <string name="search_no_results">אין תוצאות</string>
+    <string name="theme_title">ערכת נושא</string>
+    <string name="light_theme_title">בהיר</string>
+    <string name="dark_theme_title">כהה</string>
+    <string name="black_theme_title">שחור</string>
+    <string name="auto_device_theme_title">אוטומטי (ערכת העיצוב של המכשיר)</string>
+    <string name="night_theme_title">ערכת עיצוב לילית</string>
+    <string name="night_theme_summary">נא לבחור את ערכת העיצוב הלילית המועדפת עליך - %1$s</string>
+    <string name="night_theme_available">האפשרות הזאת זמינה רק אם בחרת בערכת העיצוב %1$s</string>
+    <string name="select_night_theme_toast">להלן ניתן לבחור בערכת העיצוב הלילית שלך</string>
+    <string name="show_hold_to_append_title">הצגת עצה להחזקה כדי להוסיף לתור</string>
+    <string name="show_hold_to_append_summary">להציג עצה בלחיצה על הרקע או על כפתור החלונית הקופצת בפרטי הסרטון:</string>
+    <string name="tablet_mode_title">מצב טאבלט</string>
+    <string name="list_view_mode">מצב רשימה</string>
+    <string name="caption_setting_title">כתוביות</string>
 </resources>
