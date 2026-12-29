@@ -9,6 +9,7 @@ on:
       - refactor
       - release**
     paths-ignore:
+      - 'AGENTS.md'
       - 'README.md'
       - 'doc/**'
       - 'fastlane/**'
@@ -21,6 +22,7 @@ on:
       - dev
       - master
     paths-ignore:
+      - 'AGENTS.md'
       - 'README.md'
       - 'doc/**'
       - 'fastlane/**'
