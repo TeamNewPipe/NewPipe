@@ -396,4 +396,6 @@
     <string name="no_playlist_bookmarked_yet">Nie masz jeszcze ulubionych playlist</string>
     <string name="select_a_feed_group">Wybierz grupę kanałów</string>
     <string name="no_feed_group_created_yet">Nie utworzono jeszcze grupy kanałów</string>
+    <string name="clear">Wyczyść</string>
+    <string name="search_no_results">Brak wyników</string>
 </resources>

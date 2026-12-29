@@ -137,7 +137,7 @@
     <string name="settings_category_player_behavior_title">Comportement</string>
     <string name="settings_category_history_title">Historique et cache</string>
     <string name="notification_channel_description">Notifications pour le lecteur de NewPipe</string>
-    <string name="search_no_results">Aucun résultat</string>
+    <string name="search_no_results">Aucun résultat trouvé</string>
     <string name="empty_list_subtitle">Aucun contenu</string>
     <string name="no_subscribers">Aucun abonné</string>
     <plurals name="subscribers">
@@ -295,7 +295,7 @@
     <string name="import_settings">Voulez-vous également importer les paramètres ?</string>
     <string name="accept">Accepter</string>
     <string name="decline">Refuser</string>
-    <string name="privacy_policy_encouragement">Le projet NewPipe prend votre vie privée très à cœur. Par conséquent, l’application n’envoie aucune donnée sans votre consentement. \nLa politique de confidentialité de NewPipe explique en détail quelles données sont envoyées et stockées lorsque vous envoyez un rapport de plantage.</string>
+    <string name="privacy_policy_encouragement">Le projet NewPipe accorde une grande importance à la protection de votre vie privée. C\'est pourquoi l\'application ne collecte aucune donnée sans votre consentement.\nLa politique de confidentialité de NewPipe explique en détail quelles données sont transmises et stockées lorsque vous envoyez un rapport d\'erreur.</string>
     <string name="start_accept_privacy_policy">Afin de se conformer au Règlement Général sur la Protection des Données (RGPD), nous attirons ici votre attention sur la politique de confidentialité de NewPipe. Veuillez la lire attentivement. \nVous devez l’accepter pour nous envoyer le rapport de bogue.</string>
     <string name="limit_data_usage_none_description">Sans limite</string>
     <string name="limit_mobile_data_usage_title">Limiter la résolution avec les données mobiles</string>
@@ -706,7 +706,7 @@
     <string name="brightness">Clarté</string>
     <string name="progressive_load_interval_summary">Modifie la taille de l\'intervalle de chargement (actuellement %s). Une valeur plus faible peut accélérer le chargement initial des vidéos</string>
     <string name="prefer_original_audio_title">Préférer l\'audio original</string>
-    <string name="prefer_original_audio_summary">Sélectionner la piste audio originale peu importe la langue</string>
+    <string name="prefer_original_audio_summary">Sélectionnez la piste audio originale, quelle que soit la langue</string>
     <string name="prefer_descriptive_audio_title">Préférer l\'audio descriptif</string>
     <string name="play_queue_audio_track">Audio : %s</string>
     <string name="audio_track">Piste audio</string>

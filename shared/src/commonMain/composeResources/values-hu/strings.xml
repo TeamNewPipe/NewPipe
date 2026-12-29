@@ -388,4 +388,6 @@
     <string name="no_playlist_bookmarked_yet">Még nincsenek elmentett lejátszási listák</string>
     <string name="select_a_feed_group">Válasszon hírfolyamcsoportot</string>
     <string name="no_feed_group_created_yet">Még nem hozott létre hírfolyamcsoportot</string>
+    <string name="clear">Törlés</string>
+    <string name="search_no_results">Nincs találat</string>
 </resources>

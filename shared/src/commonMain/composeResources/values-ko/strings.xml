@@ -384,4 +384,6 @@
     <string name="no_playlist_bookmarked_yet">아직 재생목록 북마크가 없습니다</string>
     <string name="select_a_feed_group">피드 그룹 선택</string>
     <string name="no_feed_group_created_yet">피드 그룹을 생성하지 않았습니다</string>
+    <string name="clear">지우기</string>
+    <string name="search_no_results">결과 없음</string>
 </resources>
