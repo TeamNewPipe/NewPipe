@@ -23,6 +23,7 @@ import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import net.newpipe.app.composable.PreferenceRow
 import net.newpipe.app.composable.TopAppBar
+import net.newpipe.app.navigation.Destination
 import net.newpipe.app.navigation.LocalNavigator
 import net.newpipe.app.navigation.Navigator
 import net.newpipe.app.preview.ThemePreviewProvider
@@ -52,7 +53,8 @@ fun SettingsHomeScreen(
                 onClick = { navigator.navigateTo(type.destination) }
             )
         },
-        onNavigateUp = { navigator.navigateUp() }
+        onNavigateUp = { navigator.navigateUp() },
+        onSearchClick = { navigator.navigateTo(Destination.SettingsSearch) }
     )
 }
 

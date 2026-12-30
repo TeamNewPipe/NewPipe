@@ -44,7 +44,7 @@
     <string name="main_bg_subtitle">돋보기를 탭하여 시작합니다.</string>
     <string name="content">콘텐츠</string>
     <string name="show_age_restricted_content_title">연령 제한 콘텐츠 표시</string>
-    <string name="duration_live">라이브</string>
+    <string name="duration_live">실시간</string>
     <string name="general_error">오류</string>
     <string name="could_not_load_thumbnails">모든 썸네일을 불러올 수 없습니다</string>
     <string name="parsing_error">웹사이트를 가져올 수 없습니다</string>
@@ -74,7 +74,7 @@
     <string name="channel_unsubscribed">구독 취소됨</string>
     <string name="subscription_change_failed">구독을 변경할 수 없음</string>
     <string name="subscription_update_failed">구독을 업데이트할 수 없음</string>
-    <string name="tab_subscriptions">구독목록</string>
+    <string name="tab_subscriptions">구독</string>
     <string name="fragment_feed_title">새로운 영상</string>
     <string name="controls_background_title">백그라운드</string>
     <string name="controls_popup_title">팝업</string>
@@ -310,7 +310,7 @@
     <string name="minimize_on_exit_popup_description">팝업 플레이어로 최소화</string>
     <string name="playback_step">단계</string>
     <string name="playback_reset">초기화</string>
-    <string name="saved_tabs_invalid_json">저장된 탭을 불러올 수 없었으므로, 기본 탭을 사용합니다</string>
+    <string name="saved_tabs_invalid_json">저장된 탭을 읽지 못해, 탭 기본값을 사용합니다</string>
     <string name="restore_defaults">기본값 복원</string>
     <string name="restore_defaults_confirmation">기본값으로 복원하시겠습니까?</string>
     <string name="subscribers_count_not_available">구독자 수를 가져올 수 없습니다</string>
@@ -426,7 +426,7 @@
     <string name="feed_groups_header_title">채널 그룹</string>
     <string name="unmute">무음해제</string>
     <string name="mute">무음</string>
-    <string name="no_playlist_bookmarked_yet">아직 재생목록 책갈피가 없습니다</string>
+    <string name="no_playlist_bookmarked_yet">아직 재생목록 북마크가 없습니다</string>
     <string name="select_a_playlist">재생목록 선택</string>
     <string name="subtitle_activity_recaptcha">해결 되었다면 “완료”를 누르세요</string>
     <string name="infinite_videos">∞ 비디오</string>
@@ -511,7 +511,7 @@
     </plurals>
     <string name="msg_calculating_hash">해시 계산</string>
     <string name="no_dir_yet">다운로드 폴더가 아직 설정되지 않았습니다. 지금 기본 다운로드 폴더를 선택하세요</string>
-    <string name="main_page_content_swipe_remove">항목을 스와이프하여 제거</string>
+    <string name="main_page_content_swipe_remove">항목을 밀어 제거하세요</string>
     <string name="show_channel_details">채널 세부정보 표시</string>
     <string name="enqueue_stream">대기열에 넣기</string>
     <string name="enqueued">대기열에 추가됨</string>

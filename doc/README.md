@@ -1,4 +1,4 @@
-<p align="center"><a href="https://github.com/TeamNewPipe/NewPipe"><img src="/assets/new_pipe_icon_5.png" width="150"></a></p> 
+<p align="center"><a href="https://github.com/TeamNewPipe/NewPipe"><img src="/assets/new_pipe_icon_5.png" width="150" alt="NewPipe Fork"></a></p> 
 <h2 align="center"><b>NewPipe Fork</b></h2>
 <h4 align="center">Unofficial personal fork of NewPipe, maintained by <a href="https://github.com/JanDziaslo">JanDziaslo</a>.</h4>
 

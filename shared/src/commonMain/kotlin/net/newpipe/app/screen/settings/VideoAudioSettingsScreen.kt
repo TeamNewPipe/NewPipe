@@ -29,7 +29,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontStyle
@@ -39,10 +38,13 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
 import net.newpipe.app.composable.ListPreference
 import net.newpipe.app.composable.ListPreferenceEntry
+import net.newpipe.app.composable.OptionLabel
 import net.newpipe.app.composable.PreferenceCategoryTitle
 import net.newpipe.app.composable.PreferenceRow
+import net.newpipe.app.composable.SettingOption
 import net.newpipe.app.composable.SwitchPreference
 import net.newpipe.app.composable.TopAppBar
+import net.newpipe.app.composable.toEntries
 import net.newpipe.app.navigation.Destination
 import net.newpipe.app.navigation.LocalNavigator
 import net.newpipe.app.navigation.Navigator
@@ -181,10 +183,76 @@ import newpipe.shared.generated.resources.video_player
 import newpipe.shared.generated.resources.volume
 import newpipe.shared.generated.resources.wifi_only
 import org.jetbrains.compose.resources.getString
-import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
+
+internal fun resolutionOptions(values: List<String>) = values.map { value ->
+    when (value) {
+        BEST_RESOLUTION -> SettingOption(value, Res.string.best_resolution)
+        else -> SettingOption(value, OptionLabel.Text(value))
+    }
+}
+
+internal fun mobileDataOptions(values: List<String>) = values.map { value ->
+    when (value) {
+        LIMIT_DATA_USAGE_NONE -> SettingOption(value, Res.string.limit_data_usage_none_description)
+        else -> SettingOption(value, OptionLabel.Text(value))
+    }
+}
+
+internal fun seekDurationOptions(valuesMs: List<String>) = valuesMs.map { value ->
+    SettingOption(
+        value,
+        OptionLabel.Plural(
+            Res.plurals.seconds,
+            VideoAudioPreferences.seekDurationSeconds(value)
+        )
+    )
+}
+
+internal val VIDEO_FORMAT_OPTIONS = VIDEO_FORMATS.map { (value, label) ->
+    SettingOption(value, OptionLabel.Text(label))
+}
+
+internal val AUDIO_FORMAT_OPTIONS = AUDIO_FORMATS.map { (value, label) ->
+    SettingOption(value, OptionLabel.Text(label))
+}
+
+internal val SEEKBAR_THUMBNAIL_OPTIONS = listOf(
+    SettingOption(SEEKBAR_THUMBNAIL_HIGH_QUALITY, Res.string.high_quality_larger),
+    SettingOption(SEEKBAR_THUMBNAIL_LOW_QUALITY, Res.string.low_quality_smaller),
+    SettingOption(SEEKBAR_THUMBNAIL_NONE, Res.string.dont_show)
+)
+
+internal val OPEN_ACTION_OPTIONS = listOf(
+    SettingOption(OPEN_ACTION_SHOW_INFO, Res.string.show_info),
+    SettingOption(OPEN_ACTION_VIDEO_PLAYER, Res.string.video_player),
+    SettingOption(OPEN_ACTION_BACKGROUND_PLAYER, Res.string.background_player),
+    SettingOption(OPEN_ACTION_POPUP_PLAYER, Res.string.popup_player),
+    SettingOption(OPEN_ACTION_DOWNLOAD, Res.string.download),
+    SettingOption(OPEN_ACTION_ADD_TO_PLAYLIST, Res.string.add_to_playlist),
+    SettingOption(OPEN_ACTION_ENQUEUE, Res.string.enqueue_stream),
+    SettingOption(OPEN_ACTION_ALWAYS_ASK, Res.string.always_ask_open_action)
+)
+
+internal val MINIMIZE_ON_EXIT_OPTIONS = listOf(
+    SettingOption(MINIMIZE_ON_EXIT_NONE, Res.string.minimize_on_exit_none_description),
+    SettingOption(MINIMIZE_ON_EXIT_BACKGROUND, Res.string.minimize_on_exit_background_description),
+    SettingOption(MINIMIZE_ON_EXIT_POPUP, Res.string.minimize_on_exit_popup_description)
+)
+
+internal val AUTOPLAY_OPTIONS = listOf(
+    SettingOption(AUTOPLAY_ALWAYS, Res.string.always),
+    SettingOption(AUTOPLAY_WIFI, Res.string.wifi_only),
+    SettingOption(AUTOPLAY_NEVER, Res.string.never)
+)
+
+internal val GESTURE_OPTIONS = listOf(
+    SettingOption(GESTURE_BRIGHTNESS, Res.string.brightness),
+    SettingOption(GESTURE_VOLUME, Res.string.volume),
+    SettingOption(GESTURE_NONE, Res.string.none)
+)
 
 @Composable
 fun VideoAudioSettingsScreen(
@@ -367,84 +435,17 @@ fun VideoAudioSettingsScreenContent(
     val bestResolutionLabel = stringResource(Res.string.best_resolution)
     val noLimitLabel = stringResource(Res.string.limit_data_usage_none_description)
 
-    fun resolutionEntry(value: String) = ListPreferenceEntry(
-        value = value,
-        title = if (value == BEST_RESOLUTION) bestResolutionLabel else value
-    )
-
-    fun mobileDataEntry(value: String) = ListPreferenceEntry(
-        value = value,
-        title = if (value == LIMIT_DATA_USAGE_NONE) noLimitLabel else value
-    )
-
     fun selectedTitle(entries: List<ListPreferenceEntry>, value: String) = entries.firstOrNull { it.value == value }?.title.orEmpty()
-
-    val resolutionEntries = resolutionValues.map(::resolutionEntry)
-    val mobileDataEntries = mobileDataResolutionValues.map(::mobileDataEntry)
-    val videoFormatEntries = VIDEO_FORMATS.map { (value, label) ->
-        ListPreferenceEntry(value, label)
-    }
-    val audioFormatEntries = AUDIO_FORMATS.map { (value, label) ->
-        ListPreferenceEntry(value, label)
-    }
-    val seekbarThumbnailEntries = listOf(
-        ListPreferenceEntry(
-            SEEKBAR_THUMBNAIL_HIGH_QUALITY,
-            stringResource(Res.string.high_quality_larger)
-        ),
-        ListPreferenceEntry(
-            SEEKBAR_THUMBNAIL_LOW_QUALITY,
-            stringResource(Res.string.low_quality_smaller)
-        ),
-        ListPreferenceEntry(SEEKBAR_THUMBNAIL_NONE, stringResource(Res.string.dont_show))
-    )
-    val openActionEntries = listOf(
-        ListPreferenceEntry(OPEN_ACTION_SHOW_INFO, stringResource(Res.string.show_info)),
-        ListPreferenceEntry(OPEN_ACTION_VIDEO_PLAYER, stringResource(Res.string.video_player)),
-        ListPreferenceEntry(
-            OPEN_ACTION_BACKGROUND_PLAYER,
-            stringResource(Res.string.background_player)
-        ),
-        ListPreferenceEntry(OPEN_ACTION_POPUP_PLAYER, stringResource(Res.string.popup_player)),
-        ListPreferenceEntry(OPEN_ACTION_DOWNLOAD, stringResource(Res.string.download)),
-        ListPreferenceEntry(
-            OPEN_ACTION_ADD_TO_PLAYLIST,
-            stringResource(Res.string.add_to_playlist)
-        ),
-        ListPreferenceEntry(OPEN_ACTION_ENQUEUE, stringResource(Res.string.enqueue_stream)),
-        ListPreferenceEntry(
-            OPEN_ACTION_ALWAYS_ASK,
-            stringResource(Res.string.always_ask_open_action)
-        )
-    )
-    val minimizeOnExitEntries = listOf(
-        ListPreferenceEntry(
-            MINIMIZE_ON_EXIT_NONE,
-            stringResource(Res.string.minimize_on_exit_none_description)
-        ),
-        ListPreferenceEntry(
-            MINIMIZE_ON_EXIT_BACKGROUND,
-            stringResource(Res.string.minimize_on_exit_background_description)
-        ),
-        ListPreferenceEntry(
-            MINIMIZE_ON_EXIT_POPUP,
-            stringResource(Res.string.minimize_on_exit_popup_description)
-        )
-    )
-    val autoplayEntries = listOf(
-        ListPreferenceEntry(AUTOPLAY_ALWAYS, stringResource(Res.string.always)),
-        ListPreferenceEntry(AUTOPLAY_WIFI, stringResource(Res.string.wifi_only)),
-        ListPreferenceEntry(AUTOPLAY_NEVER, stringResource(Res.string.never))
-    )
-    val gestureEntries = listOf(
-        ListPreferenceEntry(GESTURE_BRIGHTNESS, stringResource(Res.string.brightness)),
-        ListPreferenceEntry(GESTURE_VOLUME, stringResource(Res.string.volume)),
-        ListPreferenceEntry(GESTURE_NONE, stringResource(Res.string.none))
-    )
-    val seekDurationEntries = seekDurationValues.map { value ->
-        val seconds = VideoAudioPreferences.seekDurationSeconds(value)
-        ListPreferenceEntry(value, pluralStringResource(Res.plurals.seconds, seconds, seconds))
-    }
+    val resolutionEntries = resolutionOptions(resolutionValues).toEntries()
+    val mobileDataEntries = mobileDataOptions(mobileDataResolutionValues).toEntries()
+    val videoFormatEntries = VIDEO_FORMAT_OPTIONS.toEntries()
+    val audioFormatEntries = AUDIO_FORMAT_OPTIONS.toEntries()
+    val seekbarThumbnailEntries = SEEKBAR_THUMBNAIL_OPTIONS.toEntries()
+    val openActionEntries = OPEN_ACTION_OPTIONS.toEntries()
+    val minimizeOnExitEntries = MINIMIZE_ON_EXIT_OPTIONS.toEntries()
+    val autoplayEntries = AUTOPLAY_OPTIONS.toEntries()
+    val gestureEntries = GESTURE_OPTIONS.toEntries()
+    val seekDurationEntries = seekDurationOptions(seekDurationValues).toEntries()
 
     Scaffold(
         topBar = {

@@ -14,5 +14,6 @@ ktlint_standard_class-signature = disabled
 ktlint_standard_function-expression-body = disabled
 ktlint_standard_max-line-length = disabled
 ktlint_standard_mixed-condition-operators = disabled
+ktlint_standard_no-unused-imports = enabled
 ktlint_standard_package-name = disabled
 ktlint_standard_property-naming = disabled

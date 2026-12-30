@@ -1,0 +1,10 @@
+Fixes
+- Save playback progress every second
+- Return to portrait after video finish in fullscreen
+- Do not clip timestamps in chapter rows
+- Do not show duplicate auto-generated label on subtitles
+- Open the database before checkpointing on export
+- Do not bring NewPipe to foreground when responding to panic intent
+- [Bandcamp] Set random cart_client_id cookie in BandcampFeaturedExtractor
+- [YouTube] Fix parsing Shorts view count in channels
+- [PeerTube] Do not accept OneDrive share URLs

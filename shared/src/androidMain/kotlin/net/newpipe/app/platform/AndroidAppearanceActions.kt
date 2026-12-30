@@ -18,9 +18,10 @@ import org.koin.core.annotation.Singleton
 @Singleton(binds = [AppearanceActions::class])
 class AndroidAppearanceActions(
     private val context: Context,
-    private val settings: Settings,
+    private val settings: Settings
 ) : AppearanceActions {
 
+    @Suppress("ktlint:standard:function-signature")
     override fun isCaptionSettingsAvailable(): Boolean =
         Intent(AndroidSettings.ACTION_CAPTIONING_SETTINGS)
             .resolveActivity(context.packageManager) != null

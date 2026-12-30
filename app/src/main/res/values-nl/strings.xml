@@ -14,13 +14,13 @@
     <string name="download_path_title">Downloadlocatie voor video\'s</string>
     <string name="download_path_summary">Locatie om gedownloade video\'s in op te slaan</string>
     <string name="download_path_dialog_title">Voer de downloadlocatie in voor video\'s</string>
-    <string name="default_resolution_title">Standaardresolutie</string>
+    <string name="default_resolution_title">Standaard­resolutie</string>
     <string name="play_with_kodi_title">Afspelen met Kodi</string>
     <string name="kore_not_found">Ontbrekende Kore-app installeren?</string>
     <string name="show_play_with_kodi_title">Optie ‘Afspelen met Kodi’ tonen</string>
     <string name="show_play_with_kodi_summary">Toont een optie om een video af te spelen via Kodi media center</string>
     <string name="play_audio">Audio</string>
-    <string name="default_audio_format_title">Standaardaudioformaat</string>
+    <string name="default_audio_format_title">Standaard­audioformaat</string>
     <string name="download_dialog_title">Downloaden</string>
     <string name="unsupported_url">URL wordt niet ondersteund</string>
     <string name="show_next_and_similar_title">‘Volgende’ en ‘Vergelijkbare’ video\'s tonen</string>
@@ -88,7 +88,7 @@
     <string name="popup_playing_toast">Speelt af in pop-upmodus</string>
     <string name="default_video_format_title">Standaard­videoformaat</string>
     <string name="disabled">Uitgeschakeld</string>
-    <string name="default_popup_resolution_title">Standaardresolutie van pop-up</string>
+    <string name="default_popup_resolution_title">Standaard­resolutie van pop-up</string>
     <string name="show_higher_resolutions_title">Hogere resoluties tonen</string>
     <string name="show_higher_resolutions_summary">Slechts enkele toestellen kunnen 2K-/4K-video\'s afspelen</string>
     <string name="controls_background_title">Achtergrond</string>
@@ -156,7 +156,7 @@
         <item quantity="other">%s video’s</item>
     </plurals>
     <string name="delete_item_search_history">Wil je dit item verwijderen uit je zoekgeschiedenis?</string>
-    <string name="show_hold_to_append_title">Tip ‘Ingedrukt houden om toe te voegen’ tonen</string>
+    <string name="show_hold_to_append_title">Tip ‘Houd ingedrukt om toe te voegen aan de wachtrij’ tonen</string>
     <string name="show_hold_to_append_summary">Toon tip als de achtergrond- of pop-upknop wordt ingedrukt op de videogegevenspagina</string>
     <string name="play_all">Alles afspelen</string>
     <string name="player_stream_failure">Deze stream kan niet worden afgespeeld</string>
@@ -295,7 +295,7 @@
     <string name="accept">Accepteren</string>
     <string name="decline">Weigeren</string>
     <string name="limit_data_usage_none_description">Ongelimiteerd</string>
-    <string name="limit_mobile_data_usage_title">Resolutie beperken bij gebruik van mobiele gegevens</string>
+    <string name="limit_mobile_data_usage_title">Resolutie beperken bij gebruik van mobiele data</string>
     <string name="minimize_on_exit_title">Minimaliseer bij overschakelen naar andere app</string>
     <string name="minimize_on_exit_summary">Actie bij overschakelen van videospeler naar andere app — %s</string>
     <string name="minimize_on_exit_none_description">Geen</string>

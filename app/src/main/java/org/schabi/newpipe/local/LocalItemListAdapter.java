@@ -150,7 +150,7 @@ public class LocalItemListAdapter extends RecyclerView.Adapter<RecyclerView.View
         } else {
             // this happens when
             // 1) removeItem is called on infoItemDuplicate as in showStreamItemDialog of
-            // LocalPlaylistFragment in this case need to implement delete object by it's duplicate
+            // LocalPlaylistFragment in this case need to implement delete object by its duplicate
 
             // OR
 

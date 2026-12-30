@@ -6,6 +6,7 @@
 package net.newpipe.app.platform
 
 import androidx.compose.runtime.Composable
+import net.newpipe.app.screen.settings.model.SearchableSetting
 
 /**
  * Platform-specific contents of the player settings screen: ExoPlayer settings on Android,
@@ -13,6 +14,9 @@ import androidx.compose.runtime.Composable
  */
 interface PlayerSettingsSections {
     val isAvailable: Boolean
+
+    val searchableSettings: List<SearchableSetting>
+        get() = emptyList()
 
     @Composable
     fun Render()
