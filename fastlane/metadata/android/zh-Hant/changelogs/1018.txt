@@ -1,0 +1,10 @@
+修復
+- 每秒儲存播放進度
+- 影片在全螢幕播放完後回到直向
+- 章節列不截斷時間戳記
+- 字幕不顯示重複的自動產生標記
+- 匯出時先開啟資料庫再建立檢查點
+- 處理 panic 時不要讓 NewPipe 出現在前景
+- [Bandcamp] 在 BandcampFeaturedExtractor 設定隨機 cart_client_id cookie
+- [YouTube] 修復短片在頻道的觀看數計算
+- [PeerTube] 拒絕 OneDrive 分享連結

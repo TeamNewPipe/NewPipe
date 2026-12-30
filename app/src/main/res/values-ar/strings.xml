@@ -13,11 +13,11 @@
     <string name="download">تنزيل</string>
     <string name="download_dialog_title">تنزيل</string>
     <string name="download_path_audio_dialog_title">اختر مجلد التنزيل للملفات الصوتية</string>
-    <string name="download_path_audio_summary">يتم تخزين الملفات الصوتية التي تم تنزيلها هنا</string>
-    <string name="download_path_audio_title">مجلد الصوتيات المحفوظة</string>
+    <string name="download_path_audio_summary">تُحفظ الملفات الصوتية التي تم تنزيلها هنا</string>
+    <string name="download_path_audio_title">مجلد تنزيلات الصوتيات</string>
     <string name="download_path_dialog_title">اختر مجلد التنزيل لملفات الفيديو</string>
-    <string name="download_path_summary">يتم تخزين ملفات الفيديو التي تم تنزيلها هنا</string>
-    <string name="download_path_title">مجلد تحميل الفيديو</string>
+    <string name="download_path_summary">تُحفظ ملفات الفيديو التي تم تنزيلها هنا</string>
+    <string name="download_path_title">مجلد تنزيل الفيديوهات</string>
     <string name="install">تثبيت</string>
     <string name="kore_not_found">تطبيق Kore غير موجود. هل تريد تثبيته؟</string>
     <string name="light_theme_title">فاتح</string>
@@ -105,8 +105,8 @@
     <string name="player_recoverable_failure">استرداد المشغل من الخطأ</string>
     <string name="sorry_string">عذرًا، لم ينبغِ أن يحدث ذلك.</string>
     <string name="error_report_button_text">الإبلاغ عن طريق البريد الإلكتروني</string>
-    <string name="error_snackbar_message">عذرًا، حدث خطأ ما.</string>
-    <string name="error_snackbar_action">أبلِغ</string>
+    <string name="error_snackbar_message">عذراً، حدث خطأ ما.</string>
+    <string name="error_snackbar_action">إبلاغ</string>
     <string name="what_device_headline">معلومات:</string>
     <string name="what_happened_headline">مإذا حدث:</string>
     <string name="info_labels">مإذا:\nطلب:\nلغة المحتوى:\nبلد المحتوى:\nلغة التطبيق:\nالخدمات:\nتوقيت جرينتش:\nالحزمة:\nالإصدار:\nOS نسخة:</string>
@@ -131,7 +131,7 @@
     <string name="pause">إيقاف مؤقت</string>
     <string name="delete">احذف</string>
     <string name="checksum">التوقيع</string>
-    <string name="ok">موافق</string>
+    <string name="ok">حسنا</string>
     <string name="msg_name">اسم الملف</string>
     <string name="msg_threads">التقسيم</string>
     <string name="msg_error">الخطأ</string>
@@ -139,13 +139,13 @@
     <string name="msg_running_detail">انقر للحصول على التفاصيل</string>
     <string name="msg_wait">يُرجى الانتظار…</string>
     <string name="msg_copied">تم نسخه إلى الحافظة</string>
-    <string name="no_available_dir">يرجى تحديد مجلد التنزيل لاحقا في الإعدادات</string>
+    <string name="no_available_dir">يُرجى تحديد مجلد للتنزيلات لاحقاً في الإعدادات</string>
     <string name="msg_popup_permission">هذا الإذن مطلوب \nللفتح في وضع النافذة المنبثقة</string>
-    <string name="settings_file_charset_title">السماح بالرموز في أسماء الملفات</string>
-    <string name="settings_file_replacement_character_summary">يتم استبدال الرموز غير المسموح بها بهذه القيمة</string>
-    <string name="settings_file_replacement_character_title">استبدال الحرف</string>
-    <string name="charset_letters_and_digits">الحروف والأرقام</string>
-    <string name="charset_most_special_characters">معظم الأحرف الخاصة</string>
+    <string name="settings_file_charset_title">الأحرف المسموح بها في أسماء الملفات</string>
+    <string name="settings_file_replacement_character_summary">يتم استبدال الأحرف غير الصالحة بهذه القيمة</string>
+    <string name="settings_file_replacement_character_title">رمز الاستبدال</string>
+    <string name="charset_letters_and_digits">حروف وأرقام</string>
+    <string name="charset_most_special_characters">معظم الرموز الخاصة</string>
     <string name="title_activity_about">حول NewPipe</string>
     <string name="title_licenses">تراخيص الطرف الثالث</string>
     <string name="tab_licenses">التراخيص</string>
@@ -240,7 +240,7 @@
     <string name="use_inexact_seek_summary">يتيح التنقّل غير الدقيق للمشغّل الانتقال إلى المواضع بسرعة أكبر وبدقة أقل. لا يعمل التنقّل بمقدار 5 أو 15 أو 25 ثانية مع هذا</string>
     <string name="thumbnail_cache_wipe_complete_notice">تم إفراغ مساحة ذاكرة التخزين المؤقتة الخاصة بالصور</string>
     <string name="file">الملف</string>
-    <string name="invalid_directory">لا يوجد المجلد</string>
+    <string name="invalid_directory">لا يوجد مجلد كهذا</string>
     <string name="file_name_empty_error">لا يمكن أن يكون اسم الملف فارغًا</string>
     <string name="error_occurred_detail">حدث خطأٌ ما: %1$s</string>
     <string name="no_valid_zip_file">ملف مضغوط ZIP غير صالح</string>
@@ -258,16 +258,16 @@
     <string name="metadata_cache_wipe_summary">إزالة جميع بيانات صفحات الويب المخزنة مؤقّتًا</string>
     <string name="metadata_cache_wipe_complete_notice">تم محو ذاكرة التخزين المؤقتّة للبيانات الوصفيّة</string>
     <string name="auto_queue_title">إضافة المقطع التالي إلى قائمة التشغيل تلقائيًا</string>
-    <string name="auto_queue_summary">استمر عند إنهاء قائمة التشغيل (غير المتكررة) من خلال إلحاق البث المرتبط</string>
+    <string name="auto_queue_summary">مواصلة إنهاء قائمة التشغيل (غير المتكررة) عبر إلحاق بث ذي صلة</string>
     <string name="set_as_playlist_thumbnail">تعيين كصورة مصغرة لقائمة التشغيل</string>
     <string name="bookmark_playlist">تفضيل قائمة التشغيل</string>
     <string name="playlist_thumbnail_change_success">تم تغيير الصورة المصغرة لقائمة التشغيل.</string>
     <string name="caption_none">بدون تسميات توضيحية</string>
     <string name="caption_setting_title">تسميات توضيحية</string>
     <string name="caption_setting_description">تعديل مشغل نص التسمية التوضيحية وأنماط الخلفية. يتطلب إعادة تشغيل لتصبح التغييرات سارية المفعول</string>
-    <string name="enable_leak_canary_summary">قد تتسبب مراقبة تسرب الذاكرة في عدم استجابة التطبيق عند تفريغ السجلات</string>
-    <string name="enable_disposed_exceptions_title">تقرير الأخطاء خارج دورة الحياة</string>
-    <string name="enable_disposed_exceptions_summary">فرض الإبلاغ عن استثناءات Rx غير القابلة للتسليم خارج دورة حياة الجزء أو النشاط بعد التخلص منها</string>
+    <string name="enable_leak_canary_summary">قد تؤدي مراقبة تسريب الذاكرة إلى توقف التطبيق عن الاستجابة أثناء إجراء تفريغ للذاكرة (heap dumping)</string>
+    <string name="enable_disposed_exceptions_title">الإبلاغ عن الأخطاء المتعلقة بخروج العناصر من دورة حياتها</string>
+    <string name="enable_disposed_exceptions_summary">فرض الإبلاغ عن استثناءات (Rx) التي يتعذر تسليمها، وذلك خارج دورة حياة الجزء (Fragment) أو النشاط (Activity) وبعد التخلص منها (disposal)</string>
     <string name="clear_views_history_title">محو سجل المشاهدة</string>
     <string name="clear_views_history_summary">حذف محفوظات البثوث التي تم تشغيلها ومواقف التشغيل</string>
     <string name="delete_view_history_alert">حذف سجل المشاهدة بالكامل؟</string>
@@ -328,7 +328,7 @@
     <string name="events">الأحداث</string>
     <string name="app_update_notification_channel_description">إشعارات لإصدار NewPipe الجديد</string>
     <string name="download_to_sdcard_error_title">وحدة التخزين الخارجية غير متوفرة</string>
-    <string name="download_to_sdcard_error_message">لا يمكن التنزيل على بطاقة SD الخارجية. هل تريد إعادة تعيين موقع مجلد التنزيل؟</string>
+    <string name="download_to_sdcard_error_message">لا يمكن التنزيل إلى بطاقة ذاكرة خارجية (SD card). هل تود تغيير موقع مجلد التنزيلات؟</string>
     <string name="saved_tabs_invalid_json">يتم الان استخدام علامات التبويب الافتراضية بعد حدوث خطأ أثناء قراءة علامات التبويب المحفوظة</string>
     <string name="restore_defaults">استعادة الضبط الافتراضي</string>
     <string name="restore_defaults_confirmation">هل تريد استعادة الإعدادات الافتراضية؟</string>
@@ -365,10 +365,10 @@
     <string name="error_http_not_found">غير موجود</string>
     <string name="error_postprocessing_failed">فشلت المعالجة الاولية</string>
     <string name="stop">توقف</string>
-    <string name="max_retry_msg">عدد المحاولات الأقصى</string>
-    <string name="max_retry_desc">الحد الأقصى لعدد المحاولات قبل إلغاء التحميل</string>
-    <string name="pause_downloads_on_mobile">المقاطعة على الشبكات المقيسة</string>
-    <string name="pause_downloads_on_mobile_desc">مفيد عند التبديل إلى بيانات الجوال، ولكن لا يمكن تعليق بعض التنزيلات</string>
+    <string name="max_retry_msg">الحد الأقصى لعدد المحاولات</string>
+    <string name="max_retry_desc">الحد الأقصى لعدد المحاولات قبل إلغاء التنزيل</string>
+    <string name="pause_downloads_on_mobile">إيقاف على الشبكات ذات الاستخدام المحدود</string>
+    <string name="pause_downloads_on_mobile_desc">مفيد عند الانتقال إلى بيانات الهاتف المحمول، رغم أن بعض عمليات التنزيل لا يمكن إيقافها مؤقتاً</string>
     <string name="show_comments_title">إظهار التعليقات</string>
     <string name="show_comments_summary">عطّله لإخفاء التعليقات</string>
     <string name="autoplay_title">التشغيل التلقائي</string>
@@ -391,13 +391,13 @@
     <string name="error_timeout">انتهى وقت الاتصال</string>
     <string name="confirm_prompt">هل تريد محو سجل التنزيل، أم تريد حذف جميع الملفات التي تم تنزيلها؟</string>
     <string name="enable_queue_limit">حد قائمة انتظار التنزيل</string>
-    <string name="enable_queue_limit_desc">سيتم تشغيل تنزيل واحد في نفس الوقت</string>
+    <string name="enable_queue_limit_desc">ستتم عملية تنزيل واحدة في الوقت ذاته</string>
     <string name="start_downloads">بدء التنزيلات</string>
     <string name="pause_downloads">إيقاف التحميل مؤقتًا</string>
     <string name="downloads_storage_ask_title">اسأل عن مكان التنزيل</string>
-    <string name="downloads_storage_ask_summary">سيتم سؤالك عن مكان حفظ كل تنزيل. \nتمكين منتقي مجلد النظام (SAF) إذا كنت تريد التنزيل إلى بطاقة SD خارجية</string>
-    <string name="downloads_storage_use_saf_title">استخدام منتقي مجلد النظام (SAF)</string>
-    <string name="downloads_storage_use_saf_summary">يسمح \"Storage Access Framework\" بالتنزيل على بطاقة SD خارجية</string>
+    <string name="downloads_storage_ask_summary">سيُطلب منك تحديد مكان حفظ كل ملف يتم تنزيله.\nفعِّل خيار اختيار المجلدات الخاص بالنظام (SAF) إذا كنت ترغب في التنزيل على بطاقة ذاكرة خارجية (SD card)</string>
+    <string name="downloads_storage_use_saf_title">استخدام مُختار المجلدات الخاص بالنظام (SAF)</string>
+    <string name="downloads_storage_use_saf_summary">يسمح \"إطار عمل الوصول إلى التخزين\" (Storage Access Framework) بالتنزيل على بطاقة ذاكرة خارجية (SD card)</string>
     <string name="clear_playback_states_title">حذف مواقف التشغيل</string>
     <string name="clear_playback_states_summary">حذف كل مواقف التشغيل</string>
     <string name="delete_playback_states_alert">حذف كل مواقف التشغيل؟</string>
@@ -518,8 +518,8 @@
     <string name="remove_watched_popup_warning">سَتتم إزالة البُثوث التي تمت مشاهدتها قبل وبعد إضافتها إلى قائمة التشغيل.\nهل أنت متأكد؟</string>
     <string name="remove_watched_popup_title">إزالة البثوث التي تمت مشاهدتها؟</string>
     <string name="remove_watched">إزالة ما تمت مشاهدته</string>
-    <string name="show_original_time_ago_summary">ستكون النصوص الأصلية من الخدمات مرئية في عناصر البث</string>
-    <string name="show_original_time_ago_title">عرض الوقت الأصلي على العناصر</string>
+    <string name="show_original_time_ago_summary">ستظهر النصوص الأصلية الواردة من الخدمات ضمن عناصر التدفق</string>
+    <string name="show_original_time_ago_title">عرض الوقت الأصلي الذي مضى على العناصر</string>
     <string name="youtube_restricted_mode_enabled_title">قم بتشغيل \"وضع تقييد المحتوى\" في يوتيوب</string>
     <string name="video_detail_by">بواسطة %s</string>
     <string name="channel_created_by">أنشأها %s</string>
@@ -559,9 +559,9 @@
     <string name="clear_cookie_title">امسح ملفات تعريف الارتباط reCAPTCHA</string>
     <string name="youtube_restricted_mode_enabled_summary">يوفر YouTube \"وضع تقييد المحتوى\" الذي يخفي المحتوى المحتمل للكبار</string>
     <string name="show_age_restricted_content_summary">عرض المحتوى الذي يُحتمل أن يكون غير مناسب للأطفال لأن له حدًا عمريًا (مثل 18+)</string>
-    <string name="show_memory_leaks">إظهار تسرب الذاكرة</string>
+    <string name="show_memory_leaks">إظهار تسريبات الذاكرة</string>
     <string name="enqueued">قائمة الانتظار</string>
-    <string name="enqueue_stream">قائمة الانتظار</string>
+    <string name="enqueue_stream">وضع في قائمة الانتظار</string>
     <string name="notification_colorize_summary">اجعل أندرويد يخصص لون الإشعار وفقا للّون الرئيسي في الصورة المصغرة (لاحظ أن هذا غير متوفر على جميع الأجهزة)</string>
     <string name="notification_colorize_title">تلوين الإشعارات</string>
     <string name="show_thumbnail_summary">استخدم الصورة المصغرة لكل من خلفية شاشة القفل والإشعارات</string>
@@ -619,8 +619,8 @@
     <string name="feed_load_error_terminated">حساب منشئ المحتوى قد تم إنهائه. \nلن يتمكن NewPipe من تحميل هذه الخلاصة في المستقبل. \nهل تريد إلغاء الاشتراك من هذه القناة؟</string>
     <string name="feed_load_error_account_info">تعذر تحميل تغذية لـ\'%s\'.</string>
     <string name="feed_load_error">خطأ في تحميل الخلاصة</string>
-    <string name="downloads_storage_use_saf_summary_api_29">بدءًا من Android 10، يتم دعم \"Storage Access Framework\" فقط</string>
-    <string name="downloads_storage_ask_summary_no_saf_notice">سيتم سؤالك عن مكان حفظ كل تنزيل</string>
+    <string name="downloads_storage_use_saf_summary_api_29">بدءاً من إصدار Android 10، يتم دعم \"إطار عمل الوصول إلى التخزين\" (Storage Access Framework) فقط</string>
+    <string name="downloads_storage_ask_summary_no_saf_notice">سيُطلب منك تحديد مكان حفظ كل ملف يتم تنزيله</string>
     <string name="no_dir_yet">لم يتم تعيين مجلد التحميل، الرجاء اختيار مجلد التحميل الافتراضي الآن</string>
     <string name="off">متوقف</string>
     <string name="on">يعمل</string>
@@ -667,7 +667,7 @@
     <string name="error_report_channel_description">التنبيهات المتعلقة بالإبلاغ عن الأخطاء</string>
     <string name="error_report_notification_title">واجه NewPipe خطأ، اضغط للتقرير</string>
     <string name="error_report_notification_toast">حدث خطأ، انظر للإشعار</string>
-    <string name="create_error_notification">قم بإنشاء تنبيه بالخطأ</string>
+    <string name="create_error_notification">أنشئ إشعار خطأ</string>
     <string name="no_appropriate_file_manager_message">لم يتم العثور على مدير ملفات مناسب لهذا الإجراء. \nيرجى تثبيت مدير ملفات أو محاولة تعطيل \"%s\" في إعدادات التنزيل</string>
     <string name="show_error_snackbar">إظهار خطأ snackbar</string>
     <string name="no_appropriate_file_manager_message_android_10">لم يتم العثور على مدير ملفات مناسب لهذا الإجراء. \nالرجاء تثبيت مدير ملفات متوافق مع إطار عمل الوصول إلى التخزين</string>
@@ -684,7 +684,7 @@
     <string name="streams_notification_channel_description">الإخطارات حول البثوث الجديدة للاشتراكات</string>
     <string name="enable_streams_notifications_title">إشعارات أحداث البث الجديدة</string>
     <string name="enable_streams_notifications_summary">الإخطار بأحداث البث الجديدة من الاشتراكات</string>
-    <string name="check_new_streams">تشغيل التحقق من وجود بثوث جديدة</string>
+    <string name="check_new_streams">إجراء فحص بحثاً عن تدفقات جديدة</string>
     <string name="streams_notifications_interval_title">معدل البحث</string>
     <string name="streams_notifications_network_title">مطلوب اتصال الشبكة</string>
     <string name="any_network">أي شبكة</string>
@@ -859,7 +859,6 @@
     <string name="youtube_player_http_403">تم تلقي خطأ HTTP 403 من الخادم أثناء التشغيل، ويرجح أن يكون السبب هو حظر عنوان IP أو مشكلات في إزالة التعتيم عن عنوان URL للبث</string>
     <string name="sign_in_confirm_not_bot_error">رفض %1$s تقديم البيانات، وطلب تسجيل الدخول للتأكد من أن الطالب ليس روبوتًا.\n\nربما تم حظر عنوان IP الخاص بك مؤقتًا من قبل %1$s، يمكنك الانتظار بعض الوقت أو التبديل إلى عنوان IP مختلف (على سبيل المثال عن طريق تشغيل/إيقاف تشغيل VPN، أو التبديل من WiFi إلى بيانات الهاتف المحمول).\n\nيرجى الاطلاع على <a href="%2$s">هذا السؤال الشائع</a> لمزيد من المعلومات.</string>
     <string name="unsupported_content_in_country">هذا المحتوى غير متاح للبلد المحدد حاليًا.\n\nقم بتغيير اختيارك من ”الإعدادات &gt; المحتوى &gt; البلد الافتراضي للمحتوى“.</string>
-
     <string name="kao_dialog_more_info">تفاصيل</string>
     <string name="kao_solution">حل</string>
     <plurals name="export_subscriptions">
@@ -896,4 +895,5 @@
     </plurals>
     <string name="channel_tab_courses">الدورات</string>
     <string name="channel_tab_podcasts">البودكاست</string>
+    <string name="kao_dialog_warning">بدأت Google في تطبيق متطلبات جديدة للتحقق من مطوري Android، مما يجعل تثبيت NewPipe أكثر صعوبة في البرازيل وإندونيسيا وسنغافورة وتايلاند، مع التخطيط لتعميمها عالميًا في عام 2027.\n\nما لم يتم تغيير هذه المتطلبات، فقد يصبح تثبيت NewPipe أكثر صعوبة أو مستحيلًا على أجهزة Android المعتمدة في المستقبل القريب.</string>
 </resources>

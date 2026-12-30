@@ -1,0 +1,9 @@
+Video oynatıcının konum çubuğunda bölümler gösteriliyor
+[YouTube] "Podcastler" ve "Dersler" sekmeleri desteklendi
+Arama menüsü başlıklarının görünümü iyileştirildi
+Hizmet sağlıyorsa tam alt yazı adları gösteriliyor
+Sesi kısma, siyah ekran ve zaman damgalı bağlantıları açma dahil çeşitli oynatıcı düzeltmeleri
+[YouTube] Küçük düzeltmeler ve bakım
+Pek çok iç iyileştirme ve hata düzeltmesi
+
+OSS ödevleri kapsamında NewPipe'a katkıda bulunan bu yılın ANU yazılım mühendisliği öğrencilerine teşekkürler!

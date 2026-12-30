@@ -17,6 +17,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import net.newpipe.app.composable.TopAppBar
+import net.newpipe.app.navigation.LocalNavigator
 import net.newpipe.app.navigation.Navigator
 import net.newpipe.app.platform.PlayerSettingsSections
 import newpipe.shared.generated.resources.Res
@@ -26,7 +27,7 @@ import org.koin.compose.koinInject
 
 @Composable
 fun PlayerSettingsScreen(
-    navigator: Navigator = koinInject(),
+    navigator: Navigator = LocalNavigator.current,
     sections: PlayerSettingsSections = koinInject()
 ) {
     Scaffold(

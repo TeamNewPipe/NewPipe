@@ -1,0 +1,5 @@
+Questo è un aggiornamento correttivo (hotfix) che risolve alcuni problemi recenti riscontrati con Bandcamp e SoundCloud.
+
+[SoundCloud] Risolto il problema che impediva l'estrazione dei flussi audio, grazie all'aggiunta del supporto per i flussi in formato aac_96k.
+[Bandcamp] Aggirata la verifica lato client.
+[Bandcamp] Risolto un problema con la funzione di ricerca quando la lingua dei contenuti impostata non è l'inglese

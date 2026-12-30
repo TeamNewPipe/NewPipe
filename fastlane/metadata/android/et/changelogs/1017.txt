@@ -1,0 +1,5 @@
+See on kiirparandus, mis lahendab mõned Bandcampi ja SoundCloudiga seotud vead.
+
+[SoundCloud] Parandasime vea, mille tõttu ei olnud võimalik helivooge eraldada, lisades toe aac_96k vormingus helivoogudele
+[Bandcamp] Kliendituvastuse vahelejätmise võimalus
+[Bandcamp] Otsinguvigade parandus muude, kui inglise keelse sisu puhul

@@ -28,17 +28,20 @@ import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import net.newpipe.app.composable.EditTextPreference
 import net.newpipe.app.composable.ListPreference
-import net.newpipe.app.composable.ListPreferenceEntry
+import net.newpipe.app.composable.OptionLabel
 import net.newpipe.app.composable.PreferenceRow
+import net.newpipe.app.composable.SettingOption
 import net.newpipe.app.composable.SwitchPreference
 import net.newpipe.app.composable.TopAppBar
+import net.newpipe.app.composable.noFileManagerMessage
+import net.newpipe.app.composable.toEntries
+import net.newpipe.app.navigation.LocalNavigator
 import net.newpipe.app.navigation.Navigator
 import net.newpipe.app.platform.DownloadFolderError
 import net.newpipe.app.platform.DownloadStorageActions
 import net.newpipe.app.platform.FolderPickResult
 import net.newpipe.app.preferences.DownloadPreferences.CHARSET_LETTERS_AND_DIGITS
 import net.newpipe.app.preferences.DownloadPreferences.CHARSET_MOST_SPECIAL
-import net.newpipe.app.preferences.DownloadPreferences.DEFAULT_DOWNLOAD_FOLDER
 import net.newpipe.app.preferences.DownloadPreferences.DEFAULT_FILE_CHARSET
 import net.newpipe.app.preferences.DownloadPreferences.DEFAULT_LIMIT_QUEUE
 import net.newpipe.app.preferences.DownloadPreferences.DEFAULT_MAXIMUM_RETRIES
@@ -51,7 +54,6 @@ import net.newpipe.app.preferences.DownloadPreferences.MAXIMUM_RETRY_COUNTS
 import net.newpipe.app.preview.ThemePreviewProvider
 import net.newpipe.app.viewmodel.settings.DownloadSettingsViewModel
 import newpipe.shared.generated.resources.Res
-import newpipe.shared.generated.resources.cancel
 import newpipe.shared.generated.resources.charset_letters_and_digits
 import newpipe.shared.generated.resources.charset_most_special_characters
 import newpipe.shared.generated.resources.download_path_audio_summary
@@ -73,8 +75,6 @@ import newpipe.shared.generated.resources.invalid_directory
 import newpipe.shared.generated.resources.max_retry_desc
 import newpipe.shared.generated.resources.max_retry_msg
 import newpipe.shared.generated.resources.no_app_to_open_intent
-import newpipe.shared.generated.resources.no_appropriate_file_manager_message
-import newpipe.shared.generated.resources.no_appropriate_file_manager_message_android_10
 import newpipe.shared.generated.resources.no_available_dir
 import newpipe.shared.generated.resources.none
 import newpipe.shared.generated.resources.ok
@@ -88,9 +88,21 @@ import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 
+internal val FILE_CHARSET_OPTIONS = listOf(
+    SettingOption(CHARSET_LETTERS_AND_DIGITS, Res.string.charset_letters_and_digits),
+    SettingOption(CHARSET_MOST_SPECIAL, Res.string.charset_most_special_characters)
+)
+
+internal val MAXIMUM_RETRY_OPTIONS = MAXIMUM_RETRY_COUNTS.map { count ->
+    when (count) {
+        MAXIMUM_RETRIES_NONE -> SettingOption(count, Res.string.none)
+        else -> SettingOption(count, OptionLabel.Text(count))
+    }
+}
+
 @Composable
 fun DownloadSettingsScreen(
-    navigator: Navigator = koinInject(),
+    navigator: Navigator = LocalNavigator.current,
     viewModel: DownloadSettingsViewModel = koinViewModel(),
     storage: DownloadStorageActions = koinInject()
 ) {
@@ -177,24 +189,8 @@ fun DownloadSettingsScreenContent(
     onDismissFolderError: () -> Unit = {},
     onNavigateUp: () -> Unit = {}
 ) {
-    val charsetEntries = listOf(
-        ListPreferenceEntry(
-            CHARSET_LETTERS_AND_DIGITS,
-            stringResource(Res.string.charset_letters_and_digits)
-        ),
-        ListPreferenceEntry(
-            CHARSET_MOST_SPECIAL,
-            stringResource(Res.string.charset_most_special_characters)
-        )
-    )
-
-    val noRetriesLabel = stringResource(Res.string.none)
-    val maximumRetryEntries = MAXIMUM_RETRY_COUNTS.map { count ->
-        ListPreferenceEntry(
-            value = count,
-            title = if (count == MAXIMUM_RETRIES_NONE) noRetriesLabel else count
-        )
-    }
+    val charsetEntries = FILE_CHARSET_OPTIONS.toEntries()
+    val maximumRetryEntries = MAXIMUM_RETRY_OPTIONS.toEntries()
 
     val storageAskSummary = when {
         storageAccessFrameworkConfigurable -> {
@@ -315,8 +311,6 @@ private fun DownloadFolderErrorDialog(
     storageAccessFrameworkConfigurable: Boolean,
     onDismiss: () -> Unit
 ) {
-    val safTitle = stringResource(Res.string.downloads_storage_use_saf_title)
-
     val title = when (error) {
         DownloadFolderError.NO_FILE_MANAGER -> {
             stringResource(Res.string.no_app_to_open_intent)
@@ -332,19 +326,9 @@ private fun DownloadFolderErrorDialog(
         }
     }
 
-    // Only Android 9 and below can be told to turn SAF off
-    val fileManagerMessage = when {
-        storageAccessFrameworkConfigurable -> {
-            stringResource(Res.string.no_appropriate_file_manager_message, safTitle)
-        }
-
-        else -> {
-            stringResource(Res.string.no_appropriate_file_manager_message_android_10)
-        }
-    }
     val message = when (error) {
         DownloadFolderError.NO_FILE_MANAGER -> {
-            fileManagerMessage
+            noFileManagerMessage(storageAccessFrameworkConfigurable)
         }
 
         DownloadFolderError.INVALID_DIRECTORY -> {

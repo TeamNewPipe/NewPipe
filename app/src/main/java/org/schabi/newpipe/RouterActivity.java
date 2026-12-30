@@ -123,7 +123,7 @@ public class RouterActivity extends AppCompatActivity {
                 ? R.style.RouterActivityThemeLight : R.style.RouterActivityThemeDark);
 
         // Pass-through touch events to background activities
-        // so that our transparent window won't lock UI in the mean time
+        // so that our transparent window won't lock UI in the meantime
         // network request is underway before showing PlaylistDialog or DownloadDialog
         // (ref: https://stackoverflow.com/a/10606141)
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE

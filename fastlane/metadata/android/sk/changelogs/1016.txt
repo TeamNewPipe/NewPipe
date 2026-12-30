@@ -1,0 +1,9 @@
+Zobrazenie kapitol na posuvníku prehrávača
+[YouTube] Podpora kariet „Podcasty“ a „Kurzy“
+Vylepšený vzhľad názvov v ponuke vyhľadávania
+Zobrazenie úplných názvov titulkov
+Rôzne opravy prehrávača (zvuk, čierne obrazovky, časové značky)
+[YouTube] Menšie opravy a údržba
+Vnútorné vylepšenia a opravy chýb
+
+Ďakujeme študentom softvérového inžinierstva z ANU za príspevky k NewPipe!

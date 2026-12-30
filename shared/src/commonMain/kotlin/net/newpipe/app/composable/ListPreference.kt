@@ -6,14 +6,17 @@
 package net.newpipe.app.composable
 
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ListItem
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -67,6 +70,7 @@ fun ListPreference(
 
     ListItem(
         modifier = modifier
+            .preferenceHighlight(title, MaterialTheme.colorScheme.primary)
             .alpha(if (enabled) 1f else DISABLED_ALPHA)
             .clickable(enabled = enabled) { showDialog = true },
         headlineContent = { Text(text = title) },
@@ -78,8 +82,13 @@ fun ListPreference(
             onDismissRequest = { showDialog = false },
             title = { Text(text = title) },
             text = {
-                Column(modifier = Modifier.selectableGroup()) {
-                    entries.forEach { entry ->
+                val listState = rememberLazyListState(
+                    initialFirstVisibleItemIndex = entries
+                        .indexOfFirst { it.value == selectedValue }
+                        .coerceAtLeast(0)
+                )
+                LazyColumn(state = listState, modifier = Modifier.selectableGroup()) {
+                    items(items = entries, key = { entry -> entry.value }) { entry ->
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()

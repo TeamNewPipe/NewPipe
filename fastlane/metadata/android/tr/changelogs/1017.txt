@@ -1,0 +1,5 @@
+Bu, Bandcamp ve SoundCloud ile ilgili son sorunları gideren bir düzeltme güncellemesidir.
+
+[SoundCloud] aac_96k ses akışları desteği eklenerek akışların alınamaması sorunu giderildi
+[Bandcamp] İstemci doğrulaması atlanıyor
+[Bandcamp] İngilizce dışında bir içerik dili kullanılırken arama düzeltildi

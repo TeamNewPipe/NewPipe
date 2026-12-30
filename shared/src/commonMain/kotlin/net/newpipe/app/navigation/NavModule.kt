@@ -5,22 +5,29 @@
 
 package net.newpipe.app.navigation
 
-import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.snapshots.SnapshotStateList
+import androidx.compose.runtime.staticCompositionLocalOf
 import co.touchlab.kermit.Logger
 import net.newpipe.app.screen.about.AboutScreen
 import net.newpipe.app.screen.settings.AppearanceSettingsScreen
+import net.newpipe.app.screen.settings.BackupRestoreSettingsScreen
+import net.newpipe.app.screen.settings.ChannelNotificationSettingsScreen
+import net.newpipe.app.screen.settings.ContentSettingsScreen
 import net.newpipe.app.screen.settings.DebugSettingsScreen
 import net.newpipe.app.screen.settings.DownloadSettingsScreen
 import net.newpipe.app.screen.settings.HistorySettingsScreen
+import net.newpipe.app.screen.settings.MainPageContentSettingsScreen
+import net.newpipe.app.screen.settings.NotificationSettingsScreen
+import net.newpipe.app.screen.settings.PeertubeInstanceSettingsScreen
+import net.newpipe.app.screen.settings.PlayerNotificationSettingsScreen
 import net.newpipe.app.screen.settings.PlayerSettingsScreen
 import net.newpipe.app.screen.settings.SettingsHomeScreen
+import net.newpipe.app.screen.settings.SettingsSearchScreen
+import net.newpipe.app.screen.settings.UpdateSettingsScreen
 import net.newpipe.app.screen.settings.VideoAudioSettingsScreen
 import org.koin.core.annotation.KoinExperimentalAPI
-import org.koin.core.annotation.Provided
-import org.koin.core.annotation.Singleton
 import org.koin.dsl.module
 import org.koin.dsl.navigation3.navigation
-import org.koin.plugin.module.dsl.single
 
 /**
  * Navigation module to make navigation easier with nav3
@@ -29,8 +36,6 @@ import org.koin.plugin.module.dsl.single
  */
 @OptIn(KoinExperimentalAPI::class)
 fun navModule() = module {
-    single<Navigator>()
-
     navigation<Destination.About> {
         AboutScreen()
     }
@@ -62,29 +67,65 @@ fun navModule() = module {
     navigation<Destination.HistorySettings> {
         HistorySettingsScreen()
     }
+
+    navigation<Destination.ContentSettings> {
+        ContentSettingsScreen()
+    }
+
+    navigation<Destination.NotificationSettings> {
+        NotificationSettingsScreen()
+    }
+
+    navigation<Destination.UpdateSettings> {
+        UpdateSettingsScreen()
+    }
+
+    navigation<Destination.BackupRestoreSettings> {
+        BackupRestoreSettingsScreen()
+    }
+
+    navigation<Destination.PlayerNotificationSettings> {
+        PlayerNotificationSettingsScreen()
+    }
+
+    navigation<Destination.ChannelNotificationSettings> {
+        ChannelNotificationSettingsScreen()
+    }
+
+    navigation<Destination.PeertubeInstanceSettings> {
+        PeertubeInstanceSettingsScreen()
+    }
+
+    navigation<Destination.MainPageContentSettings> {
+        MainPageContentSettingsScreen()
+    }
+
+    navigation<Destination.SettingsSearch> {
+        SettingsSearchScreen()
+    }
 }
 
 /**
  * Helper to navigate up and to different destinations in compose
+ * @param backstack Backstack shown by the [NavDisplay] owning this navigator
+ * @param onCloseRequest Closes the host once there is nothing left to navigate up to
  */
-@Singleton
 class Navigator(
-    @Provided
-    private val startDestination: Destination,
-
-    @Provided
+    val backstack: SnapshotStateList<Destination>,
     private val onCloseRequest: () -> Unit
 ) {
-
-    /**
-     * Navigation backstack in compose
-     */
-    val backstack = mutableStateListOf(startDestination)
 
     /**
      * Navigates to the given destination
      */
     fun navigateTo(destination: Destination) = backstack.add(destination)
+
+    /**
+     * Navigates to the given destination, which takes the place of the current one in the backstack
+     */
+    fun replaceCurrent(destination: Destination) {
+        backstack[backstack.lastIndex] = destination
+    }
 
     /**
      * Navigates to the previous entry in the backstack
@@ -97,4 +138,11 @@ class Navigator(
             onCloseRequest()
         }
     }
+}
+
+/**
+ * Navigator of the closest [NavDisplay]
+ */
+val LocalNavigator = staticCompositionLocalOf<Navigator> {
+    error("No Navigator provided, the screen must be shown inside NavDisplay")
 }

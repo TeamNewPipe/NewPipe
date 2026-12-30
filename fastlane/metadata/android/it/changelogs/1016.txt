@@ -1,0 +1,9 @@
+Capitoli mostrati sulla barra di avanzamento del lettore
+[YouTube] Supporto alle schede "Podcast" e "Corsi"
+Migliorato l'aspetto dei titoli del menu di ricerca
+Nomi completi dei sottotitoli, se forniti dal servizio
+Varie correzioni al lettore: audio ducking, schermate nere e link con timestamp
+[YouTube] Piccole correzioni
+Molti miglioramenti interni e correzioni di bug
+
+Grazie agli studenti di ingegneria del software dell'ANU che hanno contribuito a NewPipe per il loro compito sull'OSS!
