@@ -18,6 +18,7 @@ on:
 
 permissions:
   contents: write # push the sync merge to dev
+  actions: write # dispatch ci.yml / build-release-apk.yml via the API
 
 jobs:
   sync:
@@ -68,7 +69,10 @@ jobs:
         # workflow_dispatch events created via the API do.
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh workflow run ci.yml --ref dev
+        # NOTE: --repo is explicit because `gh` otherwise resolves the repo
+        # from git remotes and picks the `upstream` remote (TeamNewPipe)
+        # added above, dispatching to the wrong repository (HTTP 403).
+        run: gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref dev
 
       - name: Build personal APK for the new upstream version
         # Only when the sync actually bumped NEWPIPE_VERSION_NAME: the build
@@ -79,4 +83,4 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           echo "Upstream version changed to ${{ steps.merge.outputs.version }} - building personal APK."
-          gh workflow run build-release-apk.yml --ref dev
+          gh workflow run build-release-apk.yml --repo "$GITHUB_REPOSITORY" --ref dev
