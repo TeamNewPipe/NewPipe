@@ -379,6 +379,11 @@ public final class PlayerHelper {
                 .apply();
     }
 
+    /**
+     * @param context
+     * @return {@code true} if the screen orientation is locked or the accelerometer is missing
+     *         (e.g. on TVs); otherwise {@code false}
+     */
     public static boolean globalScreenOrientationLocked(final Context context) {
         // 1: Screen orientation changes using accelerometer
         // 0: Screen orientation is locked
@@ -398,11 +403,17 @@ public final class PlayerHelper {
      */
     public static void restoreLockedOrientation(@NonNull final Activity activity) {
         if (globalScreenOrientationLocked(activity)) {
+            // CAUTION: globalScreenOrientationLocked returns true if the device has no
+            //          accelerometer which is the case on most TVs
             final int userRotation = Settings.System.getInt(
                     activity.getContentResolver(),
                     Settings.System.USER_ROTATION,
-                    Surface.ROTATION_0);
-            if (userRotation == Surface.ROTATION_90 || userRotation == Surface.ROTATION_270) {
+                    -1);
+            if (userRotation == -1) {
+                // USER_ROTATION is not set on this device which is normal for TVs
+                activity.setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
+            } else if (userRotation == Surface.ROTATION_90
+                    || userRotation == Surface.ROTATION_270) {
                 activity.setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE);
             } else {
                 activity.setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
