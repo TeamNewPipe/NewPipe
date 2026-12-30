@@ -991,7 +991,7 @@ public class MainActivity extends AppCompatActivity {
         final var now = Instant.now();
 
         if (lastCheck.plus(30, ChronoUnit.DAYS).isBefore(now)) {
-            final String detailsUrl = getKeepAndroidOpenDetailsUrl();
+            final String kaoUrl = "https://keepandroidopen.org/";
 
             final var dialog = new AlertDialog.Builder(this)
                     .setTitle("Keep Android Open")
@@ -1006,24 +1006,7 @@ public class MainActivity extends AppCompatActivity {
             // If we use setNeutralButton/setNegativeButton, dialog will close after pressing the
             // buttons, but we want it to close only when positive button is pressed
             dialog.getButton(AlertDialog.BUTTON_NEUTRAL)
-                    .setOnClickListener(v -> ShareUtils.openUrlInBrowser(this, detailsUrl));
-        }
-    }
-
-    @NonNull
-    private static String getKeepAndroidOpenDetailsUrl() {
-        final var supportedLanguages = List.of("fr", "de", "ca", "es", "id", "it", "pl",
-                "pt", "cs", "sk", "fa", "ar", "tr", "el", "th", "ru", "uk", "ko", "zh", "ja");
-        final String kaoBaseUrl = "https://keepandroidopen.org/";
-        final var locale = Localization.getAppLocale();
-        if (supportedLanguages.contains(locale.getLanguage())) {
-            if ("zh".equals(locale.getLanguage())) {
-                return kaoBaseUrl + ("TW".equals(locale.getCountry()) ? "zh-TW" : "zh-CN");
-            } else {
-                return kaoBaseUrl + locale.getLanguage();
-            }
-        } else {
-            return kaoBaseUrl;
+                    .setOnClickListener(v -> ShareUtils.openUrlInBrowser(this, kaoUrl));
         }
     }
 
