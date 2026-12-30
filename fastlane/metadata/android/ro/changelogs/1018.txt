@@ -1,0 +1,10 @@
+Remedieri
+- Salvare progres redare în fiecare secundă
+- Revenire la portret după terminarea videoclipului pe tot ecranul
+- Fără tăierea timpilor în rândurile capitolelor
+- Fără etichetă automată duplicată la subtitrări
+- Baza de date deschisă înainte de checkpoint la export
+- NewPipe nu intră în prim-plan la intent de panică
+-[Bandcamp] Setare cookie cart_client_id aleatoriu în Extractor
+-[YouTube] Reparare parsare vizualizări Shorts în canale
+-[PeerTube] Respingere URL-uri de partajare OneDrive

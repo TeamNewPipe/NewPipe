@@ -197,7 +197,7 @@ class FeedFragment : BaseStateFragment<FeedState>() {
     }
 
     private fun setupListViewMode() {
-        // does everything needed to setup the layouts for grid or list modes
+        // does everything needed to set up the layouts for grid or list modes
         groupAdapter.spanCount = if (shouldUseGridLayout(context)) getGridSpanCountStreams(context) else 1
         feedBinding.itemsList.layoutManager = GridLayoutManager(requireContext(), groupAdapter.spanCount).apply {
             spanSizeLookup = groupAdapter.spanSizeLookup
@@ -595,7 +595,7 @@ class FeedFragment : BaseStateFragment<FeedState>() {
                     }
                 } else {
                     // Decreases execution time due to the order of the items (newest always on top)
-                    // Once a item is is before the updateTime we can skip all following items
+                    // Once an item is before the updateTime we can skip all following items
                     doCheck = false
                 }
             }

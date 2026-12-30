@@ -16,6 +16,7 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ListItem
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -69,6 +70,7 @@ fun ListPreference(
 
     ListItem(
         modifier = modifier
+            .preferenceHighlight(title, MaterialTheme.colorScheme.primary)
             .alpha(if (enabled) 1f else DISABLED_ALPHA)
             .clickable(enabled = enabled) { showDialog = true },
         headlineContent = { Text(text = title) },

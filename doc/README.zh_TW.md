@@ -1,20 +1,20 @@
-<p align="center"><a href="https://newpipe.net"><img src="/assets/new_pipe_icon_5.png" width="150"></a></p> 
+<p align="center"><a href="https://newpipe.net"><img src="/assets/new_pipe_icon_5.png" width="150" alt="NewPipe website"></a></p> 
 <h2 align="center"><b>NewPipe</b></h2>
 <h4 align="center">A libre lightweight streaming front-end for Android.</h4>
 
 <p align="center"><a href="https://f-droid.org/packages/org.schabi.newpipe/"><img src="https://fdroid.gitlab.io/artwork/badge/get-it-on-en.svg" alt="Get it on F-Droid" width=206/></a></p>
 
 <p align="center">
-<a href="https://github.com/TeamNewPipe/NewPipe/releases" alt="GitHub NewPipe releases"><img src="https://img.shields.io/github/release/TeamNewPipe/NewPipe.svg" ></a>
-<a href="https://github.com/TeamNewPipe/NewPipe-nightly/releases" alt="GitHub NewPipe nightly releases"><img src="https://img.shields.io/github/release/TeamNewPipe/NewPipe-nightly.svg?labelColor=purple&label=dev%20nightly"></a>
-<a href="https://www.gnu.org/licenses/gpl-3.0" alt="License: GPLv3"><img src="https://img.shields.io/badge/License-GPL%20v3-blue.svg"></a>
-<a href="https://github.com/TeamNewPipe/NewPipe/actions" alt="Build Status"><img src="https://github.com/TeamNewPipe/NewPipe/actions/workflows/ci.yml/badge.svg?branch=dev&event=push"></a>
-<a href="https://hosted.weblate.org/engage/newpipe/" alt="Translation Status"><img src="https://hosted.weblate.org/widgets/newpipe/-/svg-badge.svg"></a>
+<a href="https://github.com/TeamNewPipe/NewPipe/releases"><img src="https://img.shields.io/github/release/TeamNewPipe/NewPipe.svg"  alt="GitHub NewPipe releases"></a>
+<a href="https://github.com/TeamNewPipe/NewPipe-nightly/releases"><img src="https://img.shields.io/github/release/TeamNewPipe/NewPipe-nightly.svg?labelColor=purple&label=dev%20nightly" alt="GitHub NewPipe nightly releases"></a>
+<a href="https://www.gnu.org/licenses/gpl-3.0"><img src="https://img.shields.io/badge/License-GPL%20v3-blue.svg" alt="License: GPLv3"></a>
+<a href="https://github.com/TeamNewPipe/NewPipe/actions"><img src="https://github.com/TeamNewPipe/NewPipe/actions/workflows/ci.yml/badge.svg?branch=dev&event=push" alt="Build Status"></a>
+<a href="https://hosted.weblate.org/engage/newpipe/"><img src="https://hosted.weblate.org/widgets/newpipe/-/svg-badge.svg" alt="Translation Status"></a>
 </p>
 
 <p align="center">
-<a href="https://web.libera.chat/#newpipe" alt="IRC channel: #newpipe"><img src="https://img.shields.io/badge/IRC%20chat-%23newpipe-brightgreen.svg"></a>
-<a href="https://matrix.to/#/#newpipe:matrix.newpipe-ev.de" alt="Matrix channel: #newpipe"><img src="https://img.shields.io/badge/Matrix%20chat-%23newpipe-blue"></a>
+<a href="https://web.libera.chat/#newpipe"><img src="https://img.shields.io/badge/IRC%20chat-%23newpipe-brightgreen.svg" alt="IRC channel: #newpipe"></a>
+<a href="https://matrix.to/#/#newpipe:matrix.newpipe-ev.de"><img src="https://img.shields.io/badge/Matrix%20chat-%23newpipe-blue" alt="Matrix channel: #newpipe"></a>
 </p>
 
 <hr>
@@ -22,16 +22,15 @@
 <p align="center"><a href="https://newpipe.net">Website</a> &bull; <a href="https://newpipe.net/blog/">Blog</a> &bull; <a href="https://newpipe.net/FAQ/">FAQ</a> &bull; <a href="https://newpipe.net/press/">Press</a></p>
 <hr>
 
-*Read this document in other languages: [Deutsch](/doc/README.de.md), [English](/doc/README.md),
-[Español](/doc/README.es.md), [Français](/doc/README.fr.md), [हिन्दी](/doc/README.hi.md),
-[Italiano](/doc/README.it.md), [한국어](/doc/README.ko.md), [Português Brasil](/doc/README.pt_BR.md),
-[Português Portugal](/doc/README.pt_PT.md), [Polski](/doc/README.pl.md), [ਪੰਜਾਬੀ
-](/doc/README.pa.md), [日本語](/doc/README.ja.md), [Română](/doc/README.ro.md),
-[Soomaali](/doc/README.so.md), [Türkçe](/doc/README.tr.md), [正體中文](/doc/README.zh_TW.md),
-[অসমীয়া](/doc/README.asm.md), [Српски](/doc/README.sr.md), [العربية](/doc/README.ar.md)*
+*在其他語言閱讀此說明文件：[Deutsch](/doc/README.de.md), [English](/doc/README.md), [Español](/doc/README.es.md),
+[Français](/doc/README.fr.md), [हिन्दी](/doc/README.hi.md), [Italiano](/doc/README.it.md),
+[한국어](/doc/README.ko.md), [Português Brasil](/doc/README.pt_BR.md), [Português
+Portugal](/doc/README.pt_PT.md), [Polski](/doc/README.pl.md), [ਪੰਜਾਬੀ ](/doc/README.pa.md),
+[日本語](/doc/README.ja.md), [Română](/doc/README.ro.md), [Soomaali](/doc/README.so.md),
+[Türkçe](/doc/README.tr.md), [正體中文](/doc/README.zh_TW.md), [অসমীয়া](/doc/README.asm.md),
+[Српски](/doc/README.sr.md), [العربية](/doc/README.ar.md)*
 
-> [!warning] <b>THIS APP IS IN BETA, SO YOU MAY ENCOUNTER BUGS. IF YOU DO, OPEN AN ISSUE IN OUR
-> GITHUB REPOSITORY BY FILLING OUT THE ISSUE TEMPLATE.</b>
+> [!warning] <b>此應用程式仍處於 BETA 狀態，所以您可能會遇到錯誤。如果您遇到了，請在我們的 GITHUB 儲存庫填寫模板建立一個 ISSUE。</b>
 > 
 > <b>將 NEWPIPE 或其任何分支上傳至 GOOGLE PLAY 商店違反了他們的使用者合約。</b>
 > 
@@ -54,7 +53,7 @@
 
 ### 支援的裝置
 
-NewPipe 目前支援這些裝置：
+NewPipe 目前支援這些服務：
 
 <!-- We link to the service websites separately to avoid people accidentally opening a website they didn't want to. -->
 * YouTube（[網站](https://www.youtube.com/)）與 YouTube
@@ -82,28 +81,28 @@ YouTube 帳號。NewPipe 是個 copyleft 自由軟體。
 
 ### 功能
 
-* 搜索影片
-* 無須登入
-* 顯示影片的基本資訊
-* 播放 Youtube 影片
-* 收聽 Youtube 影片
-* 彈出模式（懸浮模式）
+* 觀看最高 4K 解析度的影片
+* 在背景播放聲音，只載入音訊檔案以節省流量
+* 彈窗模式（懸浮播放器，又名畫中畫）
+* 觀看直播
+* 顯示或隱藏字幕/隱藏式字幕
+* 搜尋影片和音樂（您還可以在 YouTube 以內容語言搜尋）
 * 選擇串流播放器來播放影片
-* 下載影片
-* 只下載音訊
-* 在 Kodi 開啟影片
-* 顯示上/下一部影片
-* 搜尋特定語言的影片
-* 播放/屏蔽有年齡限的制內容
-* 顯示頻道資訊
-* 搜索頻道
-* 觀看頻道影片
-* 支援 Orbot/Tor （目前未直接實裝）
-* 支援 1080p/2K/4K
-* 觀看歷史
-* 訂閱頻道
-* 搜尋歷史
-* 搜索/播放播放清單
+* 顯示/隱藏影片的通用訊息（像是簡介和標籤）
+* 顯示/隱藏 下一個/相關 的影片
+* 顯示或隱藏評論
+* 搜尋影片、音樂、頻道、播放清單和專輯
+* 搜尋特定頻道的影片和音訊
+* 訂閱頻道（沒錯，不用登入任何帳號！）
+* 從您訂閱的頻道取得新影片通知
+* 建立與編輯頻道群組（更容易瀏覽及管理）
+* 瀏覽從您的頻道群組產生的影片 feed
+* 查看並搜尋您的觀看記錄
+* 搜尋並觀看播放清單（這些是遠端播放清單，意思是它們從您正在瀏覽的服務取得資料）
+* 建立及編輯您的播放清單（這些播放清單建立並儲存在此應用程式，未影響任何線上服務）
+* 下載影片/音訊/字幕（closed captions）
+* 在 Kodi 開啟
+* 播放或屏蔽年齡限制的內容
 
 <!-- Hidden span to keep old links compatible. You should remove this span if you're translating the README into another language.-->
 <span id="updates"></span>
@@ -121,7 +120,7 @@ YouTube 帳號。NewPipe 是個 copyleft 自由軟體。
 APK 完全避免了金鑰的問題。簽章金鑰能幫助使用者避免安裝惡意的更新。
 
 若你想更換安裝來源（如果 NewPipe 的核心機能壞掉而 F-Droid 又還沒有最新的更新），我們推薦以下的步驟：
-1. 移除 NewPipe
+1. 透過「設定」→「備份與還原」→「匯出資料庫」備份你的資料已保留您的觀看紀錄、訂閱與播放清單
 2. 解除安裝 NewPipe
 3. 從新來源下載 APK 並安裝
 4. 透過「設定」→「備份與還原」→「匯入資料庫」，匯入步驟 1 的資料

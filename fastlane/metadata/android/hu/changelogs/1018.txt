@@ -1,0 +1,10 @@
+Javítások
+- Lejátszási pozíció másodpercenkénti mentése
+- Visszatérés álló tájolásra a teljes képernyős lejátszás végén
+- Fejezetek időbélyegeinek teljes megjelenítése
+- Duplikált automatikus feliratcímkék eltávolítása
+- Adatbázis megnyitása export előtti mentési pont létrehozásakor
+- A NewPipe nem kerül előtérbe pánikszándék esetén
+- [Bandcamp] Véletlenszerű cart_client_id cookie
+- [YouTube] Shorts-megtekintésszámok javítása
+- [PeerTube] OneDrive-hivatkozások elutasítása

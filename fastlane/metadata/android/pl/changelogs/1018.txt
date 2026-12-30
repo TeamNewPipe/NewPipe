@@ -1,0 +1,10 @@
+Poprawki:
+- Zapis postępu odtw. co sek.
+- Powrac. do trybu pion. po zak. wideo na pełnym ekranie
+- Nieprzycin. znaczników czasu w wierszach rozdziałów
+- Niepokazyw. zdupl. autom. wygen. etykiety na napisach
+- Otw. bazy danych przed spraw. eksportu
+- Nieustaw. NewPipe na pierwszym planie w odp. na intent paniki
+- [Bandcamp] Ustaw. losowych ciastek Cart_client_id w BandcampFeaturedExtractor
+- [YouTube] Napraw. analizy liczby wyśw. Shorts na kanałach
+- [PeerTube] Nieakcept. URL udostęp. w OneDrive

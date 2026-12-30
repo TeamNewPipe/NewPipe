@@ -32,6 +32,7 @@ import org.jetbrains.compose.resources.stringResource
  * @param navigationIcon Icon for the navigation button
  * @param onNavigateUp Action when user clicks the navigation icon
  * @param actions Actions to display on the top app bar (for e.g. menu)
+ * @param titleContent Content shown in place of [title], e.g. a search field
  */
 @Composable
 fun TopAppBar(
@@ -40,12 +41,13 @@ fun TopAppBar(
     navigationIcon: Painter = painterResource(Res.drawable.ic_arrow_back),
     onNavigateUp: (() -> Unit)? = null,
     colors: TopAppBarColors = currentServiceTopAppBarColors(),
+    titleContent: @Composable () -> Unit = { if (title != null) Text(text = title) },
     actions: @Composable (RowScope.() -> Unit) = {}
 ) {
     TopAppBar(
         modifier = modifier,
         colors = colors,
-        title = { if (title != null) Text(text = title) },
+        title = titleContent,
         navigationIcon = {
             if (onNavigateUp != null) {
                 IconButton(onClick = onNavigateUp) {

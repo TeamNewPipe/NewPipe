@@ -15,6 +15,9 @@ import kotlinx.serialization.Serializable
 sealed interface Destination : NavKey {
 
     @Serializable
+    data object SettingsSearch : Destination
+
+    @Serializable
     data object PeertubeInstanceSettings : Destination
 
     @Serializable
