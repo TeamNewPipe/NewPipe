@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2025 NewPipe e.V. <https://newpipe-ev.de>
+// SPDX-FileCopyrightText: 2026 NewPipe e.V. <https://newpipe-ev.de>
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 package org.schabi.newpipe.sabr.player
@@ -49,7 +49,9 @@ internal class SabrDataSource(private val session: SabrSession) : BaseDataSource
             .setLength(C.LENGTH_UNSET.toLong())
             .build()
 
-        private fun uriFor(itag: Int, sequenceNumber: Int, isInit: Boolean): Uri = Uri.parse("sabr://$itag/${if (isInit) "init" else sequenceNumber.toString()}")
+        @Suppress("ktlint:standard:function-signature")
+        private fun uriFor(itag: Int, sequenceNumber: Int, isInit: Boolean): Uri =
+            Uri.parse("sabr://$itag/${if (isInit) "init" else sequenceNumber.toString()}")
     }
 
     private var dataSpec: DataSpec? = null

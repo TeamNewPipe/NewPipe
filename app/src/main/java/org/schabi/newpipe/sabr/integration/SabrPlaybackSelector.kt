@@ -1,11 +1,11 @@
-// SPDX-FileCopyrightText: 2025 NewPipe e.V. <https://newpipe-ev.de>
+// SPDX-FileCopyrightText: 2026 NewPipe e.V. <https://newpipe-ev.de>
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 package org.schabi.newpipe.sabr.integration
 
 import android.content.Context
-import android.net.Uri
 import android.util.Log
+import androidx.core.net.toUri
 import com.google.android.exoplayer2.MediaItem
 import com.google.android.exoplayer2.source.MediaSource
 import org.schabi.newpipe.extractor.services.youtube.stream.YoutubeBaseDemuxedStream
@@ -375,7 +375,7 @@ class SabrPlaybackSelector(
     ): MediaItem = MediaItem.Builder()
         .setMediaId(info.id)
         .setTag(metadata)
-        .setUri(Uri.parse(descriptor.config.endpoint.url))
+        .setUri(descriptor.config.endpoint.url.toUri())
         .setCustomCacheKey("$SABR_CACHE_KEY_PREFIX${info.id}")
         .build()
 

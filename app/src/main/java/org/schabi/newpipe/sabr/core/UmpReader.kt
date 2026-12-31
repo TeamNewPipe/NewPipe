@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2025 NewPipe e.V. <https://newpipe-ev.de>
+// SPDX-FileCopyrightText: 2026 NewPipe e.V. <https://newpipe-ev.de>
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 package org.schabi.newpipe.sabr.core
@@ -75,7 +75,7 @@ class UmpReader(private val input: InputStream) : Closeable {
         val wireType = readVarIntOrNull() ?: return null
         val length = readVarInt()
             ?: throw UmpTruncatedException("UMP part $wireType ended before its length")
-        if (length < 0 || length > MAX_PART_SIZE) {
+        if (length !in 0..MAX_PART_SIZE) {
             throw SabrProtocolException("UMP part $wireType has implausible length $length")
         }
         val data = ByteArray(length)

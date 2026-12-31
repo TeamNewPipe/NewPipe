@@ -1,3 +1,9 @@
+// SPDX-FileCopyrightText: 2015 Adam Howawrd <achdisposable1@gmail.com>
+// SPDX-FileCopyrightText: 2015 Christian Schabesberger <chris.schabesberger@mailbox.org>
+// SPDX-FileCopyrightText: 2015 - 2024 NewPipe Extractor contributors
+// SPDX-FileCopyrightText: 2026 NewPipe e.V. <https://newpipe-ev.de>
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 package org.schabi.newpipe.util;
 
 import androidx.annotation.NonNull;
@@ -14,7 +20,6 @@ import org.schabi.newpipe.extractor.stream.mediaformat.VideoMediaFormat;
 
 import java.util.Arrays;
 import java.util.List;
-import java.util.stream.Collectors;
 
 /**
  * Static data about the media formats supported by NewPipe, e.g. MIME type, suffix and
@@ -25,7 +30,7 @@ import java.util.stream.Collectors;
  * ({@code org.schabi.newpipe.extractor.MediaFormat})
  * which was removed by the stream API refactor: formats are now reported per media kind as
  * {@link VideoMediaFormat}, {@link AudioMediaFormat} and {@link SubtitlesMediaFormat}, and those
- * only carry a MIME type and suffixes — the human readable names, the ID based lookups and the
+ * only carry a MIME type and suffixes — the human-readable names, the ID based lookups and the
  * suffix/MIME based lookups the app relies on are gone. This enum mirrors the old table so the
  * app can keep a single format type for ranking, display and download naming, and converts the
  * per-kind extractor formats into it via {@link #fromStream(Stream)}.
@@ -127,7 +132,7 @@ public enum MediaFormat {
     public static List<MediaFormat> getAllFromMimeType(final String mimeType) {
         return Arrays.stream(MediaFormat.values())
                 .filter(mediaFormat -> mediaFormat.mimeType.equals(mimeType))
-                .collect(Collectors.toList());
+                .toList();
     }
 
     /**

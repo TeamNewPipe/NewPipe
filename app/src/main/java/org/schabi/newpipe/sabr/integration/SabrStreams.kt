@@ -1,5 +1,6 @@
-// SPDX-FileCopyrightText: 2025 NewPipe e.V. <https://newpipe-ev.de>
+// SPDX-FileCopyrightText: 2026 NewPipe e.V. <https://newpipe-ev.de>
 // SPDX-License-Identifier: GPL-3.0-or-later
+
 package org.schabi.newpipe.sabr.integration
 
 import org.schabi.newpipe.extractor.services.youtube.stream.YoutubeSabrStream
@@ -17,10 +18,14 @@ object SabrStreams {
     enum class Applicability { APPLICABLE, NO_SABR_STREAM, UNSUPPORTED_STREAM_TYPE, LIVE }
 
     @JvmStatic
-    fun sabrStreamOf(info: StreamInfo): YoutubeSabrStream? = info.streams.firstOrNull { it is YoutubeSabrStream } as? YoutubeSabrStream
+    @Suppress("ktlint:standard:function-signature")
+    fun sabrStreamOf(info: StreamInfo): YoutubeSabrStream? =
+        info.streams.firstOrNull { it is YoutubeSabrStream } as? YoutubeSabrStream
 
     @JvmStatic
-    fun supportsStreamType(streamType: StreamType?): Boolean = streamType == StreamType.VIDEO_STREAM || streamType == StreamType.AUDIO_STREAM
+    @Suppress("ktlint:standard:function-signature")
+    fun supportsStreamType(streamType: StreamType?): Boolean =
+        streamType == StreamType.VIDEO_STREAM || streamType == StreamType.AUDIO_STREAM
 
     @JvmStatic
     fun applicabilityOf(info: StreamInfo): Applicability {
@@ -60,9 +65,11 @@ object SabrStreams {
      * same snapshot instead of parsing the descriptor several times per resolution.
      */
     @JvmStatic
-    fun offeredFormats(info: StreamInfo): List<SabrOfferedFormat> = if (applicabilityOf(info) == Applicability.APPLICABLE) {
-        sabrStreamOf(info)?.let { SabrDescriptorAdapter.offeredFormats(it) } ?: emptyList()
-    } else {
-        emptyList()
-    }
+    @Suppress("ktlint:standard:function-signature")
+    fun offeredFormats(info: StreamInfo): List<SabrOfferedFormat> =
+        if (applicabilityOf(info) == Applicability.APPLICABLE) {
+            sabrStreamOf(info)?.let { SabrDescriptorAdapter.offeredFormats(it) } ?: emptyList()
+        } else {
+            emptyList()
+        }
 }

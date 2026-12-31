@@ -24,13 +24,13 @@ import androidx.annotation.Nullable;
 
 public class FailedMediaSource extends BaseMediaSource implements ManagedMediaSource {
     /**
-     * Play 2 seconds of silenced audio when a stream fails to resolve due to a known issue,
-     * such as {@link org.schabi.newpipe.extractor.exceptions.ExtractionException}.
+     * <p>Play 2 seconds of silenced audio when a stream fails to resolve due to a known issue,
+     * such as {@link org.schabi.newpipe.extractor.exceptions.ExtractionException}.</p>
      *
-     * This silence duration allows user to react and have time to jump to a previous stream,
-     * while still provide a smooth playback experience. A duration lower than 1 second is
+     * This silence duration allows the user to react and have time to jump to a previous stream,
+     * while still providing a smooth playback experience. A duration lower than 1 second is
      * not recommended, it may cause ExoPlayer to buffer for a while.
-     * */
+     */
     public static final long SILENCE_DURATION_US = TimeUnit.SECONDS.toMicros(2);
     public static final MediaPeriod SILENT_MEDIA = makeSilentMediaPeriod(SILENCE_DURATION_US);
 
@@ -39,8 +39,9 @@ public class FailedMediaSource extends BaseMediaSource implements ManagedMediaSo
     private final Exception error;
     private final long retryTimestamp;
     private final MediaItem mediaItem;
+
     /**
-     * Fail the play queue item associated with this source, with potential future retries.
+     * <p>Fail the play queue item associated with this source, with potential future retries.</p>
      *
      * The error will be propagated if the cause for load exception is unspecified.
      * This means the error might be caused by reasons outside of extraction (e.g. no network).
