@@ -15,11 +15,20 @@ import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 
 /**
- * Converts TTML subtitles to SRT format.
+ * <p>Converts TTML subtitles to SRT format.</p>
  *
  * References:
- *  - TTML 2.0 (W3C): https://www.w3.org/TR/ttml2/
- *  - SRT format: https://en.wikipedia.org/wiki/SubRip
+ * <ul>
+ *     <li>
+ *         TTML 2.0 (W3C): <a href="https://www.w3.org/TR/ttml2/">https://www.w3.org/TR/ttml2/</a>
+ *     </li>
+ *     <li>
+ *         SRT format: <a href="https://en.wikipedia.org/wiki/SubRip">
+ *             https://en.wikipedia.org/wiki/SubRip</a>
+ *     </li>
+ * </ul>
+ *  -
+ *  -
  */
 public class SrtFromTtmlWriter {
     private static final String NEW_LINE = "\r\n";

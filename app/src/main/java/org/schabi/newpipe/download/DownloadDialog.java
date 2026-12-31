@@ -785,15 +785,14 @@ public class DownloadDialog extends DialogFragment
         } else if (checkedRadioButtonId == R.id.subtitle_button) {
             selectedMediaType = getString(R.string.last_download_type_subtitle_key);
             mainStorage = mainStorageVideo; // subtitle & video files go together
-            format = subtitleStreamsAdapter.getItem(selectedSubtitleIndex).getFormat();
+            final MediaFormat streamFormat = subtitleStreamsAdapter.getItem(selectedSubtitleIndex)
+                    .getFormat();
+            // TTML is converted to SRT (see TtmlConverter) so change the format
+            // in order to get the correct file extension
+            format = streamFormat == MediaFormat.TTML ? MediaFormat.SRT : streamFormat;
             size = wrappedSubtitleStreams.getSizeInBytes(selectedSubtitleIndex);
             if (format != null) {
                 mimeTmp = format.mimeType;
-            }
-
-            if (format == MediaFormat.TTML) {
-                filenameTmp += MediaFormat.SRT.getSuffix();
-            } else if (format != null) {
                 filenameTmp += format.getSuffix();
             }
         } else {
