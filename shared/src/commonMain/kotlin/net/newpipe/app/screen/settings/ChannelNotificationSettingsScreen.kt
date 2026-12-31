@@ -36,6 +36,7 @@ import net.newpipe.app.preview.ThemePreviewProvider
 import net.newpipe.app.viewmodel.settings.ChannelNotificationSettingsViewModel
 import newpipe.shared.generated.resources.Res
 import newpipe.shared.generated.resources.channel_notifications_description
+import newpipe.shared.generated.resources.channel_notifications_no_subscriptions
 import newpipe.shared.generated.resources.channels
 import newpipe.shared.generated.resources.ic_checklist
 import newpipe.shared.generated.resources.toggle_all
@@ -99,25 +100,45 @@ fun ChannelNotificationSettingsScreenContent(
                 )
             }
 
-            items(items = channels, key = { channel -> channel.id }) { channel ->
-                ListItem(
-                    modifier = Modifier.toggleable(
-                        value = channel.enabled,
-                        role = Role.Checkbox,
-                        onValueChange = { enabled -> onEnabledChange(channel, enabled) }
-                    ),
-                    headlineContent = {
-                        Text(
-                            text = channel.name,
-                            maxLines = CHANNEL_NAME_MAX_LINES,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    },
-                    trailingContent = { Checkbox(checked = channel.enabled, onCheckedChange = null) }
-                )
+            if (channels.isEmpty()) {
+                item {
+                    Text(
+                        text = stringResource(Res.string.channel_notifications_no_subscriptions),
+                        modifier = Modifier.padding(16.dp),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                }
+            } else {
+                items(items = channels, key = { channel -> channel.id }) { channel ->
+                    ListItem(
+                        modifier = Modifier.toggleable(
+                            value = channel.enabled,
+                            role = Role.Checkbox,
+                            onValueChange = { enabled -> onEnabledChange(channel, enabled) }
+                        ),
+                        headlineContent = {
+                            Text(
+                                text = channel.name,
+                                maxLines = CHANNEL_NAME_MAX_LINES,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        },
+                        trailingContent = { Checkbox(checked = channel.enabled, onCheckedChange = null) }
+                    )
+                }
             }
         }
     }
+}
+
+@PreviewWrapper(ThemePreviewProvider::class)
+@PreviewLightDark
+@Composable
+private fun ChannelNotificationSettingsScreenEmptyPreview() {
+    ChannelNotificationSettingsScreenContent(
+        channels = listOf()
+    )
 }
 
 @PreviewWrapper(ThemePreviewProvider::class)
