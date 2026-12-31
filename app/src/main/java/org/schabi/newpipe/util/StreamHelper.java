@@ -57,6 +57,7 @@ public final class StreamHelper {
     /*//////////////////////////////////////////////////////////////////////////
     // Type views
     //////////////////////////////////////////////////////////////////////////*/
+    // region: type views
 
     /**
      * Get the streams of the given list which contain video <i>and</i> audio in a single file
@@ -222,9 +223,12 @@ public final class StreamHelper {
         return info == null || info.getStreams() == null || info.getStreams().isEmpty();
     }
 
+    // endregion: type views
+
     /*//////////////////////////////////////////////////////////////////////////
     // Predicates
     //////////////////////////////////////////////////////////////////////////*/
+    // region: predicates
 
     /**
      * Whether the given stream uses a streaming protocol which cannot be opened through a plain
@@ -318,9 +322,12 @@ public final class StreamHelper {
         return stream instanceof ManifestStream;
     }
 
+    // endregion: predicates
+
     /*//////////////////////////////////////////////////////////////////////////
     // Delivery
     //////////////////////////////////////////////////////////////////////////*/
+    // region: delivery
 
     /**
      * Get the service assigned ID of the given stream.
@@ -373,9 +380,12 @@ public final class StreamHelper {
         return getUri(stream) != null;
     }
 
+    // endregion: delivery
+
     /*//////////////////////////////////////////////////////////////////////////
     // Video properties
     //////////////////////////////////////////////////////////////////////////*/
+    // region: video properties
 
     /**
      * Get the resolution of the given video (or muxed) stream as displayed in the quality menus,
@@ -422,9 +432,12 @@ public final class StreamHelper {
         return name == null || name.isEmpty() ? RESOLUTION_UNKNOWN : name;
     }
 
+    // endregion: video properties
+
     /*//////////////////////////////////////////////////////////////////////////
     // Audio properties
     //////////////////////////////////////////////////////////////////////////*/
+    // region: audio properties
 
     /**
      * Get the average bitrate of the given stream, if known.
@@ -513,9 +526,12 @@ public final class StreamHelper {
                 ? baseAudioStream.getName() : null;
     }
 
+    // endregion: audio properties
+
     /*//////////////////////////////////////////////////////////////////////////
     // Subtitles properties
     //////////////////////////////////////////////////////////////////////////*/
+    // region: subtitles properties
 
     /**
      * Get the locale of the given subtitles stream.
@@ -574,9 +590,12 @@ public final class StreamHelper {
                 && Boolean.TRUE.equals(baseDemuxedStream.isAutomaticallyServiceGenerated());
     }
 
+    // endregion: subtitles properties
+
     /*//////////////////////////////////////////////////////////////////////////
     // Utils
     //////////////////////////////////////////////////////////////////////////*/
+    // region: utils
 
     @NonNull
     private static List<Stream> filterStreams(@Nullable final List<Stream> streams,
@@ -592,4 +611,6 @@ public final class StreamHelper {
         }
         return result;
     }
+
+    // endregion: utils
 }
