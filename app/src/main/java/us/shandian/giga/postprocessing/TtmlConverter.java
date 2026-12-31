@@ -14,7 +14,7 @@ class TtmlConverter extends Postprocessing {
     private static final String TAG = "TtmlConverter";
 
     TtmlConverter() {
-        // due how XmlPullParser works, the xml is fully loaded on the ram
+        // due to how XmlPullParser works, the XML is fully loaded on the ram
         super(false, true, ALGORITHM_TTML_CONVERTER);
     }
 
