@@ -3,7 +3,9 @@ package org.schabi.newpipe.local.bookmark;
 import static org.schabi.newpipe.local.bookmark.MergedPlaylistManager.getMergedOrderedPlaylists;
 import static org.schabi.newpipe.util.ThemeHelper.shouldUseGridLayout;
 
+import android.content.Context;
 import android.content.DialogInterface;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.os.Parcelable;
 import android.text.InputType;
@@ -12,6 +14,7 @@ import android.util.Pair;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.PopupMenu;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -31,6 +34,7 @@ import org.schabi.newpipe.database.LocalItem;
 import org.schabi.newpipe.database.playlist.PlaylistLocalItem;
 import org.schabi.newpipe.database.playlist.PlaylistMetadataEntry;
 import org.schabi.newpipe.database.playlist.model.PlaylistRemoteEntity;
+import org.schabi.newpipe.databinding.BookmarkHeaderBinding;
 import org.schabi.newpipe.databinding.DialogEditTextBinding;
 import org.schabi.newpipe.error.ErrorInfo;
 import org.schabi.newpipe.error.UserAction;
@@ -47,6 +51,7 @@ import org.schabi.newpipe.util.debounce.DebounceSaver;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.function.Supplier;
 
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers;
 import io.reactivex.rxjava3.disposables.CompositeDisposable;
@@ -56,14 +61,17 @@ public final class BookmarkFragment extends BaseLocalListFragment<List<PlaylistL
         implements DebounceSavable {
 
     private static final int MINIMUM_INITIAL_DRAG_VELOCITY = 12;
+    private static final int SORT_MENU_GROUP = 0;
     @State
     Parcelable itemsListState;
 
     private Subscription databaseSubscription;
     private CompositeDisposable disposables = new CompositeDisposable();
+    private Disposable debounceSaveDisposable;
     private LocalPlaylistManager localPlaylistManager;
     private RemotePlaylistManager remotePlaylistManager;
     private ItemTouchHelper itemTouchHelper;
+    private BookmarkHeaderBinding headerBinding;
 
     /* Have the bookmarked playlists been fully loaded from db */
     private AtomicBoolean isLoadingComplete;
@@ -123,7 +131,80 @@ public final class BookmarkFragment extends BaseLocalListFragment<List<PlaylistL
     protected void initViews(final View rootView, final Bundle savedInstanceState) {
         super.initViews(rootView, savedInstanceState);
 
-        itemListAdapter.setUseItemHandle(true);
+        itemListAdapter.setUseItemHandle(currentSortMode().allowsManualReorder());
+    }
+
+    @Nullable
+    @Override
+    protected Supplier<View> getListHeaderSupplier() {
+        if (activity == null) {
+            return null;
+        }
+        headerBinding = BookmarkHeaderBinding.inflate(activity.getLayoutInflater(), itemsList,
+                false);
+        headerBinding.headerSort.setOnClickListener(this::showSortMenu);
+        headerBinding.headerSortDirection.setOnClickListener(ignored -> PlaylistSortMode
+                .setReversed(requireContext(), !PlaylistSortMode.isReversed(requireContext())));
+        updateSortDirectionButton();
+        return headerBinding::getRoot;
+    }
+
+    private void showSortMenu(final View anchor) {
+        final Context context = requireContext();
+        final PlaylistSortMode currentMode = currentSortMode();
+        final PlaylistSortMode[] modes = PlaylistSortMode.values();
+        final PopupMenu popup = new PopupMenu(context, anchor);
+        for (int i = 0; i < modes.length; i++) {
+            popup.getMenu().add(SORT_MENU_GROUP, i, i, modes[i].getLabelRes())
+                    .setCheckable(true)
+                    .setChecked(modes[i] == currentMode);
+        }
+        popup.getMenu().setGroupCheckable(SORT_MENU_GROUP, true, true);
+        popup.setOnMenuItemClickListener(item -> {
+            final PlaylistSortMode selectedMode = modes[item.getItemId()];
+            if (selectedMode != currentMode) {
+                // Persist a pending custom order before the list is re-sorted.
+                saveImmediate();
+                selectedMode.save(context);
+            }
+            return true;
+        });
+        popup.show();
+    }
+
+    private void applySortMode() {
+        if (itemListAdapter == null) {
+            return;
+        }
+        itemListAdapter.setUseItemHandle(currentSortMode().allowsManualReorder());
+        updateSortDirectionButton();
+        startLoading(true);
+    }
+
+    private void updateSortDirectionButton() {
+        if (headerBinding == null) {
+            return;
+        }
+        final boolean visible = currentSortMode().supportsReverseOrder();
+        headerBinding.headerSortDirection.setVisibility(visible ? View.VISIBLE : View.GONE);
+        if (visible) {
+            headerBinding.headerSortDirection.setText(PlaylistSortMode.isReversed(requireContext())
+                    ? R.string.sort_descending
+                    : R.string.sort_ascending);
+        }
+    }
+
+    private PlaylistSortMode currentSortMode() {
+        return PlaylistSortMode.fromPreferences(requireContext());
+    }
+
+    @Override
+    public void onSharedPreferenceChanged(final SharedPreferences preferences, final String key) {
+        super.onSharedPreferenceChanged(preferences, key);
+        if ((PlaylistSortMode.PREFERENCE_KEY.equals(key)
+                || PlaylistSortMode.REVERSE_PREFERENCE_KEY.equals(key)) && isResumed()) {
+            applySortMode();
+        }
     }
 
     @Override
@@ -165,7 +246,8 @@ public final class BookmarkFragment extends BaseLocalListFragment<List<PlaylistL
             @Override
             public void drag(final LocalItem selectedItem,
                              final RecyclerView.ViewHolder viewHolder) {
-                if (itemTouchHelper != null) {
+                if (currentSortMode().allowsManualReorder()
+                        && itemTouchHelper != null) {
                     itemTouchHelper.startDrag(viewHolder);
                 }
             }
@@ -181,12 +263,19 @@ public final class BookmarkFragment extends BaseLocalListFragment<List<PlaylistL
         super.startLoading(forceLoad);
 
         if (debounceSaver != null) {
-            disposables.add(debounceSaver.getDebouncedSaver());
+            if (debounceSaveDisposable != null) {
+                debounceSaveDisposable.dispose();
+            }
+            debounceSaveDisposable = debounceSaver.getDebouncedSaver();
+            disposables.add(debounceSaveDisposable);
             debounceSaver.setNoChangesToSave();
         }
         isLoadingComplete.set(false);
 
+        final PlaylistSortMode sortMode = currentSortMode();
+        final boolean reversed = PlaylistSortMode.isReversed(requireContext());
         getMergedOrderedPlaylists(localPlaylistManager, remotePlaylistManager)
+                .map(playlists -> MergedPlaylistManager.sort(playlists, sortMode, reversed))
                 .onBackpressureLatest()
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(getPlaylistsSubscriber());
@@ -218,6 +307,7 @@ public final class BookmarkFragment extends BaseLocalListFragment<List<PlaylistL
 
         databaseSubscription = null;
         itemTouchHelper = null;
+        headerBinding = null;
     }
 
     @Override
@@ -373,18 +463,21 @@ public final class BookmarkFragment extends BaseLocalListFragment<List<PlaylistL
         final List<PlaylistRemoteEntity> remoteItemsUpdate = new ArrayList<>();
         final List<Long> remoteItemsDeleteUid = new ArrayList<>();
 
-        // Calculate display index
-        for (int i = 0; i < items.size(); i++) {
-            final LocalItem item = items.get(i);
+        final boolean customOrder = currentSortMode().allowsManualReorder();
+        if (customOrder) {
+            // Calculate display index only when the visible order is the custom order.
+            for (int i = 0; i < items.size(); i++) {
+                final LocalItem item = items.get(i);
 
-            if (item instanceof PlaylistMetadataEntry
-                    && ((PlaylistMetadataEntry) item).getDisplayIndex() != i) {
-                ((PlaylistMetadataEntry) item).setDisplayIndex((long) i);
-                localItemsUpdate.add((PlaylistMetadataEntry) item);
-            } else if (item instanceof PlaylistRemoteEntity
-                    && ((PlaylistRemoteEntity) item).getDisplayIndex() != i) {
-                ((PlaylistRemoteEntity) item).setDisplayIndex((long) i);
-                remoteItemsUpdate.add((PlaylistRemoteEntity) item);
+                if (item instanceof PlaylistMetadataEntry
+                        && ((PlaylistMetadataEntry) item).getDisplayIndex() != i) {
+                    ((PlaylistMetadataEntry) item).setDisplayIndex((long) i);
+                    localItemsUpdate.add((PlaylistMetadataEntry) item);
+                } else if (item instanceof PlaylistRemoteEntity
+                        && ((PlaylistRemoteEntity) item).getDisplayIndex() != i) {
+                    ((PlaylistRemoteEntity) item).setDisplayIndex((long) i);
+                    remoteItemsUpdate.add((PlaylistRemoteEntity) item);
+                }
             }
         }
 
@@ -407,13 +500,11 @@ public final class BookmarkFragment extends BaseLocalListFragment<List<PlaylistL
                         remoteItemsUpdate, remoteItemsDeleteUid))
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(() -> {
-                            if (debounceSaver != null) {
-                                debounceSaver.setNoChangesToSave();
-                            }
-                        },
-                        throwable -> showError(new ErrorInfo(throwable,
-                                UserAction.REQUESTED_BOOKMARK, "Saving playlist"))
-                ));
+                    if (debounceSaver != null) {
+                        debounceSaver.setNoChangesToSave();
+                    }
+                }, throwable -> showError(new ErrorInfo(throwable,
+                        UserAction.REQUESTED_BOOKMARK, "Saving playlist"))));
 
     }
 
@@ -440,6 +531,9 @@ public final class BookmarkFragment extends BaseLocalListFragment<List<PlaylistL
             public boolean onMove(@NonNull final RecyclerView recyclerView,
                                   @NonNull final RecyclerView.ViewHolder source,
                                   @NonNull final RecyclerView.ViewHolder target) {
+                if (!currentSortMode().allowsManualReorder()) {
+                    return false;
+                }
 
                 // Allow swap LocalBookmarkPlaylistItemHolder and RemoteBookmarkPlaylistItemHolder.
                 if (itemListAdapter == null

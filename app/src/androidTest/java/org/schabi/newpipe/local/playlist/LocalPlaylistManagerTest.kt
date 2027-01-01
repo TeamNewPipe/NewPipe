@@ -1,10 +1,12 @@
 package org.schabi.newpipe.local.playlist
 
 import org.junit.After
+import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.schabi.newpipe.database.AppDatabase
+import org.schabi.newpipe.database.playlist.model.PlaylistEntity
 import org.schabi.newpipe.database.stream.model.StreamEntity
 import org.schabi.newpipe.extractor.stream.StreamType
 import org.schabi.newpipe.testUtil.TestDatabase
@@ -85,5 +87,64 @@ class LocalPlaylistManagerTest {
 
         result.test().await().assertComplete()
         database.streamDAO().getAll().test().awaitCount(1).assertValue(listOf(stream, upserted))
+    }
+
+    @Test
+    fun getPlaylistDuplicates_ordersByNameOrDisplayOrder() {
+        val names: List<String?> = listOf("banana", "Apple", "cherry", null, "apple", "", "Zebra")
+        names.forEachIndexed { index, name ->
+            database.playlistDAO().insert(
+                PlaylistEntity(
+                    name = name,
+                    isThumbnailPermanent = false,
+                    thumbnailStreamId = -1,
+                    displayIndex = index.toLong()
+                )
+            )
+        }
+
+        val byName = manager.getPlaylistDuplicates("https://newpipe.net/", true)
+            .blockingFirst()
+        assertEquals(
+            listOf("", "Apple", "apple", "banana", "cherry", "Zebra", null),
+            byName.map { it.orderingName }
+        )
+
+        val byDisplayOrder = manager.getPlaylistDuplicates("https://newpipe.net/", false)
+            .blockingFirst()
+        assertEquals(
+            listOf("banana", "Apple", "cherry", null, "apple", "", "Zebra"),
+            byDisplayOrder.map { it.orderingName }
+        )
+    }
+
+    @Test
+    fun getPlaylistDuplicates_sortsNumberedNamesSpacesAndAccentsAsText() {
+        val names: List<String?> = listOf(
+            "Playlist 2",
+            "Zebra",
+            " Playlist",
+            "Playlist 10",
+            "école",
+            "Playlist 1"
+        )
+        names.forEachIndexed { index, name ->
+            database.playlistDAO().insert(
+                PlaylistEntity(
+                    name = name,
+                    isThumbnailPermanent = false,
+                    thumbnailStreamId = -1,
+                    displayIndex = index.toLong()
+                )
+            )
+        }
+
+        val byName = manager.getPlaylistDuplicates("https://newpipe.net/", true)
+            .blockingFirst()
+
+        assertEquals(
+            listOf(" Playlist", "Playlist 1", "Playlist 10", "Playlist 2", "Zebra", "école"),
+            byName.map { it.orderingName }
+        )
     }
 }
