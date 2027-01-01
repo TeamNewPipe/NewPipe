@@ -46,6 +46,7 @@ import android.widget.Spinner;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.VisibleForTesting;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AppCompatActivity;
@@ -102,6 +103,7 @@ import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Objects;
 
 public class MainActivity extends AppCompatActivity {
@@ -1012,19 +1014,24 @@ public class MainActivity extends AppCompatActivity {
 
     @NonNull
     private static String getKeepAndroidOpenDetailsUrl() {
-        final var supportedLanguages = List.of("fr", "de", "ca", "es", "id", "it", "pl",
-                "pt", "cs", "sk", "fa", "ar", "tr", "el", "th", "ru", "uk", "ko", "zh", "ja");
+        return getKeepAndroidOpenDetailsUrl(Localization.getAppLocale());
+    }
+
+    @NonNull
+    @VisibleForTesting
+    static String getKeepAndroidOpenDetailsUrl(@NonNull final Locale locale) {
         final String kaoBaseUrl = "https://keepandroidopen.org/";
-        final var locale = Localization.getAppLocale();
-        if (supportedLanguages.contains(locale.getLanguage())) {
-            if ("zh".equals(locale.getLanguage())) {
-                return kaoBaseUrl + ("TW".equals(locale.getCountry()) ? "zh-TW" : "zh-CN");
-            } else {
-                return kaoBaseUrl + locale.getLanguage();
-            }
-        } else {
-            return kaoBaseUrl;
-        }
+        final String language = locale.getLanguage();
+        // Avoid List.of(...) with >10 elements so D8/R8 does not emit filled-new-array/range
+        // + array-read loop inside onCreate, which crashes on some Android 6.0.1 x86 ART builds.
+        return switch (language) {
+            case "fr", "de", "ca", "es", "id", "it", "pl", "pt", "cs", "sk",
+                    "fa", "ar", "tr", "el", "th", "ru", "uk", "ko", "ja" ->
+                    kaoBaseUrl + language;
+            case "zh" ->
+                    kaoBaseUrl + ("TW".equals(locale.getCountry()) ? "zh-TW" : "zh-CN");
+            default -> kaoBaseUrl;
+        };
     }
 
     private void showApi23RequirementDialog() {
