@@ -74,16 +74,19 @@ object SabrRequestBuilder {
         input.selectedAudioFormat?.let { request.addSelectedAudioFormatIds(formatId(it)) }
         input.selectedVideoFormat?.let { request.addSelectedVideoFormatIds(formatId(it)) }
 
-        val streamerContext = StreamerContext.newBuilder()
-            .setClientInfo(
-                ClientInfo.newBuilder()
-                    .setDeviceMake(input.clientInfo.deviceMake)
-                    .setDeviceModel(input.clientInfo.deviceModel)
-                    .setClientName(input.clientInfo.clientId)
-                    .setClientVersion(input.clientInfo.clientVersion)
-                    .setOsName(input.clientInfo.osName)
-                    .setOsVersion(input.clientInfo.osVersion)
-            )
+        val clientInfo = ClientInfo.newBuilder()
+            .setClientName(input.clientInfo.clientId)
+            .setClientVersion(input.clientInfo.clientVersion)
+        // WEB must not claim to be the visionOS device described by the defaults
+        if (input.clientInfo.clientId == WEB_CLIENT_ID) {
+            clientInfo.setOsName("Windows").setOsVersion("10.0")
+        } else {
+            clientInfo.setDeviceMake(input.clientInfo.deviceMake)
+                .setDeviceModel(input.clientInfo.deviceModel)
+                .setOsName(input.clientInfo.osName)
+                .setOsVersion(input.clientInfo.osVersion)
+        }
+        val streamerContext = StreamerContext.newBuilder().setClientInfo(clientInfo)
         input.poToken?.takeIf { it.isNotEmpty() }
             ?.let { streamerContext.setPoToken(ByteString.copyFrom(it)) }
         input.playbackCookie?.takeIf { it.isNotEmpty() }
@@ -123,4 +126,5 @@ object SabrRequestBuilder {
     }
 
     private const val PLAYER_VISIBLE = 2
+    private const val WEB_CLIENT_ID = 1
 }
