@@ -303,9 +303,8 @@ public final class NavigationHelper {
                 mimeType = "application/dash+xml";
                 break;
             case CUSTOM:
-            case SABR:
             default:
-                // Custom and SABR protocols are not exposed to external players
+                // Custom protocols are not exposed to external players
                 mimeType = "";
         }
 

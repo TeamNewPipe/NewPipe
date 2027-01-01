@@ -6,6 +6,7 @@ package org.schabi.newpipe.util;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import org.schabi.newpipe.extractor.services.youtube.stream.YoutubeSabrStream;
 import org.schabi.newpipe.extractor.stream.AudioTrackType;
 import org.schabi.newpipe.extractor.stream.StreamInfo;
 import org.schabi.newpipe.extractor.stream.StreamingProtocol;
@@ -18,6 +19,7 @@ import org.schabi.newpipe.extractor.stream.interfaces.base.BaseMuxedStream;
 import org.schabi.newpipe.extractor.stream.interfaces.base.BaseStream;
 import org.schabi.newpipe.extractor.stream.interfaces.base.BaseSubtitlesStream;
 import org.schabi.newpipe.extractor.stream.interfaces.base.BaseVideoStream;
+import org.schabi.newpipe.sabr.integration.SabrStream;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -232,19 +234,26 @@ public final class StreamHelper {
 
     /**
      * Whether the given stream uses a streaming protocol which cannot be opened through a plain
-     * URI, i.e. a {@link StreamingProtocol#CUSTOM custom} protocol or
-     * {@link StreamingProtocol#SABR SABR}. Such streams are not playable by the legacy,
-     * URI-based playback path.
+     * URI, i.e. a {@link StreamingProtocol#CUSTOM custom} protocol.
+     * Such streams are not playable by the legacy, URI-based playback path.
      *
      * @param stream the stream to check, may be {@code null}
-     * @return whether the stream uses a custom or SABR streaming protocol
+     * @return whether the stream uses a custom streaming protocol
      */
     public static boolean usesCustomProtocol(@Nullable final Stream stream) {
-        if (stream == null) {
-            return false;
-        }
-        final StreamingProtocol protocol = stream.getStreamingProtocol();
-        return protocol == StreamingProtocol.CUSTOM || protocol == StreamingProtocol.SABR;
+        return stream != null && stream.getStreamingProtocol() == StreamingProtocol.CUSTOM;
+    }
+
+    /**
+     * Whether the given stream uses YouTube's {@link StreamingProtocol#CUSTOM custom} SABR
+     * protocol.
+     *
+     * @param stream the stream to check, may be {@code null}
+     * @return whether the stream uses the custom SABR streaming protocol
+     */
+    public static boolean usesSabrProtocol(@Nullable final Stream stream) {
+        return usesCustomProtocol(stream)
+                && (stream instanceof YoutubeSabrStream || stream instanceof SabrStream);
     }
 
     /**

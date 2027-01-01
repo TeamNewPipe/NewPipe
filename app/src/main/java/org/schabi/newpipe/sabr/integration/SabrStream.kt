@@ -25,7 +25,7 @@ class SabrVideoStream(override val sabrFormat: SabrFormat, format: YoutubeBaseVi
 
     override fun getDeliverySource(): DeliverySource = SabrDeliverySource
 
-    override fun getStreamingProtocol(): StreamingProtocol = StreamingProtocol.SABR
+    override fun getStreamingProtocol(): StreamingProtocol = StreamingProtocol.CUSTOM
 
     override fun equals(other: Any?): Boolean = other is SabrVideoStream && other.sabrFormat == sabrFormat
 
@@ -40,7 +40,7 @@ class SabrAudioStream(override val sabrFormat: SabrFormat, format: YoutubeBaseAu
 
     override fun getDeliverySource(): DeliverySource = SabrDeliverySource
 
-    override fun getStreamingProtocol(): StreamingProtocol = StreamingProtocol.SABR
+    override fun getStreamingProtocol(): StreamingProtocol = StreamingProtocol.CUSTOM
 
     override fun equals(other: Any?): Boolean = other is SabrAudioStream && other.sabrFormat == sabrFormat
 

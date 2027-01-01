@@ -294,9 +294,9 @@ public interface PlaybackResolver extends Resolver<StreamInfo, MediaSource> {
                 return buildHlsMediaSource(dataSource, stream, cacheKey, metadata);
             // Custom protocols (e.g. YouTube's SABR) are not implemented by the app
             case CUSTOM:
-            case SABR:
             default:
-                throw new ResolverException("Unsupported streaming protocol: " + protocol);
+                throw new ResolverException("Unsupported streaming protocol " + protocol
+                        + " for stream type " + stream.getClass().getSimpleName());
         }
     }
 
@@ -430,10 +430,9 @@ public interface PlaybackResolver extends Resolver<StreamInfo, MediaSource> {
                                 .setCustomCacheKey(cacheKey)
                                 .build());
             case CUSTOM:
-            case SABR:
             default:
-                throw new ResolverException("Unsupported streaming protocol for YouTube contents: "
-                        + protocol);
+                throw new ResolverException("Unsupported streaming protocol "
+                        + protocol + " for " + stream.getClass().getSimpleName());
         }
     }
 
