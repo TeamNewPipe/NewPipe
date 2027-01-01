@@ -35,7 +35,7 @@ class ComposeDebugActions(private val context: Context) : DebugActions {
 
     override fun createErrorNotification() = ErrorUtil.createNotification(context, dummyErrorInfo())
 
-    override fun reportDummyError() = ErrorUtil.openActivity(context, dummyErrorInfo())
+    override fun reportDummyError() = context.openErrorReport(dummyErrorInfo())
 
     private fun dummyErrorInfo() = ErrorInfo(
         RuntimeException(DUMMY_EXCEPTION_TEXT),

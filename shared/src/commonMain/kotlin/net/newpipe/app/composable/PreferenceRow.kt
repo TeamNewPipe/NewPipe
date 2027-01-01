@@ -23,7 +23,7 @@ import newpipe.shared.generated.resources.settings_category_video_audio_title
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
-private const val DISABLED_ALPHA = 0.38f
+internal const val DISABLED_ALPHA = 0.38f
 
 /**
  * A row that mirrors the standard AndroidX preference item

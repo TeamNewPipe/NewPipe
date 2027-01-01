@@ -5,7 +5,6 @@
 
 package net.newpipe.app.viewmodel.settings
 
-import androidx.lifecycle.ViewModel
 import com.russhwolf.settings.Settings
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -24,7 +23,7 @@ import net.newpipe.app.preferences.ExoPlayerPreferences.MEDIA_TUNNELING_USER_MAN
 import org.koin.core.annotation.KoinViewModel
 
 @KoinViewModel
-class PlayerSettingsViewModel(private val settings: Settings) : ViewModel() {
+class PlayerSettingsViewModel(settings: Settings) : PreferenceViewModel(settings) {
 
     val progressiveLoadInterval: StateFlow<String>
         field = stringFlow(KEY_PROGRESSIVE_LOAD_INTERVAL, DEFAULT_PROGRESSIVE_LOAD_INTERVAL)
@@ -52,13 +51,9 @@ class PlayerSettingsViewModel(private val settings: Settings) : ViewModel() {
             ) == MEDIA_TUNNELING_AUTO_DISABLED
         )
 
-    @Suppress("ktlint:standard:function-signature")
-    fun setProgressiveLoadInterval(value: String) =
-        progressiveLoadInterval.persist(KEY_PROGRESSIVE_LOAD_INTERVAL, value)
+    fun setProgressiveLoadInterval(value: String) = progressiveLoadInterval.persist(KEY_PROGRESSIVE_LOAD_INTERVAL, value)
 
-    @Suppress("ktlint:standard:function-signature")
-    fun setUseExoplayerDecoderFallback(value: Boolean) =
-        useExoplayerDecoderFallback.persist(KEY_USE_EXOPLAYER_DECODER_FALLBACK, value)
+    fun setUseExoplayerDecoderFallback(value: Boolean) = useExoplayerDecoderFallback.persist(KEY_USE_EXOPLAYER_DECODER_FALLBACK, value)
 
     fun setDisableMediaTunneling(value: Boolean) {
         disableMediaTunneling.persist(KEY_DISABLE_MEDIA_TUNNELING, value)
@@ -71,28 +66,8 @@ class PlayerSettingsViewModel(private val settings: Settings) : ViewModel() {
         }
     }
 
-    @Suppress("ktlint:standard:function-signature")
-    fun setAlwaysUseSetOutputSurfaceWorkaround(value: Boolean) =
-        alwaysUseSetOutputSurfaceWorkaround.persist(
-            KEY_ALWAYS_USE_SET_OUTPUT_SURFACE_WORKAROUND,
-            value
-        )
-
-    @Suppress("ktlint:standard:function-signature")
-    private fun stringFlow(key: String, defaultValue: String) =
-        MutableStateFlow(settings.getString(key, defaultValue))
-
-    @Suppress("ktlint:standard:function-signature")
-    private fun booleanFlow(key: String, defaultValue: Boolean) =
-        MutableStateFlow(settings.getBoolean(key, defaultValue))
-
-    private fun MutableStateFlow<String>.persist(key: String, newValue: String) {
-        settings.putString(key, newValue)
-        value = newValue
-    }
-
-    private fun MutableStateFlow<Boolean>.persist(key: String, newValue: Boolean) {
-        settings.putBoolean(key, newValue)
-        value = newValue
-    }
+    fun setAlwaysUseSetOutputSurfaceWorkaround(value: Boolean) = alwaysUseSetOutputSurfaceWorkaround.persist(
+        KEY_ALWAYS_USE_SET_OUTPUT_SURFACE_WORKAROUND,
+        value
+    )
 }

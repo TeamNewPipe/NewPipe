@@ -5,18 +5,8 @@
 
 package net.newpipe.app.screen.settings
 
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.asPaddingValues
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.navigationBars
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
@@ -28,13 +18,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
+import net.newpipe.app.composable.ConfirmationDialog
 import net.newpipe.app.composable.PreferenceRow
-import net.newpipe.app.composable.TopAppBar
+import net.newpipe.app.composable.SettingsScaffold
 import net.newpipe.app.composable.noFileManagerMessage
 import net.newpipe.app.model.BackupFile
 import net.newpipe.app.model.SettingsFormat
@@ -48,7 +38,6 @@ import net.newpipe.app.screen.settings.model.BackupRestoreMessage
 import net.newpipe.app.screen.settings.model.SettingsImport
 import net.newpipe.app.viewmodel.settings.BackupRestoreSettingsViewModel
 import newpipe.shared.generated.resources.Res
-import newpipe.shared.generated.resources.cancel
 import newpipe.shared.generated.resources.could_not_import_all_files
 import newpipe.shared.generated.resources.error_snackbar_action
 import newpipe.shared.generated.resources.export_complete_toast
@@ -84,7 +73,8 @@ fun BackupRestoreSettingsScreen(
 ) {
     val message by viewModel.message.collectAsStateWithLifecycle()
     val pendingSettingsImport by viewModel.pendingSettingsImport.collectAsStateWithLifecycle()
-    val storageAccessFrameworkConfigurable = remember { storage.isStorageAccessFrameworkConfigurable }
+    val storageAccessFrameworkConfigurable =
+        remember { storage.isStorageAccessFrameworkConfigurable }
 
     var pendingConfirmation by remember { mutableStateOf<BackupRestoreConfirmation?>(null) }
     var noFileManager by remember { mutableStateOf(false) }
@@ -127,8 +117,12 @@ fun BackupRestoreSettingsScreen(
         onConfirm = { confirmation ->
             when (confirmation) {
                 BackupRestoreConfirmation.ResetSettings -> backupRestoreActions.resetSettings()
+
                 is BackupRestoreConfirmation.DataImport -> viewModel.importData(confirmation.file)
-                is BackupRestoreConfirmation.SubscriptionsImport -> backupRestoreActions.importSubscriptions(confirmation.file)
+
+                is BackupRestoreConfirmation.SubscriptionsImport -> backupRestoreActions.importSubscriptions(
+                    confirmation.file
+                )
             }
         },
         onDismissConfirmation = { pendingConfirmation = null },
@@ -211,52 +205,40 @@ fun BackupRestoreSettingsScreenContent(
         onMessageShown()
     }
 
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = stringResource(Res.string.settings_category_backup_restore_title),
-                onNavigateUp = onNavigateUp
-            )
-        },
-        snackbarHost = { SnackbarHost(snackbarHostState) }
-    ) { paddingValues ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(top = paddingValues.calculateTopPadding())
-                .verticalScroll(rememberScrollState())
-                .padding(WindowInsets.navigationBars.asPaddingValues())
-        ) {
-            PreferenceRow(
-                title = stringResource(Res.string.import_data_title),
-                summary = stringResource(Res.string.import_data_summary),
-                onClick = onImportData
-            )
-            PreferenceRow(
-                title = stringResource(Res.string.export_data_title),
-                summary = stringResource(Res.string.export_data_summary),
-                onClick = onExportData
-            )
-            PreferenceRow(
-                title = stringResource(Res.string.reset_settings_title),
-                summary = stringResource(Res.string.reset_settings_summary),
-                onClick = onResetSettings
-            )
-            PreferenceRow(
-                title = stringResource(Res.string.export_subscriptions_title),
-                summary = stringResource(Res.string.export_subscriptions_summary),
-                onClick = onExportSubscriptions
-            )
-            PreferenceRow(
-                title = stringResource(Res.string.import_subscriptions_title),
-                summary = stringResource(Res.string.import_subscriptions_summary),
-                onClick = onImportSubscriptions
-            )
-        }
+    SettingsScaffold(
+        title = stringResource(Res.string.settings_category_backup_restore_title),
+        onNavigateUp = onNavigateUp,
+        snackbarHostState = snackbarHostState
+    ) {
+        PreferenceRow(
+            title = stringResource(Res.string.import_data_title),
+            summary = stringResource(Res.string.import_data_summary),
+            onClick = onImportData
+        )
+        PreferenceRow(
+            title = stringResource(Res.string.export_data_title),
+            summary = stringResource(Res.string.export_data_summary),
+            onClick = onExportData
+        )
+        PreferenceRow(
+            title = stringResource(Res.string.reset_settings_title),
+            summary = stringResource(Res.string.reset_settings_summary),
+            onClick = onResetSettings
+        )
+        PreferenceRow(
+            title = stringResource(Res.string.export_subscriptions_title),
+            summary = stringResource(Res.string.export_subscriptions_summary),
+            onClick = onExportSubscriptions
+        )
+        PreferenceRow(
+            title = stringResource(Res.string.import_subscriptions_title),
+            summary = stringResource(Res.string.import_subscriptions_summary),
+            onClick = onImportSubscriptions
+        )
     }
 
     if (pendingConfirmation != null) {
-        ConfirmationDialog(
+        BackupRestoreConfirmationDialog(
             confirmation = pendingConfirmation,
             onConfirm = {
                 onConfirm(pendingConfirmation)
@@ -289,7 +271,7 @@ fun BackupRestoreSettingsScreenContent(
 }
 
 @Composable
-private fun ConfirmationDialog(
+private fun BackupRestoreConfirmationDialog(
     confirmation: BackupRestoreConfirmation,
     onConfirm: () -> Unit,
     onDismiss: () -> Unit
@@ -308,20 +290,7 @@ private fun ConfirmationDialog(
         }
     }
 
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        text = { Text(text = message) },
-        confirmButton = {
-            TextButton(onClick = onConfirm) {
-                Text(text = stringResource(Res.string.ok))
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text(text = stringResource(Res.string.cancel))
-            }
-        }
-    )
+    ConfirmationDialog(onConfirm = onConfirm, onDismiss = onDismiss, message = message)
 }
 
 @Composable
@@ -330,27 +299,13 @@ private fun SettingsImportDialog(
     onConfirm: () -> Unit,
     onDismiss: () -> Unit
 ) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(text = stringResource(Res.string.import_settings)) },
-        text = when (format) {
-            SettingsFormat.JSON -> {
-                null
-            }
-
-            SettingsFormat.SERIALIZED -> {
-                { Text(text = stringResource(Res.string.import_settings_vulnerable_format)) }
-            }
-        },
-        confirmButton = {
-            TextButton(onClick = onConfirm) {
-                Text(text = stringResource(Res.string.ok))
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text(text = stringResource(Res.string.cancel))
-            }
+    ConfirmationDialog(
+        onConfirm = onConfirm,
+        onDismiss = onDismiss,
+        title = stringResource(Res.string.import_settings),
+        message = when (format) {
+            SettingsFormat.JSON -> null
+            SettingsFormat.SERIALIZED -> stringResource(Res.string.import_settings_vulnerable_format)
         }
     )
 }

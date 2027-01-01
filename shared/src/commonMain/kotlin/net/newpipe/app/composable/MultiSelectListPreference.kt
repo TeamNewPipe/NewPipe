@@ -18,7 +18,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -53,7 +53,7 @@ fun MultiSelectListPreference(
     summary: String? = null,
     enabled: Boolean = true
 ) {
-    var showDialog by remember { mutableStateOf(false) }
+    var showDialog by rememberSaveable { mutableStateOf(false) }
 
     PreferenceRow(
         title = title,
@@ -64,7 +64,7 @@ fun MultiSelectListPreference(
     )
 
     if (showDialog) {
-        var pendingValues by remember { mutableStateOf(selectedValues) }
+        var pendingValues by rememberSaveable { mutableStateOf(selectedValues) }
 
         AlertDialog(
             onDismissRequest = { showDialog = false },

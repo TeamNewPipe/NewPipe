@@ -5,10 +5,8 @@
 
 package net.newpipe.app.screen.settings
 
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -23,6 +21,7 @@ import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import net.newpipe.app.composable.PreferenceRow
 import net.newpipe.app.composable.TopAppBar
+import net.newpipe.app.composable.settingsContentInsets
 import net.newpipe.app.navigation.Destination
 import net.newpipe.app.navigation.LocalNavigator
 import net.newpipe.app.navigation.Navigator
@@ -86,7 +85,7 @@ fun SettingsHomeScreenContent(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(top = paddingValues.calculateTopPadding()),
-            contentPadding = WindowInsets.navigationBars.asPaddingValues()
+            contentPadding = settingsContentInsets.asPaddingValues()
         ) {
             items(items = categories) { category ->
                 PreferenceRow(

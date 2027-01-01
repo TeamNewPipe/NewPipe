@@ -116,9 +116,13 @@ class Navigator(
 ) {
 
     /**
-     * Navigates to the given destination
+     * Navigates to the given destination, unless it is already shown
      */
-    fun navigateTo(destination: Destination) = backstack.add(destination)
+    fun navigateTo(destination: Destination) {
+        if (backstack.lastOrNull() != destination) {
+            backstack.add(destination)
+        }
+    }
 
     /**
      * Navigates to the given destination, which takes the place of the current one in the backstack

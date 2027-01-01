@@ -180,7 +180,7 @@ class ComposeBackupRestoreHost(private val context: Context) : BackupRestoreHost
         val info = ErrorInfo(error, UserAction.DATABASE_IMPORT_EXPORT, request)
         return ErrorReport(
             message = info.getMessage(context).toString(),
-            open = { ErrorUtil.openActivity(context, info) }
+            open = { context.openErrorReport(info) }
         )
     }
 

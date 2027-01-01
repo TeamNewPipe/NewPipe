@@ -5,18 +5,9 @@
 
 package net.newpipe.app.screen.settings
 
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.asPaddingValues
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -30,8 +21,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
 import net.newpipe.app.composable.NotificationActionSlot
+import net.newpipe.app.composable.SettingsScaffold
 import net.newpipe.app.composable.SwitchPreference
-import net.newpipe.app.composable.TopAppBar
 import net.newpipe.app.model.NotificationAction
 import net.newpipe.app.navigation.LocalNavigator
 import net.newpipe.app.navigation.Navigator
@@ -129,62 +120,50 @@ fun PlayerNotificationSettingsScreenContent(
         Res.string.notification_actions_summary
     }
 
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = stringResource(Res.string.settings_category_player_notification_title),
-                onNavigateUp = onNavigateUp
-            )
-        },
-        snackbarHost = { SnackbarHost(snackbarHostState) }
-    ) { paddingValues ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(top = paddingValues.calculateTopPadding())
-                .verticalScroll(rememberScrollState())
-                .padding(WindowInsets.navigationBars.asPaddingValues())
-        ) {
-            SwitchPreference(
-                title = stringResource(Res.string.notification_scale_to_square_image_title),
-                summary = stringResource(Res.string.notification_scale_to_square_image_summary),
-                checked = scaleToSquareImage,
-                onCheckedChange = onScaleToSquareImageChange
-            )
-            SwitchPreference(
-                title = stringResource(Res.string.notification_colorize_title),
-                summary = stringResource(Res.string.notification_colorize_summary),
-                checked = colorize,
-                onCheckedChange = onColorizeChange
-            )
-            SwitchPreference(
-                title = stringResource(Res.string.show_thumbnail_title),
-                summary = stringResource(Res.string.show_thumbnail_summary),
-                checked = showThumbnail,
-                onCheckedChange = onShowThumbnailChange
-            )
-            HorizontalDivider(modifier = Modifier.padding(top = 8.dp))
-            Text(
-                text = stringResource(actionsSummary),
-                modifier = Modifier.padding(16.dp),
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                style = MaterialTheme.typography.bodyMedium
-            )
-            for (slot in firstEditableSlot until SLOT_COUNT) {
-                NotificationActionSlot(
-                    title = stringResource(SLOT_TITLES[slot]),
-                    action = slotActions[slot],
-                    onActionChange = { action -> onSlotActionChange(slot, action) },
-                    compact = (slot in compactSlots).takeUnless { hasSystemMediaControls },
-                    onCompactToggle = {
-                        if (slot !in compactSlots && compactSlots.size >= MAX_COMPACT_SLOTS) {
-                            scope.launch { snackbarHostState.showSnackbar(atMostThreeText) }
-                        } else {
-                            onCompactSlotToggle(slot)
-                        }
+    SettingsScaffold(
+        title = stringResource(Res.string.settings_category_player_notification_title),
+        onNavigateUp = onNavigateUp,
+        snackbarHostState = snackbarHostState
+    ) {
+        SwitchPreference(
+            title = stringResource(Res.string.notification_scale_to_square_image_title),
+            summary = stringResource(Res.string.notification_scale_to_square_image_summary),
+            checked = scaleToSquareImage,
+            onCheckedChange = onScaleToSquareImageChange
+        )
+        SwitchPreference(
+            title = stringResource(Res.string.notification_colorize_title),
+            summary = stringResource(Res.string.notification_colorize_summary),
+            checked = colorize,
+            onCheckedChange = onColorizeChange
+        )
+        SwitchPreference(
+            title = stringResource(Res.string.show_thumbnail_title),
+            summary = stringResource(Res.string.show_thumbnail_summary),
+            checked = showThumbnail,
+            onCheckedChange = onShowThumbnailChange
+        )
+        HorizontalDivider(modifier = Modifier.padding(top = 8.dp))
+        Text(
+            text = stringResource(actionsSummary),
+            modifier = Modifier.padding(16.dp),
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = MaterialTheme.typography.bodyMedium
+        )
+        for (slot in firstEditableSlot until SLOT_COUNT) {
+            NotificationActionSlot(
+                title = stringResource(SLOT_TITLES[slot]),
+                action = slotActions[slot],
+                onActionChange = { action -> onSlotActionChange(slot, action) },
+                compact = (slot in compactSlots).takeUnless { hasSystemMediaControls },
+                onCompactToggle = {
+                    if (slot !in compactSlots && compactSlots.size >= MAX_COMPACT_SLOTS) {
+                        scope.launch { snackbarHostState.showSnackbar(atMostThreeText) }
+                    } else {
+                        onCompactSlotToggle(slot)
                     }
-                )
-            }
+                }
+            )
         }
     }
 }

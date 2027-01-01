@@ -5,30 +5,16 @@
 
 package net.newpipe.app.screen.settings
 
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.asPaddingValues
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.navigationBars
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
-import kotlinx.coroutines.launch
 import net.newpipe.app.composable.ListPreference
 import net.newpipe.app.composable.ListPreferenceEntry
 import net.newpipe.app.composable.MultiSelectListPreference
@@ -36,8 +22,9 @@ import net.newpipe.app.composable.OptionLabel
 import net.newpipe.app.composable.PreferenceCategoryTitle
 import net.newpipe.app.composable.PreferenceRow
 import net.newpipe.app.composable.SettingOption
+import net.newpipe.app.composable.SettingsScaffold
+import net.newpipe.app.composable.SnackbarMessageEffect
 import net.newpipe.app.composable.SwitchPreference
-import net.newpipe.app.composable.TopAppBar
 import net.newpipe.app.composable.durationLabel
 import net.newpipe.app.composable.toEntries
 import net.newpipe.app.navigation.Destination
@@ -95,7 +82,6 @@ import newpipe.shared.generated.resources.main_page_content_summary
 import newpipe.shared.generated.resources.peertube_instance_url_summary
 import newpipe.shared.generated.resources.peertube_instance_url_title
 import newpipe.shared.generated.resources.remote_search_suggestions
-import newpipe.shared.generated.resources.seconds
 import newpipe.shared.generated.resources.settings_category_feed_title
 import newpipe.shared.generated.resources.show_age_restricted_content_summary
 import newpipe.shared.generated.resources.show_age_restricted_content_title
@@ -120,7 +106,8 @@ import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 
-internal val CHANNEL_TAB_OPTIONS = ChannelTab.entries.map { tab -> SettingOption(tab.showKey, tab.title) }
+internal val CHANNEL_TAB_OPTIONS =
+    ChannelTab.entries.map { tab -> SettingOption(tab.showKey, tab.title) }
 
 internal val FEED_FETCH_CHANNEL_TAB_OPTIONS = ChannelTab.entries.mapNotNull { tab ->
     tab.fetchKey?.let { key -> SettingOption(key, tab.title) }
@@ -256,19 +243,14 @@ fun ContentSettingsScreenContent(
     onOpenMainPageContent: () -> Unit = {},
     onNavigateUp: () -> Unit = {}
 ) {
-    val scope = rememberCoroutineScope()
     val snackbarHostState = remember { SnackbarHostState() }
     val imageCacheWipedText = stringResource(Res.string.thumbnail_cache_wipe_complete_notice)
 
-    LaunchedEffect(imageCacheWiped) {
-        if (!imageCacheWiped) {
-            return@LaunchedEffect
-        }
-        // Showing the snackbar from the surrounding scope instead of this effect, so that marking
-        // it as shown below cannot cancel it by restarting the effect
-        scope.launch { snackbarHostState.showSnackbar(imageCacheWipedText) }
-        onImageCacheWipedShown()
-    }
+    SnackbarMessageEffect(
+        message = imageCacheWipedText.takeIf { imageCacheWiped },
+        snackbarHostState = snackbarHostState,
+        onShown = onImageCacheWipedShown
+    )
 
     val systemDefault = stringResource(Res.string.systems_language)
     val appLanguageEntries = localeEntries(
@@ -294,146 +276,134 @@ fun ContentSettingsScreenContent(
 
     fun selectedTitle(entries: List<ListPreferenceEntry>, value: String) = entries.firstOrNull { it.value == value }?.title.orEmpty()
 
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = stringResource(Res.string.content),
-                onNavigateUp = onNavigateUp
-            )
-        },
-        snackbarHost = { SnackbarHost(snackbarHostState) }
-    ) { paddingValues ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(top = paddingValues.calculateTopPadding())
-                .verticalScroll(rememberScrollState())
-                .padding(WindowInsets.navigationBars.asPaddingValues())
-        ) {
-            if (usesSystemAppLanguageSettings) {
-                PreferenceRow(
-                    title = stringResource(Res.string.app_language_title),
-                    summary = systemAppLanguageName ?: systemDefault,
-                    onClick = onOpenSystemAppLanguageSettings
-                )
-            } else {
-                ListPreference(
-                    title = stringResource(Res.string.app_language_title),
-                    entries = appLanguageEntries,
-                    selectedValue = appLanguage,
-                    onValueSelected = onAppLanguageChange
-                )
-            }
-            ListPreference(
-                title = stringResource(Res.string.content_language_title),
-                entries = contentLanguageEntries,
-                selectedValue = contentLanguage,
-                onValueSelected = onContentLanguageChange
-            )
-            ListPreference(
-                title = stringResource(Res.string.default_content_country_title),
-                entries = contentCountryEntries,
-                selectedValue = contentCountry,
-                onValueSelected = onContentCountryChange
-            )
+    SettingsScaffold(
+        title = stringResource(Res.string.content),
+        onNavigateUp = onNavigateUp,
+        snackbarHostState = snackbarHostState
+    ) {
+        if (usesSystemAppLanguageSettings) {
             PreferenceRow(
-                title = stringResource(Res.string.main_page_content),
-                summary = stringResource(Res.string.main_page_content_summary),
-                onClick = onOpenMainPageContent
+                title = stringResource(Res.string.app_language_title),
+                summary = systemAppLanguageName ?: systemDefault,
+                onClick = onOpenSystemAppLanguageSettings
             )
-            MultiSelectListPreference(
-                title = stringResource(Res.string.show_channel_tabs),
-                summary = stringResource(Res.string.show_channel_tabs_summary),
-                entries = channelTabEntries,
-                selectedValues = channelTabs,
-                onValuesSelected = onChannelTabsChange
-            )
-            PreferenceRow(
-                title = stringResource(Res.string.peertube_instance_url_title),
-                summary = stringResource(Res.string.peertube_instance_url_summary),
-                onClick = onOpenPeertubeInstances
-            )
-            SwitchPreference(
-                title = stringResource(Res.string.show_age_restricted_content_title),
-                summary = stringResource(Res.string.show_age_restricted_content_summary),
-                checked = showAgeRestrictedContent,
-                onCheckedChange = onShowAgeRestrictedContentChange
-            )
-            SwitchPreference(
-                title = stringResource(Res.string.youtube_restricted_mode_enabled_title),
-                summary = stringResource(Res.string.youtube_restricted_mode_enabled_summary),
-                checked = youtubeRestrictedMode,
-                onCheckedChange = onYoutubeRestrictedModeChange
-            )
-            MultiSelectListPreference(
-                title = stringResource(Res.string.show_search_suggestions_title),
-                summary = stringResource(Res.string.show_search_suggestions_summary),
-                entries = searchSuggestionEntries,
-                selectedValues = searchSuggestions,
-                onValuesSelected = onSearchSuggestionsChange
-            )
+        } else {
             ListPreference(
-                title = stringResource(Res.string.image_quality_title),
-                summary = stringResource(
-                    Res.string.image_quality_summary,
-                    selectedTitle(imageQualityEntries, imageQuality)
-                ),
-                entries = imageQualityEntries,
-                selectedValue = imageQuality,
-                onValueSelected = onImageQualityChange
-            )
-            SwitchPreference(
-                title = stringResource(Res.string.show_comments_title),
-                summary = stringResource(Res.string.show_comments_summary),
-                checked = showComments,
-                onCheckedChange = onShowCommentsChange
-            )
-            SwitchPreference(
-                title = stringResource(Res.string.show_next_and_similar_title),
-                checked = showNextVideo,
-                onCheckedChange = onShowNextVideoChange
-            )
-            SwitchPreference(
-                title = stringResource(Res.string.show_description_title),
-                summary = stringResource(Res.string.show_description_summary),
-                checked = showDescription,
-                onCheckedChange = onShowDescriptionChange
-            )
-            SwitchPreference(
-                title = stringResource(Res.string.show_meta_info_title),
-                summary = stringResource(Res.string.show_meta_info_summary),
-                checked = showMetaInfo,
-                onCheckedChange = onShowMetaInfoChange
-            )
-
-            HorizontalDivider()
-
-            PreferenceCategoryTitle(title = stringResource(Res.string.settings_category_feed_title))
-
-            ListPreference(
-                title = stringResource(Res.string.feed_update_threshold_title),
-                summary = stringResource(
-                    Res.string.feed_update_threshold_summary,
-                    selectedTitle(feedUpdateThresholdEntries, feedUpdateThreshold)
-                ),
-                entries = feedUpdateThresholdEntries,
-                selectedValue = feedUpdateThreshold,
-                onValueSelected = onFeedUpdateThresholdChange
-            )
-            SwitchPreference(
-                title = stringResource(Res.string.feed_use_dedicated_fetch_method_title),
-                summary = stringResource(Res.string.feed_use_dedicated_fetch_method_summary),
-                checked = feedUseDedicatedFetchMethod,
-                onCheckedChange = onFeedUseDedicatedFetchMethodChange
-            )
-            MultiSelectListPreference(
-                title = stringResource(Res.string.feed_fetch_channel_tabs),
-                summary = stringResource(Res.string.feed_fetch_channel_tabs_summary),
-                entries = feedFetchChannelTabEntries,
-                selectedValues = feedFetchChannelTabs,
-                onValuesSelected = onFeedFetchChannelTabsChange
+                title = stringResource(Res.string.app_language_title),
+                entries = appLanguageEntries,
+                selectedValue = appLanguage,
+                onValueSelected = onAppLanguageChange
             )
         }
+        ListPreference(
+            title = stringResource(Res.string.content_language_title),
+            entries = contentLanguageEntries,
+            selectedValue = contentLanguage,
+            onValueSelected = onContentLanguageChange
+        )
+        ListPreference(
+            title = stringResource(Res.string.default_content_country_title),
+            entries = contentCountryEntries,
+            selectedValue = contentCountry,
+            onValueSelected = onContentCountryChange
+        )
+        PreferenceRow(
+            title = stringResource(Res.string.main_page_content),
+            summary = stringResource(Res.string.main_page_content_summary),
+            onClick = onOpenMainPageContent
+        )
+        MultiSelectListPreference(
+            title = stringResource(Res.string.show_channel_tabs),
+            summary = stringResource(Res.string.show_channel_tabs_summary),
+            entries = channelTabEntries,
+            selectedValues = channelTabs,
+            onValuesSelected = onChannelTabsChange
+        )
+        PreferenceRow(
+            title = stringResource(Res.string.peertube_instance_url_title),
+            summary = stringResource(Res.string.peertube_instance_url_summary),
+            onClick = onOpenPeertubeInstances
+        )
+        SwitchPreference(
+            title = stringResource(Res.string.show_age_restricted_content_title),
+            summary = stringResource(Res.string.show_age_restricted_content_summary),
+            checked = showAgeRestrictedContent,
+            onCheckedChange = onShowAgeRestrictedContentChange
+        )
+        SwitchPreference(
+            title = stringResource(Res.string.youtube_restricted_mode_enabled_title),
+            summary = stringResource(Res.string.youtube_restricted_mode_enabled_summary),
+            checked = youtubeRestrictedMode,
+            onCheckedChange = onYoutubeRestrictedModeChange
+        )
+        MultiSelectListPreference(
+            title = stringResource(Res.string.show_search_suggestions_title),
+            summary = stringResource(Res.string.show_search_suggestions_summary),
+            entries = searchSuggestionEntries,
+            selectedValues = searchSuggestions,
+            onValuesSelected = onSearchSuggestionsChange
+        )
+        ListPreference(
+            title = stringResource(Res.string.image_quality_title),
+            summary = stringResource(
+                Res.string.image_quality_summary,
+                selectedTitle(imageQualityEntries, imageQuality)
+            ),
+            entries = imageQualityEntries,
+            selectedValue = imageQuality,
+            onValueSelected = onImageQualityChange
+        )
+        SwitchPreference(
+            title = stringResource(Res.string.show_comments_title),
+            summary = stringResource(Res.string.show_comments_summary),
+            checked = showComments,
+            onCheckedChange = onShowCommentsChange
+        )
+        SwitchPreference(
+            title = stringResource(Res.string.show_next_and_similar_title),
+            checked = showNextVideo,
+            onCheckedChange = onShowNextVideoChange
+        )
+        SwitchPreference(
+            title = stringResource(Res.string.show_description_title),
+            summary = stringResource(Res.string.show_description_summary),
+            checked = showDescription,
+            onCheckedChange = onShowDescriptionChange
+        )
+        SwitchPreference(
+            title = stringResource(Res.string.show_meta_info_title),
+            summary = stringResource(Res.string.show_meta_info_summary),
+            checked = showMetaInfo,
+            onCheckedChange = onShowMetaInfoChange
+        )
+
+        HorizontalDivider()
+
+        PreferenceCategoryTitle(title = stringResource(Res.string.settings_category_feed_title))
+
+        ListPreference(
+            title = stringResource(Res.string.feed_update_threshold_title),
+            summary = stringResource(
+                Res.string.feed_update_threshold_summary,
+                selectedTitle(feedUpdateThresholdEntries, feedUpdateThreshold)
+            ),
+            entries = feedUpdateThresholdEntries,
+            selectedValue = feedUpdateThreshold,
+            onValueSelected = onFeedUpdateThresholdChange
+        )
+        SwitchPreference(
+            title = stringResource(Res.string.feed_use_dedicated_fetch_method_title),
+            summary = stringResource(Res.string.feed_use_dedicated_fetch_method_summary),
+            checked = feedUseDedicatedFetchMethod,
+            onCheckedChange = onFeedUseDedicatedFetchMethodChange
+        )
+        MultiSelectListPreference(
+            title = stringResource(Res.string.feed_fetch_channel_tabs),
+            summary = stringResource(Res.string.feed_fetch_channel_tabs_summary),
+            entries = feedFetchChannelTabEntries,
+            selectedValues = feedFetchChannelTabs,
+            onValuesSelected = onFeedFetchChannelTabsChange
+        )
     }
 }
 

@@ -6,9 +6,9 @@
 package net.newpipe.app
 
 import android.os.Bundle
-import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
@@ -20,7 +20,7 @@ import net.newpipe.app.theme.currentService
 /**
  * Entry point for compose-related UI components on Android
  */
-class ComposeActivity : ComponentActivity() {
+class ComposeActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)

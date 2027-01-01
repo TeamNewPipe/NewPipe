@@ -5,10 +5,8 @@
 
 package net.newpipe.app.screen.settings
 
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -30,6 +28,7 @@ import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import net.newpipe.app.composable.TopAppBar
+import net.newpipe.app.composable.settingsContentInsets
 import net.newpipe.app.model.ChannelNotification
 import net.newpipe.app.navigation.LocalNavigator
 import net.newpipe.app.navigation.Navigator
@@ -37,6 +36,7 @@ import net.newpipe.app.preview.ThemePreviewProvider
 import net.newpipe.app.viewmodel.settings.ChannelNotificationSettingsViewModel
 import newpipe.shared.generated.resources.Res
 import newpipe.shared.generated.resources.channel_notifications_description
+import newpipe.shared.generated.resources.channel_notifications_no_subscriptions
 import newpipe.shared.generated.resources.channels
 import newpipe.shared.generated.resources.ic_checklist
 import newpipe.shared.generated.resources.toggle_all
@@ -89,7 +89,7 @@ fun ChannelNotificationSettingsScreenContent(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(top = paddingValues.calculateTopPadding()),
-            contentPadding = WindowInsets.navigationBars.asPaddingValues()
+            contentPadding = settingsContentInsets.asPaddingValues()
         ) {
             item(key = DESCRIPTION_KEY) {
                 Text(
@@ -100,25 +100,45 @@ fun ChannelNotificationSettingsScreenContent(
                 )
             }
 
-            items(items = channels, key = { channel -> channel.id }) { channel ->
-                ListItem(
-                    modifier = Modifier.toggleable(
-                        value = channel.enabled,
-                        role = Role.Checkbox,
-                        onValueChange = { enabled -> onEnabledChange(channel, enabled) }
-                    ),
-                    headlineContent = {
-                        Text(
-                            text = channel.name,
-                            maxLines = CHANNEL_NAME_MAX_LINES,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    },
-                    trailingContent = { Checkbox(checked = channel.enabled, onCheckedChange = null) }
-                )
+            if (channels.isEmpty()) {
+                item {
+                    Text(
+                        text = stringResource(Res.string.channel_notifications_no_subscriptions),
+                        modifier = Modifier.padding(16.dp),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                }
+            } else {
+                items(items = channels, key = { channel -> channel.id }) { channel ->
+                    ListItem(
+                        modifier = Modifier.toggleable(
+                            value = channel.enabled,
+                            role = Role.Checkbox,
+                            onValueChange = { enabled -> onEnabledChange(channel, enabled) }
+                        ),
+                        headlineContent = {
+                            Text(
+                                text = channel.name,
+                                maxLines = CHANNEL_NAME_MAX_LINES,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        },
+                        trailingContent = { Checkbox(checked = channel.enabled, onCheckedChange = null) }
+                    )
+                }
             }
         }
     }
+}
+
+@PreviewWrapper(ThemePreviewProvider::class)
+@PreviewLightDark
+@Composable
+private fun ChannelNotificationSettingsScreenEmptyPreview() {
+    ChannelNotificationSettingsScreenContent(
+        channels = listOf()
+    )
 }
 
 @PreviewWrapper(ThemePreviewProvider::class)

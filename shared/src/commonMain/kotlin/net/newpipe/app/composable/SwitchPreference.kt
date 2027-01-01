@@ -23,7 +23,6 @@ import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.compose.ui.unit.dp
 import net.newpipe.app.preview.ThemePreviewProvider
 
-private const val DISABLED_ALPHA = 0.38f
 private val SWITCH_END_PADDING = 16.dp
 
 /**

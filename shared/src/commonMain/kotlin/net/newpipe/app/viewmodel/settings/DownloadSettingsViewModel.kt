@@ -5,7 +5,6 @@
 
 package net.newpipe.app.viewmodel.settings
 
-import androidx.lifecycle.ViewModel
 import com.russhwolf.settings.Settings
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -31,9 +30,9 @@ import org.koin.core.annotation.KoinViewModel
 
 @KoinViewModel
 class DownloadSettingsViewModel(
-    private val settings: Settings,
+    settings: Settings,
     private val storage: DownloadStorageActions
-) : ViewModel() {
+) : PreferenceViewModel(settings) {
 
     val storageAsk: StateFlow<Boolean>
         field = booleanFlow(KEY_STORAGE_ASK, DEFAULT_STORAGE_ASK)
@@ -105,24 +104,6 @@ class DownloadSettingsViewModel(
         .persist(KEY_PAUSE_ON_METERED_NETWORK, value)
 
     fun setLimitQueue(value: Boolean) = limitQueue.persist(KEY_LIMIT_QUEUE, value)
-
-    private fun stringFlow(key: String, defaultValue: String) = MutableStateFlow(
-        settings.getString(key, defaultValue)
-    )
-
-    private fun booleanFlow(key: String, defaultValue: Boolean) = MutableStateFlow(
-        settings.getBoolean(key, defaultValue)
-    )
-
-    private fun MutableStateFlow<String>.persist(key: String, newValue: String) {
-        settings.putString(key, newValue)
-        value = newValue
-    }
-
-    private fun MutableStateFlow<Boolean>.persist(key: String, newValue: Boolean) {
-        settings.putBoolean(key, newValue)
-        value = newValue
-    }
 
     private fun MutableStateFlow<String>.persistFolder(key: String, newValue: String) {
         if (newValue.isEmpty()) {

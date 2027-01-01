@@ -5,9 +5,7 @@
 
 package net.newpipe.app.viewmodel.settings
 
-import androidx.lifecycle.ViewModel
 import com.russhwolf.settings.Settings
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import net.newpipe.app.preferences.VideoAudioPreferences
 import net.newpipe.app.preferences.VideoAudioPreferences.BEST_RESOLUTION
@@ -66,7 +64,7 @@ import net.newpipe.app.preferences.VideoAudioPreferences.LIMIT_DATA_USAGE_NONE
 import org.koin.core.annotation.KoinViewModel
 
 @KoinViewModel
-class VideoAudioSettingsViewModel(private val settings: Settings) : ViewModel() {
+class VideoAudioSettingsViewModel(settings: Settings) : PreferenceViewModel(settings) {
 
     val defaultResolution: StateFlow<String>
         field = stringFlow(KEY_DEFAULT_RESOLUTION, DEFAULT_RESOLUTION)
@@ -146,17 +144,11 @@ class VideoAudioSettingsViewModel(private val settings: Settings) : ViewModel() 
             DEFAULT_IGNORE_HARDWARE_MEDIA_BUTTONS
         )
 
-    @Suppress("ktlint:standard:function-signature")
-    fun setDefaultResolution(value: String) =
-        defaultResolution.persist(KEY_DEFAULT_RESOLUTION, value)
+    fun setDefaultResolution(value: String) = defaultResolution.persist(KEY_DEFAULT_RESOLUTION, value)
 
-    @Suppress("ktlint:standard:function-signature")
-    fun setDefaultPopupResolution(value: String) =
-        defaultPopupResolution.persist(KEY_DEFAULT_POPUP_RESOLUTION, value)
+    fun setDefaultPopupResolution(value: String) = defaultPopupResolution.persist(KEY_DEFAULT_POPUP_RESOLUTION, value)
 
-    @Suppress("ktlint:standard:function-signature")
-    fun setMobileDataResolution(value: String) =
-        mobileDataResolution.persist(KEY_LIMIT_MOBILE_DATA_USAGE, value)
+    fun setMobileDataResolution(value: String) = mobileDataResolution.persist(KEY_LIMIT_MOBILE_DATA_USAGE, value)
 
     fun setShowHigherResolutions(value: Boolean) {
         showHigherResolutions.persist(KEY_SHOW_HIGHER_RESOLUTIONS, value)
@@ -240,22 +232,4 @@ class VideoAudioSettingsViewModel(private val settings: Settings) : ViewModel() 
 
     fun setIgnoreHardwareMediaButtons(value: Boolean) = ignoreHardwareMediaButtons
         .persist(KEY_IGNORE_HARDWARE_MEDIA_BUTTONS, value)
-
-    @Suppress("ktlint:standard:function-signature")
-    private fun stringFlow(key: String, defaultValue: String) =
-        MutableStateFlow(settings.getString(key, defaultValue))
-
-    @Suppress("ktlint:standard:function-signature")
-    private fun booleanFlow(key: String, defaultValue: Boolean) =
-        MutableStateFlow(settings.getBoolean(key, defaultValue))
-
-    private fun MutableStateFlow<String>.persist(key: String, newValue: String) {
-        settings.putString(key, newValue)
-        value = newValue
-    }
-
-    private fun MutableStateFlow<Boolean>.persist(key: String, newValue: Boolean) {
-        settings.putBoolean(key, newValue)
-        value = newValue
-    }
 }

@@ -5,17 +5,7 @@
 
 package net.newpipe.app.screen.settings
 
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.asPaddingValues
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.navigationBars
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.Composable
@@ -23,7 +13,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.lifecycle.Lifecycle
@@ -33,8 +22,8 @@ import kotlin.time.Duration.Companion.seconds
 import net.newpipe.app.composable.ListPreference
 import net.newpipe.app.composable.PreferenceRow
 import net.newpipe.app.composable.SettingOption
+import net.newpipe.app.composable.SettingsScaffold
 import net.newpipe.app.composable.SwitchPreference
-import net.newpipe.app.composable.TopAppBar
 import net.newpipe.app.composable.durationLabel
 import net.newpipe.app.composable.toEntries
 import net.newpipe.app.model.ChannelNotificationCount
@@ -157,56 +146,44 @@ fun NotificationSettingsScreenContent(
     val playerNotificationEnabled = deviceNotificationsEnabled || isPlayerNotificationExempt
     val newStreamsOptionsEnabled = deviceNotificationsEnabled && newStreamsNotificationsEnabled
 
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = stringResource(Res.string.notifications),
-                onNavigateUp = onNavigateUp
-            )
-        },
-        snackbarHost = { SnackbarHost(snackbarHostState) }
-    ) { paddingValues ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(top = paddingValues.calculateTopPadding())
-                .verticalScroll(rememberScrollState())
-                .padding(WindowInsets.navigationBars.asPaddingValues())
-        ) {
-            PreferenceRow(
-                title = stringResource(Res.string.settings_category_player_notification_title),
-                summary = stringResource(Res.string.settings_category_player_notification_summary),
-                enabled = playerNotificationEnabled,
-                onClick = onOpenPlayerNotificationSettings
-            )
-            SwitchPreference(
-                title = stringResource(Res.string.enable_streams_notifications_title),
-                summary = stringResource(Res.string.enable_streams_notifications_summary),
-                checked = newStreamsNotificationsEnabled,
-                onCheckedChange = onNewStreamsNotificationsEnabledChange,
-                enabled = deviceNotificationsEnabled
-            )
-            ListPreference(
-                title = stringResource(Res.string.streams_notifications_interval_title),
-                entries = intervalEntries,
-                selectedValue = checkInterval,
-                onValueSelected = onCheckIntervalChange,
-                enabled = newStreamsOptionsEnabled
-            )
-            ListPreference(
-                title = stringResource(Res.string.streams_notifications_network_title),
-                entries = networkEntries,
-                selectedValue = requiredNetwork,
-                onValueSelected = onRequiredNetworkChange,
-                enabled = newStreamsOptionsEnabled
-            )
-            PreferenceRow(
-                title = stringResource(Res.string.channels),
-                summary = channelNotificationCount?.let { count -> "${count.notified}/${count.total}" },
-                enabled = newStreamsOptionsEnabled,
-                onClick = onOpenChannelNotificationSettings
-            )
-        }
+    SettingsScaffold(
+        title = stringResource(Res.string.notifications),
+        onNavigateUp = onNavigateUp,
+        snackbarHostState = snackbarHostState
+    ) {
+        PreferenceRow(
+            title = stringResource(Res.string.settings_category_player_notification_title),
+            summary = stringResource(Res.string.settings_category_player_notification_summary),
+            enabled = playerNotificationEnabled,
+            onClick = onOpenPlayerNotificationSettings
+        )
+        SwitchPreference(
+            title = stringResource(Res.string.enable_streams_notifications_title),
+            summary = stringResource(Res.string.enable_streams_notifications_summary),
+            checked = newStreamsNotificationsEnabled,
+            onCheckedChange = onNewStreamsNotificationsEnabledChange,
+            enabled = deviceNotificationsEnabled
+        )
+        ListPreference(
+            title = stringResource(Res.string.streams_notifications_interval_title),
+            entries = intervalEntries,
+            selectedValue = checkInterval,
+            onValueSelected = onCheckIntervalChange,
+            enabled = newStreamsOptionsEnabled
+        )
+        ListPreference(
+            title = stringResource(Res.string.streams_notifications_network_title),
+            entries = networkEntries,
+            selectedValue = requiredNetwork,
+            onValueSelected = onRequiredNetworkChange,
+            enabled = newStreamsOptionsEnabled
+        )
+        PreferenceRow(
+            title = stringResource(Res.string.channels),
+            summary = channelNotificationCount?.let { count -> "${count.notified}/${count.total}" },
+            enabled = newStreamsOptionsEnabled,
+            onClick = onOpenChannelNotificationSettings
+        )
     }
 }
 
