@@ -3,6 +3,9 @@ name: "Build unsigned release APK on master"
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   release:
     runs-on: ubuntu-latest
@@ -31,8 +34,28 @@ jobs:
           # assume there is only one APK in that folder
           mv app/build/outputs/apk/release/*.apk "app/build/outputs/apk/release/NewPipe_v$VERSION_NAME.apk"
 
-      - name: "Upload APK"
+      - name: "Commit R8 mapping"
+        run: |
+          VERSION_NAME="$(jq -r ".elements[0].versionName" "app/build/outputs/apk/release/output-metadata.json")"
+
+          mkdir -p r8-mappings
+          cp app/build/outputs/mapping/release/mapping.txt "r8-mappings/$VERSION_NAME.txt"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add "r8-mappings/$VERSION_NAME.txt"
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Add R8 mapping for v$VERSION_NAME"
+            git push
+          fi
+
+      - name: "Upload APK and R8 mapping"
         uses: actions/upload-artifact@v7
         with:
           name: app
-          path: app/build/outputs/apk/release/*.apk
+          path: |
+            app/build/outputs/apk/release/*.apk
+            app/build/outputs/mapping/release/mapping.txt
+
