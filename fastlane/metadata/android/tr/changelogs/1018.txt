@@ -1,0 +1,9 @@
+Düzeltmeler
+- Oynatma ilerlemesini her saniye kaydet
+- Tam ekran modunda video bittiğinde dikey moda dön
+- Bölüm satırlarında zaman damgalarını kesme
+- Altyazılarda otomatik olarak oluşturulan yinelenen etiketleri gösterme
+- Dışa aktarım sırasında kontrol noktası oluşturulmadan önce veritabanını aç
+- Panik niyetine yanıt verirken NewPipe'ı ön plana getirme
+- [YouTube] Kanallardaki Shorts görüntüleme sayısının ayrıştırılmasını düzelt
+- [PeerTube] OneDrive paylaşım URL'lerini kabul etme

@@ -123,7 +123,7 @@
     <string name="subscription_change_failed">Abonelik değiştirilemedi</string>
     <string name="subscription_update_failed">Abonelik güncellenemedi</string>
     <string name="tab_subscriptions">Abonelikler</string>
-    <string name="fragment_feed_title">Yenilikler</string>
+    <string name="fragment_feed_title">Neler Yeni</string>
     <string name="enable_search_history_title">Arama geçmişi</string>
     <string name="enable_search_history_summary">Arama sorgularını yerel olarak sakla</string>
     <string name="enable_watch_history_title">İzleme geçmişi</string>
@@ -163,11 +163,11 @@
     <string name="blank_page_summary">Boş sayfa</string>
     <string name="kiosk_page_summary">Kiosk sayfası</string>
     <string name="channel_page_summary">Kanal sayfası</string>
-    <string name="select_a_channel">Kanal seçin</string>
-    <string name="no_channel_subscribed_yet">Henüz kanal aboneliği yok</string>
-    <string name="select_a_kiosk">Kiosk seçin</string>
-    <string name="trending">Trendler</string>
-    <string name="top_50">En iyi 50</string>
+    <string name="select_a_channel">Bir kanal seç</string>
+    <string name="no_channel_subscribed_yet">Herhangi bir kanal aboneliği yok</string>
+    <string name="select_a_kiosk">Bir kiosk seç</string>
+    <string name="trending">Trenddekiler</string>
+    <string name="top_50">İlk 50</string>
     <string name="new_and_hot">Yeni ve popüler</string>
     <string name="play_queue_remove">Kaldır</string>
     <string name="play_queue_stream_detail">Ayrıntılar</string>
@@ -208,7 +208,7 @@
     <string name="override_current_data">Bu işlem mevcut yapılandırmanızın üzerine yazacak.</string>
     <string name="controls_download_desc">Akış dosyasını indir</string>
     <string name="show_info">Bilgi göster</string>
-    <string name="tab_bookmarks">Yer İmine Eklenen Oynatma Listeleri</string>
+    <string name="tab_bookmarks">Yer İmlerine Eklenmiş Çalma Listeleri</string>
     <string name="controls_add_to_playlist_title">Ekle</string>
     <string name="detail_drag_description">Yeniden sıralamak için sürükleyin</string>
     <string name="create">Oluştur</string>
@@ -305,14 +305,14 @@
     <string name="tracks">Parçalar</string>
     <string name="users">Kullanıcılar</string>
     <string name="unsubscribe">Abonelikten çık</string>
-    <string name="tab_choose">Sekmeyi Seçin</string>
+    <string name="tab_choose">Sekme Seç</string>
     <string name="settings_category_updates_title">Güncellemeler</string>
     <string name="file_deleted">Dosya silindi</string>
     <string name="app_update_notification_channel_name">Uygulama güncelleme bildirimi</string>
     <string name="app_update_notification_channel_description">Yeni NewPipe sürümleri için bildirimler</string>
     <string name="download_to_sdcard_error_title">Dış depolama kullanılamıyor</string>
     <string name="download_to_sdcard_error_message">Dış SD karta indirilemiyor. İndirme klasörü konumu sıfırlansın mı?</string>
-    <string name="saved_tabs_invalid_json">Kayıtlı sekmeler okunamadı, bu nedenle öntanımlılar kullanılıyor</string>
+    <string name="saved_tabs_invalid_json">Kaydedilmiş sekmeler okunamıyor, bu yüzden varsayılan olanlar kullanılıyor</string>
     <string name="restore_defaults">Öntanımlıları geri yükle</string>
     <string name="restore_defaults_confirmation">Öntanımlıları geri yüklemek istiyor musunuz?</string>
     <string name="subscribers_count_not_available">Abone sayısı kullanılamıyor</string>
@@ -389,7 +389,7 @@
         <item quantity="one">%s video</item>
         <item quantity="other">%s video</item>
     </plurals>
-    <string name="default_kiosk_page_summary">Öntanımlı Kiosk</string>
+    <string name="default_kiosk_page_summary">Varsayılan Kiosk</string>
     <string name="no_one_watching">Kimse izlemiyor</string>
     <plurals name="watching">
         <item quantity="one">%s izleyici</item>
@@ -410,7 +410,7 @@
     <string name="peertube_instance_add_https_only">Yalnızca HTTPS URL\'leri desteklenmektedir</string>
     <string name="peertube_instance_add_exists">Sunucu zaten var</string>
     <string name="local">Yerel</string>
-    <string name="recently_added">Son eklenen</string>
+    <string name="recently_added">En son eklenmiş</string>
     <string name="most_liked">En çok beğenilen</string>
     <string name="playlist_no_uploader">Kendiliğinden oluşturulan (yükleyen bulunamadı)</string>
     <string name="recovering">kurtarılıyor</string>
@@ -443,7 +443,7 @@
         <item quantity="one">%d gün</item>
         <item quantity="other">%d gün</item>
     </plurals>
-    <string name="feed_groups_header_title">Kanal kümeleri</string>
+    <string name="feed_groups_header_title">Kanal grupları</string>
     <string name="feed_oldest_subscription_update">Besleme en son güncellendi: %s</string>
     <string name="feed_subscription_not_loaded_count">Yüklenmedi: %d</string>
     <string name="feed_notification_loading">Besleme yükleniyor…</string>
@@ -485,12 +485,12 @@
     <string name="detail_sub_channel_thumbnail_view_description">Kanalın avatar küçük resmi</string>
     <string name="feed_group_show_only_ungrouped_subscriptions">Yalnızca hiçbir kümede olmayan abonelikleri göster</string>
     <string name="playlist_page_summary">Oynatma listesi sayfası</string>
-    <string name="select_a_playlist">Oynatma listesi seçin</string>
+    <string name="select_a_playlist">Bir oynatma listesi seç</string>
     <string name="error_report_open_issue_button_text">GitHub\'da bildir</string>
     <string name="copy_for_github">Biçimlendirilmiş raporu kopyala</string>
     <string name="search_showing_result_for">Şunun için sonuçlar gösteriliyor: %s</string>
     <string name="error_report_open_github_notice">Lütfen yaşadığınız çökmeyi konu alan bir sorun kaydının zaten açık olup olmadığını kontrol edin. Yinelenen kayıtlar açtığınızda, asıl hatayı düzeltmeye ayırabileceğimiz zamanı almış olursunuz.</string>
-    <string name="no_playlist_bookmarked_yet">Henüz yer imine eklenmiş oynatma listesi yok</string>
+    <string name="no_playlist_bookmarked_yet">Herhangi bir oynatma listesi yer imlerine eklenmemiş</string>
     <string name="never">Asla</string>
     <string name="wifi_only">Yalnızca Wi-Fi</string>
     <string name="autoplay_summary">Oynatmayı kendiliğinden başlat — %s</string>
@@ -546,7 +546,7 @@
     <string name="soundcloud_go_plus_content">Bu, en azından ülkenizde bir SoundCloud Go+ parçası olduğundan NewPipe tarafından oynatılamaz veya indirilemez.</string>
     <string name="georestricted_content">Bu içerik ülkenizde kullanılamaz.</string>
     <string name="restricted_video_no_stream">Bu video yaş kısıtlıdır. \nYouTube\'un yaş kısıtlı videolara ilişkin yeni politikaları nedeniyle NewPipe bu videonun hiçbir akışına erişemez ve bu yüzden onu oynatamaz.</string>
-    <string name="featured">Öne çıkan</string>
+    <string name="featured">Öne Çıkan</string>
     <string name="radio">Radyo</string>
     <string name="recaptcha_solve">Çöz</string>
     <string name="download_has_started">İndirme başladı</string>
@@ -601,7 +601,7 @@
         <item quantity="one">İndirme tamamlandı</item>
         <item quantity="other">%s indirme tamamlandı</item>
     </plurals>
-    <string name="main_page_content_swipe_remove">Ögeleri kaldırmak için kaydırın</string>
+    <string name="main_page_content_swipe_remove">Ögeleri silmek için kaydır</string>
     <string name="start_main_player_fullscreen_summary">Videoları küçük oynatıcıda başlatma, kendiliğinden döndürme kilitliyse doğrudan tam ekran kipine geç. Tam ekrandan çıkarak küçük oynatıcıya erişebilirsiniz</string>
     <string name="start_main_player_fullscreen_title">Ana oynatıcıyı tam ekranda başlat</string>
     <string name="enqueue_next_stream">Bundan sonra oynat</string>
@@ -775,9 +775,9 @@
     <string name="audio_track_type_secondary">ikincil</string>
     <string name="tab_bookmarks_short">Oynatma Listeleri</string>
     <string name="share_playlist_as_youtube_temporary_playlist">YouTube geçici oynatma listesi olarak paylaş</string>
-    <string name="select_a_feed_group">Besleme kümesi seçin</string>
-    <string name="feed_group_page_summary">Kanal kümesi sayfası</string>
-    <string name="no_feed_group_created_yet">Henüz besleme kümesi oluşturulmadı</string>
+    <string name="select_a_feed_group">Bir akış grubu seçin</string>
+    <string name="feed_group_page_summary">Kanal grubu sayfası</string>
+    <string name="no_feed_group_created_yet">Henüz bir akış grubu oluşturulmadı</string>
     <string name="channel_tab_likes">Beğeniler</string>
     <string name="search_with_service_name">%1$s ile ara</string>
     <string name="search_with_service_name_and_filter">%1$s ile ara (%2$s)</string>
@@ -789,9 +789,9 @@
     <string name="migration_info_7_8_title">YouTube birleşik trendler kaldırıldı</string>
     <string name="migration_info_7_8_message">YouTube, birleşik trendler sayfasını 21 Temmuz 2025 itibarıyla kaldırdı. NewPipe, öntanımlı trendler sayfasının yerine trend canlı akışları koydu.\n\n\"Ayarlar &gt; İçerik &gt; Ana sayfanın içeriği\" bölümünden farklı trend sayfaları da seçebilirsiniz.</string>
     <string name="trending_gaming">Oyun trendleri</string>
-    <string name="trending_podcasts">Trend podcastler</string>
-    <string name="trending_movies">Trend film ve gösteriler</string>
-    <string name="trending_music">Trend müzik</string>
+    <string name="trending_podcasts">Popüler podcastler</string>
+    <string name="trending_movies">Popüler filmler ve şovlar</string>
+    <string name="trending_music">Popüler müzikler</string>
     <string name="permission_display_over_apps_message">Açılır pencere oynatıcısını kullanmak için lütfen açılacak Android ayarları menüsünde %1$s seçeneğini seçin ve %2$s iznini etkinleştirin.</string>
     <string name="permission_display_over_apps_permission_name">“Diğer uygulamaların üstünde göstermeye izin ver”</string>
     <string name="delete_file">Dosyayı sil</string>
